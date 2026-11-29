@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T07:11:34+08:00",
+  "updated_at": "2026-11-30T07:11:24+08:00",
   "baseline_date": "2026-11-20",
   "latest_close_date": "2026-11-27",
   "latest_close_date_sg": "2026-11-28",
@@ -15,7 +15,7 @@
     {
       "name": "Communication Services",
       "ticker": "XLC",
-      "change_pct": 4.59
+      "change_pct": 4.61
     },
     {
       "name": "Financials",
