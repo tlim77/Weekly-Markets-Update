@@ -3,19 +3,26 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a35">
-<title>Weekly Markets Update | US & Singapore</title>
+<title>The Market Frame | US & Singapore Markets</title>
 <style>
 :root{--navy:#06152d;--navy2:#0b2850;--blue:#1476c8;--gold:#f4b52d;--ink:#17243a;--muted:#66758b;--paper:#f3f6fb;--line:#e3e9f2;--green:#07865b;--red:#c44747}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.hero{background:#06152d;overflow:hidden}.hero img{display:block;width:100%;max-height:360px;object-fit:cover;object-position:center}
+.hero{position:relative;background:#06152d;overflow:hidden}.hero img{display:block;width:100%;max-height:360px;object-fit:cover;object-position:center}
+.hero-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(64%,1100px);padding:22px 30px 20px;text-align:center;background:rgba(4,18,43,.96);border:1px solid rgba(244,181,45,.58);border-radius:15px;box-shadow:0 14px 42px #03112688;color:#fff}
+.hero-brand h1{margin:0;color:#fff;font-size:clamp(30px,4.1vw,58px);line-height:1.04;letter-spacing:.035em;font-weight:900;text-shadow:0 3px 12px #0008}
+.hero-brand .hero-tagline{margin:9px 0 0;color:#ffd36c;font-size:clamp(12px,1.35vw,19px);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero-brand .hero-descriptor{margin:5px 0 0;color:#d7e5f7;font-size:clamp(10px,1vw,14px);letter-spacing:.13em;text-transform:uppercase}
+.community-placeholder{margin-top:20px;padding:13px 10px 2px;border-top:1px solid var(--line);color:#728096}
+.community-placeholder strong{display:block;margin-bottom:5px;color:#8793a5;font-size:10px;font-weight:800;letter-spacing:.13em}
+.community-placeholder span{display:block;font-size:11px;line-height:1.45}
 .topline{background:#081d3a;color:#cbd8e9;border-bottom:1px solid #17385e;padding:9px 4vw;display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.shell{max-width:1440px;margin:auto;padding:26px 24px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px}
+.shell{max-width:1440px;margin:auto;padding:26px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px}
 .sidebar{align-self:start;position:sticky;top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px #0b28500a}.mobile-close{display:none}
 .brand{font-weight:800;color:var(--navy);font-size:17px;line-height:1.2}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 .navtitle{margin:24px 0 9px;color:#8793a5;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#526176;padding:10px 11px;border-radius:9px;margin:3px 0;font-size:13px}.flag-icon{display:inline-block;width:22px;height:16px;object-fit:cover;border-radius:2px;flex:0 0 auto;vertical-align:middle}.nav a.active,.nav a:hover{background:#edf5ff;color:#075ca6;font-weight:700}.nav .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .side-note{margin-top:25px;padding:13px;border-radius:11px;background:#f5f8fc;color:#728096;font-size:11px}
-main{min-width:0}.mobilebar{display:none;align-items:center;justify-content:space-between;max-width:1440px;margin:0 auto;padding:10px 14px;background:#f3f6fb}.menu-btn{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 13px;color:var(--navy);font-weight:700}
+main{min-width:0;grid-column:1;grid-row:1}.sidebar{grid-column:2;grid-row:1} .mobilebar{display:none;align-items:center;justify-content:space-between;max-width:1440px;margin:0 auto;padding:10px 14px;background:#f3f6fb}.menu-btn{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 13px;color:var(--navy);font-weight:700}
 .eyebrow{color:#0871bd;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
 .headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:3px 0 20px}.headrow h1{margin:5px 0 0;font-size:clamp(25px,3vw,35px);line-height:1.15;color:var(--navy);letter-spacing:-.04em}.glance-hint{margin:6px 0 0;color:var(--muted);font-size:12px}.chart-note{margin:-8px 0 20px;color:var(--muted);font-size:11px;line-height:1.45}.market-heading{display:flex;align-items:center;gap:7px}.date{color:var(--muted);font-size:12px;text-align:right}
 .notice{display:flex;gap:11px;align-items:center;background:#fff8e7;border:1px solid #f4dfaa;color:#795a16;border-radius:12px;padding:12px 15px;margin-bottom:20px;font-size:12px}.notice strong{color:#65460a}
@@ -30,7 +37,7 @@ main{min-width:0}.mobilebar{display:none;align-items:center;justify-content:spac
 table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#78869a;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:11px 8px;border-bottom:1px solid #edf0f5}tr:last-child td{border:0}.tag{display:inline-block;background:#edf6ff;color:#1265a5;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700}
 .watchlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.watch{padding:14px;border-radius:11px;background:#f6f8fb}.watch b{display:block;color:var(--navy);font-size:13px}.watch span{font-size:11px;color:var(--muted)}
 .footer{text-align:center;color:#8793a5;font-size:11px;padding:12px}
-@media(max-width:900px){.shell{grid-template-columns:1fr;padding:18px 14px 40px}.sidebar{display:none;position:fixed;top:var(--menu-top,160px);left:12px;right:12px;z-index:1000;max-height:calc(100dvh - var(--menu-top,160px) - 12px);overflow-y:auto;box-shadow:0 18px 55px #06152d55}.sidebar.open{display:block}.mobilebar{display:flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{max-height:240px}.topline{padding:8px 14px}}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:18px 14px 40px}.sidebar{grid-column:auto;grid-row:auto;display:none;position:fixed;top:var(--menu-top,160px);left:12px;right:12px;z-index:1000;max-height:calc(100dvh - var(--menu-top,160px) - 12px);overflow-y:auto;box-shadow:0 18px 55px #06152d55}.sidebar.open{display:block}.mobilebar{display:flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{max-height:240px}.hero-brand{width:88%;padding:12px 12px 11px;border-radius:10px}.hero-brand h1{font-size:clamp(21px,6vw,32px)}.hero-brand .hero-tagline{font-size:clamp(9px,2.6vw,13px);letter-spacing:.1em;margin-top:6px}.hero-brand .hero-descriptor{font-size:9px;letter-spacing:.08em}.topline{padding:8px 14px}}
 @media(max-width:560px){.metric-chart{width:96px;min-width:80px}.metric{padding:11px}.metric strong{font-size:20px}.dashboard-promo{align-items:flex-start;flex-direction:column}.twocol,.watchlist{grid-template-columns:1fr}.headrow{align-items:flex-start;flex-direction:column}.date{text-align:left}.section{padding:16px}.grid{gap:9px}.metric{padding:13px}.metric strong{font-size:22px}}
 
 .scorecard{margin:0 0 21px;padding:17px 18px}
@@ -136,11 +143,11 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 </head>
 <body>
 <div class="topline"><span>Global markets • Weekly briefing</span><span>US · Singapore</span></div>
-<header class="hero"><img src="assets/weekly-markets-banner.webp?v=20261126" alt="Weekly Markets Update — US and Singapore markets" onerror="this.onerror=null;this.src='assets/weekly-markets-banner.png?v=20261126'"></header>
+<header class="hero"><img src="assets/weekly-markets-banner.png?v=20261129" alt="US and Singapore financial markets banner"><div class="hero-brand"><h1>THE MARKET FRAME</h1><p class="hero-tagline">US &amp; SINGAPORE MARKETS</p><p class="hero-descriptor">WEEKLY MARKET BRIEFING</p></div></header>
 <div class="mobilebar" id="mobilebar"><strong style="color:#09254a">Report navigation</strong><button class="menu-btn" id="menuToggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button></div>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
-<div class="brand">WEEKLY MARKETS UPDATE<small>Independent market briefing</small></div>
+<div class="brand">THE MARKET FRAME<small>US &amp; Singapore Markets</small></div>
 <div class="navtitle">27 November report</div>
 <nav class="nav">
 <a class="active" href="#overview"><span class="dot"></span> Market overview</a>
@@ -151,7 +158,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <nav class="nav">
 <a href="reports/2026-11-27.html">📁 &nbsp; 27 Nov 2026 <span class="tag">LATEST</span></a><a href="reports/2026-11-20.html">📁 &nbsp; 20 Nov 2026</a>
 </nav>
-<div class="side-note">Open the full weekly report for detailed analysis, source links and the complete event calendar.</div>
+<div class="side-note">Open the full weekly report for detailed analysis, source links and the complete event calendar.</div><div class="community-placeholder"><strong>COMMUNITY</strong><span>Singapore Investment Bloggers ↗</span></div>
 </aside>
 <main>
 
