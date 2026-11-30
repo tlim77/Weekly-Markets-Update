@@ -113,13 +113,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .site-update-date{display:block;margin-top:4px;color:#8793a5;font-size:9px;font-weight:700}
 @media(max-width:560px){.site-updates{padding:14px}.site-updates-list{grid-template-columns:1fr}.site-updates-head{display:block}}
 .site-update-title{display:block;color:var(--navy);font-size:12px;font-weight:800;line-height:1.35}
-.site-updates-more{margin-top:10px}
-.site-updates-more summary{cursor:pointer;list-style:none;text-align:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f6f8fb;color:#1265a5;font-size:11px;font-weight:800}
-.site-updates-more summary::-webkit-details-marker{display:none}
-.site-updates-more summary:after{content:"⌄";margin-left:7px;font-size:14px}
-.site-updates-more[open] summary:after{content:"⌃"}
-.site-updates-older{margin-top:9px}
-@media(min-width:561px){.site-updates-more{display:contents}.site-updates-more summary{display:none}.site-updates-more .site-updates-older{display:contents;margin-top:0}}
+.site-updates-toggle{display:none;margin-top:10px;width:100%;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f6f8fb;color:#1265a5;font-size:11px;font-weight:800}
+@media(max-width:560px){.site-updates-list:not(.show-all) .site-update:nth-child(n+4){display:none}.site-updates-toggle{display:block}}
 
 
 
@@ -178,14 +173,10 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">📊</span><div class="site-update-copy"><strong class="site-update-title">Weekly US &amp; Singapore Market Report — 27 November 2026</strong><p>Our latest report for 23–27 November 2026 is now available. Take a look at this week’s market highlights below, with the full report further down the page.</p><span class="site-update-date">28 Nov 2026 · Weekly report</span></div></div>
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">🗯️</span><div class="site-update-copy"><a href="comics.html">Average Down Investor — New comic</a><p>A fresh investing comic joins the collection.</p><span class="site-update-date">27 Nov 2026 · Comic</span></div></div>
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">Tariffs Are Back — Podcast episode 2</a><p>Why the proposed tariffs are not law yet, and what happens next.</p><span class="site-update-date">26 Nov 2026 · Podcast</span></div></div>
-    <details class="site-updates-more" open>
-      <summary>Show older updates (3)</summary>
-      <div class="site-updates-list site-updates-older">
-        <div class="site-update"><span class="site-update-icon" aria-hidden="true">🗯️</span><div class="site-update-copy"><a href="comics.html">The Semiconductor Stocks Investor — Comic</a><p>A new strip about the semiconductor investing theme.</p><span class="site-update-date">26 Nov 2026 · Comic</span></div></div>
-        <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">Jensen Huang Is Back at NVIDIA — Podcast episode 1</a><p>The board's decision, the open investigation and the new oversight.</p><span class="site-update-date">25 Nov 2026 · Podcast</span></div></div>
-      </div>
-    </details>
+    <div class="site-update"><span class="site-update-icon" aria-hidden="true">🗯️</span><div class="site-update-copy"><a href="comics.html">The Semiconductor Stocks Investor — Comic</a><p>A new strip about the semiconductor investing theme.</p><span class="site-update-date">26 Nov 2026 · Comic</span></div></div>
+    <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">Jensen Huang Is Back at NVIDIA — Podcast episode 1</a><p>The board's decision, the open investigation and the new oversight.</p><span class="site-update-date">25 Nov 2026 · Podcast</span></div></div>
   </div>
+  <button class="site-updates-toggle" type="button" aria-expanded="false">Show older updates (3)</button>
 </section>
 
 <div class="headrow" id="overview"><div><div class="eyebrow">Weekly market briefing</div><h1>Markets at a glance</h1><p class="glance-hint">The full weekly report is available further down this page.</p></div><div class="date">WEEK ENDING<br><strong>Friday, 27 November 2026</strong></div></div>
@@ -549,16 +540,14 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 
 <script>
 (function(){
-  const older=document.querySelector('.site-updates-more');
-  if(!older)return;
-  const mobile=window.matchMedia('(max-width:560px)');
-  function syncOlderUpdates(){
-    if(mobile.matches)older.removeAttribute('open');
-    else older.setAttribute('open','');
-  }
-  syncOlderUpdates();
-  if(mobile.addEventListener)mobile.addEventListener('change',syncOlderUpdates);
-  else window.addEventListener('resize',syncOlderUpdates);
+  const list=document.querySelector('.site-updates-list');
+  const toggle=document.querySelector('.site-updates-toggle');
+  if(!list||!toggle)return;
+  toggle.addEventListener('click',function(){
+    const expanded=list.classList.toggle('show-all');
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.textContent=expanded?'Show fewer updates':'Show older updates (3)';
+  });
 })();
 </script>
 </body></html>
