@@ -18,9 +18,11 @@ on:
     - cron: "45 10 * * 1-6"
     - cron: "0,15,30,45 11 * * 1-6"
     - cron: "0,15 12 * * 1-6"
+    # Late Singapore fallback: 21:00 and 21:15 SGT if earlier runs were missed.
+    - cron: "0,15 13 * * 1-6"
   workflow_dispatch:
 
-# Manual one-off trigger for Singapore Yahoo freshness test; the workflow also runs on push.
+# Push-triggered rerun to recover missed Singapore close updates; manual dispatch remains available.
 
 permissions:
   contents: write
