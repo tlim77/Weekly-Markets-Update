@@ -8,8 +8,10 @@ on:
       - "data/sti-constituents.json"
       - ".github/workflows/market-scorecard.yml"
   schedule:
-    # 06:00 Singapore time: 1–2 hours after the prior US close (depending on US daylight saving time).
-    - cron: "0 22 * * 0-5"
+    # US scorecard: 06:07 Singapore time, avoiding the exact-hour scheduling peak.
+    - cron: "7 22 * * 0-5"
+    # US retry: 06:22 Singapore time if the first scheduled run is missed.
+    - cron: "22 22 * * 0-5"
     # Singapore close update: 18:15 SGT, after the 17:00 close and closing auction.
     - cron: "15 10 * * 1-6"
     # Retry every 15 minutes if Yahoo Finance has not published the completed close.
@@ -20,7 +22,7 @@ on:
     - cron: "0,15 13 * * 1-6"
   workflow_dispatch:
 
-# Push-triggered rerun to recover missed Singapore close updates; manual dispatch remains available.
+# Push-triggered rerun also recovers missed scheduled updates; manual dispatch remains available.
 
 permissions:
   contents: write
