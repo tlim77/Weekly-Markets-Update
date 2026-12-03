@@ -22,6 +22,7 @@ on:
     - cron: "0,15 13 * * 1-6"
   workflow_dispatch:
 
+# Recovery run requested 3 Dec 2026 after the scheduled US scorecard update was missed.
 # Push-triggered rerun also recovers missed scheduled updates; manual dispatch remains available.
 
 permissions:
