@@ -12,6 +12,9 @@ on:
     - cron: "7 22 * * 0-5"
     # US retry: 06:22 Singapore time if the first scheduled run is missed.
     - cron: "22 22 * * 0-5"
+    # Additional US backups: 06:37 and 06:52 Singapore time.
+    - cron: "37 22 * * 0-5"
+    - cron: "52 22 * * 0-5"
     # Singapore close update: 18:15 SGT, after the 17:00 close and closing auction.
     - cron: "15 10 * * 1-6"
     # Retry every 15 minutes if Yahoo Finance has not published the completed close.
