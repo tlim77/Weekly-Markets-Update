@@ -96,6 +96,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .clock-zone{font-size:9px;color:var(--muted);font-weight:700;margin-left:5px;letter-spacing:0}
 .clock-status{flex:0 0 auto;border-radius:20px;padding:4px 7px;font-size:9px;line-height:1.2;font-weight:800;background:#fdecec;color:#b42318;white-space:nowrap}
 .clock-status.open{background:#e7f6ef;color:#08734e}
+.clock-schedule{margin-top:3px;color:var(--muted);font-size:9px;line-height:1.3;font-weight:600}
 @media(max-width:560px){.market-clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}.market-clock{padding:8px 9px;display:block}.clock-time{font-size:17px}.clock-status{display:inline-block;margin-top:5px}.clock-zone{font-size:8px;margin-left:3px}}
 
 
@@ -155,7 +156,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 
 <div class="market-clocks" aria-label="Live market clocks">
   <div class="market-clock">
-    <div class="clock-main"><div class="clock-market">🇺🇸 US Market</div><div><span class="clock-time" id="us-clock">--:--:--</span><span class="clock-zone" id="us-zone">ET</span></div></div>
+    <div class="clock-main"><div class="clock-market">🇺🇸 US Market</div><div><span class="clock-time" id="us-clock">--:--:--</span><span class="clock-zone" id="us-zone">ET</span></div><div class="clock-schedule" id="us-clock-schedule">23/5 sessions · Night 10am–5pm SGT · Day 5pm–9am · Pause 9–10am</div></div>
     <span class="clock-status" id="us-market-status">Market Closed</span>
   </div>
   <div class="market-clock">
@@ -375,9 +376,27 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   const usZone=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'short'});
   const sgTime=new Intl.DateTimeFormat('en-SG',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
   const parts=(fmt,date)=>Object.fromEntries(fmt.formatToParts(date).map(p=>[p.type,p.value]));
-  const usHolidays=new Set(['2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25']);
+  const usHolidays=new Set(['2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
   const sgHolidays=new Set(['2026-01-01','2026-02-17','2026-02-18','2026-03-21','2026-05-01','2026-05-27','2026-06-01','2026-08-10','2026-11-09','2026-12-25']);
-  const usEarlyCloses=new Set(['2026-11-27','2026-12-24']);
+  const usEarlyCloses=new Set(['2026-11-27','2026-12-24','2027-11-26','2027-12-24']);
+  function addDays(dateString,days){
+    const d=new Date(dateString+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);
+    return d.toISOString().slice(0,10);
+  }
+  function isUsBusinessDate(dateString){
+    const day=new Date(dateString+'T12:00:00Z').getUTCDay();
+    return day>=1&&day<=5&&!usHolidays.has(dateString);
+  }
+  function zoneOffsetMinutes(date,zone){
+    const p=parts(new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),date);
+    return (Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute),Number(p.second))-date.getTime())/60000;
+  }
+  function formatSgMinute(etMinute,offsetDifference){
+    const total=((etMinute+offsetDifference)%1440+1440)%1440;
+    const hour=Math.floor(total/60),minute=total%60;
+    const suffix=hour>=12?'pm':'am',displayHour=hour%12||12;
+    return displayHour+(minute?':'+String(minute).padStart(2,'0'):'')+suffix;
+  }
   function localParts(date,zone){
     const p=parts(new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),date);
     return {date:p.year+'-'+p.month+'-'+p.day,weekday:p.weekday,minute:Number(p.hour)*60+Number(p.minute)};
@@ -388,6 +407,21 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     el.classList.toggle('open',!!isOpen);
   }
   const weekday=x=>!['Sat','Sun'].includes(x.weekday);
+  function getUsSession(u){
+    const minute=u.minute,businessToday=isUsBusinessDate(u.date);
+    if(minute<240&&businessToday)return {open:true,label:'Overnight session'};
+    if(minute>=1260&&isUsBusinessDate(addDays(u.date,1)))return {open:true,label:'Overnight session'};
+    if(businessToday&&minute>=240&&minute<1200){
+      const regularClose=usEarlyCloses.has(u.date)?780:960;
+      if(minute<570)return {open:true,label:'Pre-market'};
+      if(minute<regularClose)return {open:true,label:'Regular session'};
+      return {open:true,label:'Post-market'};
+    }
+    if(minute>=1200&&minute<1260&&new Date(u.date+'T12:00:00Z').getUTCDay()>=1&&new Date(u.date+'T12:00:00Z').getUTCDay()<=4&&businessToday){
+      return {open:false,label:'Daily pause'};
+    }
+    return {open:false,label:'Market Closed'};
+  }
   function tick(){
     const now=new Date();
     const u=localParts(now,'America/New_York'),g=localParts(now,'Asia/Singapore');
@@ -395,11 +429,15 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(ut)ut.textContent=usTime.format(now);
     if(uz)uz.textContent=parts(usZone,now).timeZoneName;
     if(st)st.textContent=sgTime.format(now);
-    const usClose=usEarlyCloses.has(u.date)?780:960;
-    const usOpen=weekday(u)&&!usHolidays.has(u.date)&&u.minute>=570&&u.minute<usClose;
+    const usSession=getUsSession(u);
     const sgOpen=weekday(g)&&!sgHolidays.has(g.date)&&((g.minute>=540&&g.minute<720)||(g.minute>=780&&g.minute<1020));
-    setStatus('us-market-status',usOpen);
+    setStatus('us-market-status',usSession.open,usSession.label);
     setStatus('sg-market-status',sgOpen);
+    const schedule=document.getElementById('us-clock-schedule');
+    if(schedule){
+      const offsetDifference=480-zoneOffsetMinutes(now,'America/New_York');
+      schedule.textContent='23/5 · Night '+formatSgMinute(1260,offsetDifference)+'–'+formatSgMinute(240,offsetDifference)+' SGT · Day '+formatSgMinute(240,offsetDifference)+'–'+formatSgMinute(1200,offsetDifference)+' · Pause '+formatSgMinute(1200,offsetDifference)+'–'+formatSgMinute(1260,offsetDifference);
+    }
   }
   // The opening bell is enabled by default. Browsers may block autoplay until
   // the first ordinary user interaction; that interaction only unlocks audio
