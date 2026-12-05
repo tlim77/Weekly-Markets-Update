@@ -1,0 +1,63 @@
+Jensen Huang Faces the Senate — Smuggled Chips and a $280 Billion Friday
+Morning news · Two hosts · ~10 min
+
+On Thursday, Jensen Huang admitted under oath that computers with Nvidia chips are being smuggled to China — reversing years of denials. By Friday, Nvidia had delayed its quarterly filing and lost about $280 billion in market value. What did the Senate actually learn, and what comes next?
+
+Marcus: Welcome back. Today we are talking about the most dramatic week in Nvidia's history, because on Thursday, Jensen Huang sat under oath before the United States Senate, and by Friday, his company's stock had lost about two hundred eighty billion dollars of value.
+Maya: Let us start with what happened on Thursday, and why he was there at all.
+Marcus: On Thursday, December third, Huang testified for more than three hours before the Senate Banking Committee. It was his first public testimony before Congress since the scandal broke in late October, and it was about two things: whether Nvidia's most advanced A I chips are reaching China, and his relationship with a woman American officials say is a Chinese spy.
+Maya: A quick reminder of how we got here. Huang resigned as chief executive on November twelfth, over his affairs, and returned eleven days later after President Trump intervened. We covered that return in an earlier episode. This hearing was the reckoning that followed.
+Marcus: The headline from Thursday is an admission. For years, Huang dismissed reports that Nvidia's chips were being diverted to China. Under oath, asked by committee chairman Tim Scott, he said the opposite.
+Maya: What did he actually say?
+Marcus: His words were, quote, "Regretfully, I do believe that computers are being smuggled with our chips in it." That is a reversal, in public, under oath, of everything he had said before.
+Maya: But he did not admit that Nvidia itself broke the law.
+Marcus: No. He maintained that Nvidia has not knowingly sold restricted technology to customers it believed were diverting it to China, and he said Nvidia's own investigations had not found evidence that Megaspeed, the Singapore based company at the centre of the scandal, had diverted chips to China.
+Maya: Who is Megaspeed, and who is Alice Huang?
+Marcus: Megaspeed is a Singapore based cloud company under investigation by American authorities for possible chip smuggling. Alice Huang was a senior executive there, and she is the woman American officials say had contact with a Chinese spy agency. Huang said he met her in late twenty twenty three, and had a romantic relationship with her from late twenty twenty four to early twenty twenty six.
+Maya: And the relationship was not the only one.
+Marcus: No. Huang apologised for his extramarital affairs, including one with an Nvidia executive who reported to him. But he denied that his relationship with Alice Huang had compromised national security.
+Maya: There was one more detail from the House session earlier in the week. Nvidia's general counsel told lawmakers that Alice Huang had asked Jensen Huang for a job doing government relations for Nvidia in China. And another lawmaker said Huang had held a top secret security clearance until November.
+Marcus: What did the senators actually put to him as evidence?
+Maya: Two things, mainly. First, on Tuesday, December first, it was reported that three Chinese companies with ties to Alice Huang collectively possessed four hundred servers, twenty eight of which were equipped with Blackwell chips that are strictly prohibited from being exported to China.
+Marcus: And the second?
+Maya: Reports that Nvidia chips subject to military use export restrictions since twenty twenty three were used to enhance the A I system of a Chinese satellite owned by Iran. Huang was also asked when he first knew about possible diversions involving Megaspeed. He said he believed it was in twenty twenty five.
+Marcus: How hostile was the hearing?
+Maya: Rarely bipartisan, in the worst way for Huang. Republican chairman Tim Scott told him, quote, "Profit will never come before patriotism, and following the law has never been, nor will ever be, optional," and said Huang could be part of either the clean up crew or the cover up crew.
+Marcus: And the Democrats?
+Maya: Ranking Democrat Elizabeth Warren said the main questions were how Huang spent years boosting his company's profits by putting America's national security at risk, and why the government let him do that. Both sides were angry, for different reasons.
+Marcus: Did Huang concede anything else?
+Maya: He did. He told the committee, "I have to take it more seriously and I should have been more careful." In his opening statement he said, "The company and I see it more clearly now, the methods China and others might employ to obtain restricted technology. We are taking steps to strengthen our preparedness to address this dynamic."
+Marcus: The hearing was not only about chips. There was a lot about Trump.
+Maya: Yes. Senators questioned Huang about President Trump's role in his reinstatement, and about Nvidia's twenty five million dollar donation toward construction of Trump's White House ballroom. Huang denied any quid pro quo. He was also pressed on his support for tighter export controls, after years of pushing for Nvidia to be allowed to sell more products to China.
+Marcus: And this was his second time on Capitol Hill in three days.
+Maya: Right. On Tuesday, he sat for a marathon closed door session of nearly twelve hours with the House Foreign Affairs Committee and the House Select Committee on China. Lawmakers came out dissatisfied with his answers. On Wednesday, Nvidia's general counsel, Tim Teter, testified to the same two committees, and the Justice Department has sent Nvidia subpoenas as part of its investigations.
+Marcus: So what happens next?
+Maya: The committee ended Thursday by authorising the chairman to subpoena Commerce Secretary Howard Lutnick if he fails to appear before the panel on December seventeenth. Senators also called for Nvidia's board to be subpoenaed. Huang has agreed to a closed door hearing of the House Intelligence Committee on December tenth, and written answers to the Senate committee are due the same day.
+Marcus: Now, Friday. The stock market had its say, and it was brutal.
+Maya: On Thursday, Nvidia shares had slipped less than one percent, closing at one hundred fifty dollars and fifty seven cents. On Friday, they fell seven point eight one percent, closing at one hundred thirty eight dollars and eighty one cents. That is roughly two hundred eighty billion dollars of market value gone in a day, and the shares fell further after hours.
+Marcus: Was that all about the hearing?
+Maya: Not entirely. Two reports hit on Friday. The Wall Street Journal reported that OpenAI's annualised revenue was stuck near fifty billion dollars, almost twenty percent below its own target, which rattled the whole A I trade. The Nasdaq fell two point three seven percent, and the semiconductor index fell six point four percent.
+Marcus: But Nvidia had its own problem on Friday.
+Maya: It did. Semafor reported that Nvidia was expected to delay its quarterly ten Q filing, which was due on Friday. After the close, the company confirmed it, filing a late filing notice. It said the board's investigation into Huang had uncovered material weaknesses in its internal controls over financial reporting.
+Marcus: How serious is that?
+Maya: The company said its earlier conclusions about the effectiveness of those controls, and its auditor's related report, should no longer be relied upon. It also said its past financial statements were not misstated, and it expects to file within the five day extension, by December ninth.
+Marcus: A quick pause. Everything so far has been facts, from the hearing, the filings and market data. What follows is our opinion, not fact, and not financial advice.
+Maya: My opinion is that the admission is the moment that matters most. A chief executive reversing years of denials, under oath, in front of a bipartisan committee, changes the story from a compliance question to a credibility question. And Friday's filing delay turned it into a governance story as well, because now the board's own investigation has found weaknesses in how the company reports.
+Marcus: My opinion is a little different. The hearing did not prove that Nvidia knowingly broke the law, and Huang's denials on that point were consistent. But the pattern is what enraged the senators: a secret relationship with a woman linked to a spy agency, a top secret security clearance that lasted until November, servers with banned chips, and years of public denials. Even if no law was broken, that pattern is why both parties were united against him.
+Maya: I agree with that, and I would add one more thing. The market is no longer pricing just the demand for A I chips. On Friday, Nvidia fell on a filing delay and a controls warning, not on a chip order being cancelled. That is investors pricing governance risk, and governance risk is much harder to fix than a supply chain.
+Marcus: So the takeaway is this. On Thursday, December third, Jensen Huang admitted under oath that computers containing Nvidia chips are being smuggled to China, after years of denying it, while maintaining Nvidia did not knowingly sell restricted technology there. The Senate Banking Committee is now pursuing the Commerce Secretary and Nvidia's board, and on Friday the company delayed its quarterly filing after its board found material weaknesses in its financial controls, sending the shares down seven point eight one percent to one hundred thirty eight dollars and eighty one cents.
+Maya: And the dates to watch are simple. December ninth is the extended filing deadline. December tenth brings Huang's closed door House Intelligence hearing and his written answers to the Senate. December seventeenth is the Commerce Secretary's appearance, if he comes voluntarily. The hearing is over. The consequences are just starting.
+Marcus: That is it for today. The facts are in the show notes, and we will be back with the next episode when the news moves. Thanks for listening.
+Maya: Thanks for listening. See you next time.
+
+Takeaways
+- On Thursday 3 December 2026 Jensen Huang admitted under oath before the Senate Banking Committee that computers containing Nvidia chips are being smuggled to China — "Regretfully, I do believe that computers are being smuggled with our chips in it" — reversing years of public denials.
+- He maintained Nvidia did not knowingly sell restricted technology to customers it believed were diverting it, and said Nvidia's own investigations found no evidence Megaspeed diverted chips — but senators were shown three Chinese companies tied to Alice Huang holding 400 servers, 28 with banned Blackwell chips, and reports of restricted chips in a Chinese satellite owned by Iran.
+- The relationship: Huang met Alice Huang in late 2023 and had a romantic relationship from late 2024 to early 2026; he apologised for extramarital affairs including with an Nvidia executive who reported to him, denied it compromised national security, and she had asked him for a government-relations job at Nvidia in China, while he held a top-secret clearance until November.
+- Bipartisan fury: Tim Scott's "clean-up crew or cover-up crew" warning, Elizabeth Warren's questions on profits versus national security; the committee authorised a subpoena for Commerce Secretary Howard Lutnick if he does not appear on 17 December, and senators called for Nvidia's board to be subpoenaed.
+- Friday's fallout: NVDA fell 7.81% to $138.81, about $280bn of market value lost; after the close Nvidia filed a late 10-Q notice — the board's investigation found material weaknesses in internal controls, earlier conclusions on those controls should no longer be relied upon, though past statements were not misstated, with filing expected by 9 December. The OpenAI revenue report also hit the AI trade: Nasdaq down 2.37%.
+
+Question what you heard
+- Will the delayed 10-Q, due by 9 December, reveal more about what the board's investigation found — or settle the controls question?
+- What do Huang's written answers on 10 December and his closed-door House Intelligence hearing the same day add to what he said under oath?
+- Does Commerce Secretary Lutnick appear on 17 December, and does the committee follow through on subpoenaing Nvidia's board?
