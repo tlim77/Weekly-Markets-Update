@@ -95,7 +95,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .clock-time{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.035em;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock-zone{font-size:9px;color:var(--muted);font-weight:700;margin-left:5px;letter-spacing:0}
 .clock-status{flex:0 0 auto;border-radius:20px;padding:4px 7px;font-size:9px;line-height:1.2;font-weight:800;background:#fdecec;color:#b42318;white-space:nowrap}
-.clock-status.open{background:#e7f6ef;color:#08734e}
+.clock-status.open{background:#e7f6ef;color:#08734e}.clock-status small{display:block;font-size:8px;font-weight:700;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums;opacity:.85}.clock-status{text-align:center}
 .clock-schedule{margin-top:3px;color:var(--muted);font-size:9px;line-height:1.3;font-weight:600}
 @media(max-width:560px){.market-clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}.market-clock{padding:8px 9px;display:block}.clock-time{font-size:17px}.clock-status{display:inline-block;margin-top:5px}.clock-zone{font-size:8px;margin-left:3px}}
 
@@ -157,11 +157,11 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <div class="market-clocks" aria-label="Live market clocks">
   <div class="market-clock">
     <div class="clock-main"><div class="clock-market">🇺🇸 US Market</div><div><span class="clock-time" id="us-clock">--:--:--</span><span class="clock-zone" id="us-zone">ET</span></div><div class="clock-schedule" id="us-clock-schedule">23/5 sessions · Night 10am–5pm SGT · Day 5pm–9am · Pause 9–10am</div></div>
-    <span class="clock-status" id="us-market-status">Market Closed</span>
+    <span class="clock-status" id="us-market-status"><span id="us-market-label">Market Closed</span><small id="us-countdown">--:--:--</small></span>
   </div>
   <div class="market-clock">
     <div class="clock-main"><div class="clock-market">🇸🇬 Singapore Market</div><div><span class="clock-time" id="sg-clock">--:--:--</span><span class="clock-zone">SGT</span></div></div>
-    <span class="clock-status" id="sg-market-status">Market Closed</span>
+    <span class="clock-status" id="sg-market-status"><span id="sg-market-label">Market Closed</span><small id="sg-countdown">--:--:--</small></span>
   </div>
 </div>
 
@@ -403,7 +403,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   }
   function setStatus(id,isOpen,label){
     const el=document.getElementById(id);if(!el)return;
-    el.textContent=label|| (isOpen?'Market Open':'Market Closed');
+    const labelEl=document.getElementById(id.replace('-status','-label'));
+    if(labelEl)labelEl.textContent=label|| (isOpen?'Market Open':'Market Closed');
     el.classList.toggle('open',!!isOpen);
   }
   const weekday=x=>!['Sat','Sun'].includes(x.weekday);
@@ -422,6 +423,30 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     }
     return {open:false,label:'Market Closed'};
   }
+  function getSgOpen(g){
+    return weekday(g)&&!sgHolidays.has(g.date)&&((g.minute>=540&&g.minute<720)||(g.minute>=780&&g.minute<1020));
+  }
+  const countdownTargets={};
+  function nextTransition(market,now,isOpen){
+    const cached=countdownTargets[market];
+    if(cached&&cached.isOpen===isOpen&&cached.at>now.getTime())return cached.at;
+    const zone=market==='us'?'America/New_York':'Asia/Singapore';
+    const start=Math.floor(now.getTime()/60000)*60000+60000;
+    for(let i=0;i<8*24*60;i++){
+      const candidate=new Date(start+i*60000),p=localParts(candidate,zone);
+      const open=market==='us'?getUsSession(p).open:getSgOpen(p);
+      if(open!==isOpen){countdownTargets[market]={isOpen:isOpen,at:candidate.getTime()};return candidate.getTime();}
+    }
+    return now.getTime();
+  }
+  function showCountdown(market,now,isOpen){
+    const el=document.getElementById(market+'-countdown');if(!el)return;
+    const target=nextTransition(market,now,isOpen);
+    let seconds=Math.max(0,Math.floor((target-now.getTime())/1000));
+    const h=Math.floor(seconds/3600);seconds%=3600;
+    const m=Math.floor(seconds/60),sec=seconds%60;
+    el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+(isOpen?' to close':' to open');
+  }
   function tick(){
     const now=new Date();
     const u=localParts(now,'America/New_York'),g=localParts(now,'Asia/Singapore');
@@ -429,10 +454,11 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(ut)ut.textContent=usTime.format(now);
     if(uz)uz.textContent=parts(usZone,now).timeZoneName;
     if(st)st.textContent=sgTime.format(now);
-    const usSession=getUsSession(u);
-    const sgOpen=weekday(g)&&!sgHolidays.has(g.date)&&((g.minute>=540&&g.minute<720)||(g.minute>=780&&g.minute<1020));
+    const usSession=getUsSession(u),sgOpen=getSgOpen(g);
     setStatus('us-market-status',usSession.open,usSession.label);
     setStatus('sg-market-status',sgOpen);
+    showCountdown('us',now,usSession.open);
+    showCountdown('sg',now,sgOpen);
     const schedule=document.getElementById('us-clock-schedule');
     if(schedule){
       const offsetDifference=480-zoneOffsetMinutes(now,'America/New_York');
