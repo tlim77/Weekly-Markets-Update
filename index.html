@@ -449,7 +449,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     let seconds=Math.max(0,Math.floor((target-now.getTime())/1000));
     const h=Math.floor(seconds/3600);seconds%=3600;
     const m=Math.floor(seconds/60),sec=seconds%60;
-    el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+(customCountdown|| (isOpen?'to close':'to open'));
+    el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+' '+(customCountdown|| (isOpen?'to close':'to open'));
   }
   function tick(){
     const now=new Date();
