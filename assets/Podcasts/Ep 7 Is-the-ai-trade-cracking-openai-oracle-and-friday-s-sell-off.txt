@@ -1,0 +1,50 @@
+Is the AI Trade Cracking? — OpenAI, Oracle and Friday's Sell-Off
+Morning news · Two hosts · ~8 min
+
+On Friday the S&P 500 fell 1.47% in a week that was otherwise flat — and almost all the damage was in AI. The trigger was a report that OpenAI's revenue has stalled. Is the AI trade cracking, or just repricing?
+
+Marcus: Welcome back. Today we are talking about Friday, because the stock market had a bad day, and the strange part is that most of the market did not. The damage was almost all in one place: artificial intelligence.
+Maya: Let us start with the numbers, because they are striking.
+Marcus: On Friday, December fourth, the S and P 500 fell one point four seven percent, closing at seven thousand two hundred ninety seven. The Nasdaq fell two point three seven percent. The Dow fell zero point seven seven percent. And the fear index, the V I X, jumped almost eighteen percent.
+Maya: But the week as a whole was flat.
+Marcus: Exactly. The S and P finished the week down just zero point zero one percent, after being up about one point five percent through Thursday. Friday took back the whole week, and it took it back from one corner of the market.
+Maya: Which stocks fell hardest?
+Marcus: Nvidia fell seven point eight one percent, closing at one hundred thirty eight dollars and eighty one cents, wiping out roughly two hundred seventy billion dollars of market value. A M D fell eight percent. Broadcom fell seven point eight two percent. Oracle fell nine point four four percent, its lowest close in more than three years. CoreWeave fell twelve point two three percent. Arm fell ten point one five percent. The semiconductor fund fell six point zero five percent.
+Maya: And the rest of the market?
+Marcus: Barely moved. The equal weight S and P, which gives every stock the same weight instead of letting the giants dominate, fell just zero point zero seven percent on Friday. The average stock is near its high. The A I complex is in a deep drawdown.
+Maya: So what triggered it?
+Marcus: A report from the Wall Street Journal, late on Thursday. It said OpenAI ended November with about fifty billion dollars in annualised revenue, roughly unchanged from the end of September, and nearly twenty percent below its own internal target for the fourth quarter.
+Maya: Why does one company's revenue matter so much to the whole sector?
+Marcus: Because OpenAI is the customer behind the whole buildout. Oracle's computing contract with OpenAI is reportedly worth about three hundred billion dollars. About one sixth of CoreWeave's business comes from OpenAI contracts. Broadcom designs the custom chips OpenAI uses. When the biggest buyer of A I computing says its own revenue has stalled, every company that built capacity for it has a problem.
+Maya: And Nvidia had its own problem on the same day.
+Marcus: It did, and we covered it in the last episode. Semafor reported that Nvidia was expected to delay its quarterly ten Q filing, and after the close the company confirmed it, saying its board's investigation had found material weaknesses in its financial controls. So Friday had two triggers at once: the OpenAI report, and Nvidia's filing.
+Maya: Let us talk about the credit side, because that is where this story changed.
+Marcus: For weeks, the worry was demand: will anyone pay for all this A I capacity? On Friday, the worry became credit: can the borrowers pay for it? Oracle carries more than one hundred twenty five billion dollars of debt, and the cost of insuring that debt against default is at record highs. CoreWeave rents out A I computing, and its shares are now sixty five point three percent below their high.
+Maya: How far have these stocks fallen from their peaks?
+Marcus: Nvidia is forty three percent below its fifty two week high. The semiconductor fund is thirty four point four percent below its high. Oracle is sixty one percent below its high. CoreWeave, sixty five point three percent. Even Microsoft, the most diversified of the group, is nineteen point five percent below its high.
+Maya: But not every chip stock is falling.
+Marcus: No, and that is the interesting part. Over the last twenty days, Nvidia is down twenty three point six percent, Oracle down fifteen point three percent, Microsoft down sixteen percent. But A M D is up eleven point six percent, and Broadcom is up eight point eight percent. The market is separating chip suppliers with their own product cycles from the names carrying financing, governance or customer concentration risk. Friday's synchronised selloff was the exception, not the rule.
+Maya: What comes next? There is a lot packed into this week.
+Marcus: Wednesday is the big day. The Federal Reserve announces its decision at two in the afternoon, Eastern time, and a quarter point hike is widely expected. After the close, Broadcom reports its fiscal fourth quarter results, with analysts expecting about thirty four point nine billion dollars of revenue and about three dollars eighty two of earnings per share. And Wednesday is also the day Nvidia's five day filing extension expires.
+Maya: And after Wednesday?
+Marcus: Thursday brings November's consumer price index, and next Monday, December fourteenth, Oracle reports earnings. Adobe reports on Tuesday. So the market gets a new answer almost every day this week.
+Maya: A quick pause. Everything so far has been facts, from market data, company filings and press reports. What follows is our opinion, not fact, and not financial advice.
+Marcus: My opinion is that this is a repricing, not a collapse. The A I buildout is still happening. Broadcom's own guidance for the quarter was about thirty four point eight billion dollars of revenue, up ninety three percent from a year earlier. What is being repriced is the financing model: borrowed money, one giant customer, and valuations that assumed the revenue would keep doubling. That model is being questioned, and that is healthy, even if it hurts.
+Maya: My opinion is a little different. I think the risk is concentration. One customer, OpenAI, sits at the centre of too many balance sheets: Oracle's three hundred billion dollar contract, CoreWeave's rental business, Broadcom's custom chips. If OpenAI's revenue has stalled, the whole chain wobbles at once, and Friday showed how fast that wobble spreads. Diversification is the only defence, and the A I trade has very little of it.
+Marcus: I agree with that, and I would add one more thing. The market is now asking a question it did not ask a year ago: who pays, and with what? A year ago, the question was whether the technology works. Now the technology works, and the question is whether the money works. That is a harder question, and it will take more than one earnings report to answer.
+Maya: So the takeaway is this. On Friday, December fourth, the A I trade cracked: the Nasdaq fell two point three seven percent, Nvidia fell seven point eight one percent, Oracle nine point four four percent and CoreWeave twelve point two three percent, while the equal weight S and P barely moved. The trigger was a report that OpenAI's annualised revenue is stuck near fifty billion dollars, about twenty percent below its own target, and Nvidia's delayed filing added a second shock on the same day. The story has moved from demand to credit, and the next test is Broadcom's earnings on Wednesday.
+Marcus: And the question to watch is simple. Does Broadcom's report on Wednesday calm the market, or confirm it? If the biggest custom chip maker still sees demand growing, Friday was a scare. If it does not, Friday was a warning. We will know by Thursday morning.
+Maya: That is it for today. The facts are in the show notes, and we will be back with the next episode when the news moves. Thanks for listening.
+Marcus: Thanks for listening. See you next time.
+
+Takeaways
+- On Friday 4 December 2026 the AI trade cracked: the Nasdaq fell 2.37% and the S&P 500 fell 1.47% to 7,297.07, yet the S&P finished the week down only 0.01% — and the equal-weight S&P fell just 0.07% on Friday, so the damage was concentrated in AI.
+- The falls: Nvidia down 7.81% to $138.81 (about $270bn of market value), AMD down 8.01%, Broadcom down 7.82% to $317.18, Oracle down 9.44% to $97.52, CoreWeave down 12.23% to $47.94, Arm down 10.15%, the semiconductor fund down 6.05%.
+- The trigger: a Wall Street Journal report that OpenAI's annualised revenue is stuck near $50bn, flat since end-September and about 20% below its own Q4 target — and OpenAI is the customer behind the buildout, with Oracle's roughly $300bn computing contract, about one sixth of CoreWeave's business, and Broadcom's custom chips.
+- Friday had a second trigger: Nvidia's delayed 10-Q filing and the material weaknesses its board found in internal controls, covered in episode 5 — and the story has moved from demand risk to credit risk, with Oracle carrying more than $125bn of debt and its credit-default swaps at record highs.
+- The drawdowns: Nvidia 43% below its 52-week high, the semiconductor fund 34.4% below its high, Oracle 61% below its high, CoreWeave 65.3% below its high — yet over the last 20 days AMD is up 11.6% and Broadcom up 8.8%, so the market is separating product-cycle names from financing and concentration risk.
+
+Question what you heard
+- Does Broadcom's report on Wednesday calm the market, or confirm it — with consensus at about $34.9bn of revenue and about $3.82 of earnings per share?
+- Does Nvidia file its 10-Q by the Wednesday deadline, and does the filing explain what the board's investigation found?
+- If OpenAI's revenue really has stalled, which link in the chain breaks next — Oracle's debt, CoreWeave's rentals, or the custom-chip orders?
