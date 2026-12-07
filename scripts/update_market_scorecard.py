@@ -233,8 +233,20 @@ def build_us() -> tuple[dict, str]:
     prices = download_prices(universe, "18mo")
     if "^GSPC" not in prices or "^VIX" not in prices:
         raise RuntimeError("S&P 500 or VIX history unavailable")
-    index = prices["^GSPC"]
-    as_of = index.index[-1]
+    index = prices["^GSPC"].copy()
+    # US scorecard remains anchored to the regular NYSE close. Ignore Yahoo's
+    # in-progress daily candle during extended/23-hour trading or manual runs.
+    expected_session = latest_completed_session(
+        "XNYS", "America/New_York", 16, 15
+    )
+    index = index.loc[index.index.normalize() <= expected_session]
+    if index.empty or index.index[-1].normalize() < expected_session:
+        latest_date = index.index[-1].date() if not index.empty else "none"
+        raise RuntimeError(
+            f"S&P 500 data has no completed regular close for {expected_session.date()} "
+            f"(latest available row: {latest_date})"
+        )
+    as_of = expected_session
     index = latest_on_or_before(index, as_of)
     trend, trend_detail = trend_score(index)
     pct_above, above, covered = breadth(prices, symbols, as_of, 0.80)
@@ -323,11 +335,16 @@ def fetch_yahoo_sti_direct(target_date: pd.Timestamp) -> tuple[pd.Timestamp, flo
     return matching[-1]
 
 
-def latest_completed_session(calendar_name: str) -> pd.Timestamp:
-    now_sg = datetime.now(ZoneInfo("Asia/Singapore"))
-    today = now_sg.date()
-    # A session is not complete until after the SGX closing auction.
-    if now_sg.hour < 17 or (now_sg.hour == 17 and now_sg.minute < 10):
+def latest_completed_session(
+    calendar_name: str,
+    timezone_name: str = "Asia/Singapore",
+    close_hour: int = 17,
+    close_minute: int = 10,
+) -> pd.Timestamp:
+    """Return the latest session whose regular close and closing buffer have passed."""
+    local_now = datetime.now(ZoneInfo(timezone_name))
+    today = local_now.date()
+    if (local_now.hour, local_now.minute) < (close_hour, close_minute):
         today -= timedelta(days=1)
     calendar = xcals.get_calendar(calendar_name)
     start = (today - timedelta(days=10)).isoformat()
