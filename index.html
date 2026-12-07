@@ -461,7 +461,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(st)st.textContent=sgTime.format(now);
     const usSession=getUsSession(u),sgState=getSgState(g);
     setStatus('us-market-status',usSession.open,usSession.label);
-    setStatus('sg-market-status',sgState.open,sgState.label);
+    setStatus('sg-market-status',sgState.open,sgState.label==='Market Break'?'Market Break':(sgState.open?'📈 ':'🔴 ')+sgState.label);
     const sgCard=document.getElementById('sg-clock')?.closest('.market-clock');if(sgCard)sgCard.classList.toggle('is-break',sgState.label==='Market Break');
     showCountdown('us',now,usSession.open);
     showCountdown('sg',now,sgState.open,sgState.countdown);
