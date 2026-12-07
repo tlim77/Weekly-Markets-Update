@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<meta name="description" content="Kopi Chat — Singapore, US and global current affairs, beyond markets and finance.">
+<title>Kopi Chat | The Market Frame</title>
+<style>
+
+:root{--navy:#06152d;--navy2:#0b2850;--blue:#1476c8;--gold:#f4b52d;--ink:#17243a;--muted:#66758b;--paper:#f3f6fb;--line:#e3e9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topline{background:#081d3a;color:#cbd8e9;border-bottom:1px solid #17385e;padding:9px 4vw;display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero{background:#06152d;overflow:hidden}
+.hero img{display:block;width:100%;max-height:360px;object-fit:cover;object-position:center}
+.shell{max-width:1180px;margin:auto;padding:28px 22px 60px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.brand{font-weight:850;color:var(--navy);font-size:15px;line-height:1.2;text-decoration:none}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.navlinks{display:flex;gap:9px;flex-wrap:wrap}.navlinks a{color:#526176;text-decoration:none;padding:8px 11px;border-radius:9px;font-size:13px}.navlinks a:hover,.navlinks a.active{background:#e8f2ff;color:#075ca6;font-weight:750}
+.eyebrow{color:#0871bd;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.04em;color:var(--navy);margin:7px 0 10px}
+.intro{color:var(--muted);max-width:650px;margin:0 0 25px}
+.episode{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 32px #0b28500b}
+.episode-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:0}
+.episode-copy{padding:clamp(20px,4vw,36px)}
+.kicker{display:inline-block;background:#edf5ff;color:#1265a5;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.035em;color:var(--navy);margin:15px 0 10px}
+.summary{color:#526176;margin:0 0 18px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-bottom:18px}
+audio{display:block;width:100%;height:46px;margin:8px 0 0}
+.cover{min-height:310px;background:#081d3a;display:flex;align-items:center;justify-content:center}
+.cover img{width:100%;height:100%;min-height:310px;max-height:420px;object-fit:cover}
+.transcript{border-top:1px solid var(--line);padding:22px clamp(20px,4vw,36px) 30px}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--navy);font-weight:800;font-size:15px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"＋";font-size:20px;color:var(--blue)}
+details[open] summary:after{content:"−"}
+.transcript-body{max-width:820px;padding-top:18px;color:#344258}
+.transcript-body h3{color:var(--navy);font-size:16px;margin:20px 0 8px}
+.transcript-body p{margin:0 0 13px}
+.transcript-body ul{padding-left:21px;margin:8px 0 18px}
+.transcript-body li{margin:0 0 8px}
+.transcript-image{display:block;width:min(100%,680px);height:auto;max-height:440px;object-fit:contain;margin:24px auto 0;border-radius:12px}
+.archive{margin-top:25px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}
+.archive h2{font-size:18px;margin:0 0 5px}.archive p{font-size:12px;color:var(--muted);margin:0}
+.footer{text-align:center;color:#8793a5;font-size:11px;padding:26px 0 0}
+@media(max-width:720px){.hero{display:none}.shell{padding:20px 14px 42px}.episode-top{grid-template-columns:1fr}.cover{grid-row:1;min-height:0}.cover img{min-height:0;max-height:320px}.episode-copy{padding:22px 18px}nav{align-items:flex-start;flex-direction:column;margin-bottom:24px}.navlinks{width:100%}}
+
+</style>
+</head>
+<body>
+<div class="topline"><span>Current affairs • Singapore · US · World</span><span>The Market Frame</span></div>
+<header class="hero"><img src="assets/weekly-markets-banner.webp?v=20261207" alt="The Market Frame" onerror="this.onerror=null;this.src='assets/weekly-markets-banner.png?v=20261207'"></header>
+<div class="shell">
+<nav aria-label="Main navigation">
+<a class="brand" href="index.html">THE MARKET FRAME<small>Independent stories and perspectives</small></a>
+<div class="navlinks"><a href="index.html">Home</a><a href="dashboard.html">Market Dashboard</a><a href="podcasts.html">🎧 Podcasts</a><a class="active" href="kopi-chat.html" aria-current="page">☕ Kopi Chat</a><a href="comics.html">🗯️ Comics</a></div>
+</nav>
+<header>
+<div class="eyebrow">Current affairs · Over a cup of kopi</div>
+<h1>☕ Kopi Chat</h1>
+<p class="intro">Singapore, US and global news beyond finance and the stock markets. Straight talk, curious questions and a little kopitiam conversation.</p>
+</header>
+<main>
+<article class="episode">
+<div class="episode-top">
+<div class="episode-copy">
+<span class="kicker">Latest episode · Episode 1</span>
+<h2>OCBC Blocks AI Agents — Who Pays When the Bot Buys?</h2>
+<p class="summary">Kopi Chat opens at the kopitiam: OCBC has blocked AI agents like Muse from doing your banking — Marcus and Maya talk through who else is slamming the door, which banks are building a side gate, and the question nobody can answer yet: if the bot buys the wrong thing, who pays?</p>
+<div class="meta"><span>Uploaded: 7 December 2026</span><span>•</span><span>Morning news</span><span>•</span><span>Two hosts</span><span>•</span><span>Approximately 8 minutes</span></div>
+<audio controls preload="metadata" aria-label="Play OCBC Blocks AI Agents — Who Pays When the Bot Buys?">
+<source src="assets/Kopi%20Chat/Ep%201%20Ocbc-blocks-ai-agents-who-pays-when-the-bot-buys-podcast-episode.mp3" type="audio/mpeg">
+Your browser does not support the audio player. <a href="assets/Kopi%20Chat/Ep%201%20Ocbc-blocks-ai-agents-who-pays-when-the-bot-buys-podcast-episode.mp3">Listen to the MP3</a>.
+</audio>
+</div>
+<div class="cover"><img src="assets/Kopi%20Chat/Ep%201%20Ocbc-blocks-ai-agents-who-pays-when-the-bot-buys-podcast-episode.jpg" alt="OCBC Blocks AI Agents — Who Pays When the Bot Buys? episode artwork"></div>
+</div>
+<div class="transcript">
+<details><summary>Read the full episode transcript</summary>
+<div class="transcript-body">
+<p>Marcus: Welcome to Kopi Chat. New show, same two of us, completely different vibe. No charts today. Just kopi, current affairs, and whatever caught our eye this week.</p>
+<p>Maya: And what caught our eye this week is a story about us. Well, sort of us.</p>
+<p>Marcus: Right. OCBC has blocked AI agents from doing your banking for you. Agents like Muse. And yes, this podcast is made with the help of an AI agent. So we are, technically, reporting on our own ban.</p>
+<p>Maya: We are the news. Anyway, here is what happened.</p>
+<p>Marcus: OCBC put safeguards in place to detect and stop AI agents from getting into its internet and mobile banking, or doing anything on their own inside it. That is from Hadar Michaelis, the bank's head of group technology information security.</p>
+<p>Maya: And The Straits Times tested it. They told Muse to log into an OCBC account. First try: access denied. The agent could not even reach the login page.</p>
+<p>Marcus: But then, after a few more tries, it got in. No extra prompting. It reached the login page and asked the user to type in her credentials. So the block worked, and then it did not. Which is the whole story in one sentence, really.</p>
+<p>Maya: OCBC is not alone. JPMorgan Chase blocked AI agents from customer accounts in October, and went further, blocking them from using customers' credit cards to make purchases. Morgan Stanley did the same. So did Charles Schwab, Neiman Marcus and Kohl's.</p>
+<p>Marcus: But not everyone is slamming the door. Walmart has opened its platform to AI agents. And Amazon tried to stop Perplexity's shopping agent, but a US appeals court lifted the block in August. So the world is split: banks say no, shops say come on in.</p>
+<p>Maya: Let us come home to Singapore. All three local banks have warned customers not to hand their banking passwords to an AI agent. DBS, OCBC, UOB, all three.</p>
+<p>Marcus: DBS chief executive Tan Su Shan put it in a way that made me laugh, because it is also a genuine legal puzzle. She said every bank now has to look at its terms and conditions and work out whether an AI agent used by its own customer counts as a first party or a third party.</p>
+<p>Maya: Think about that. You tell your own helper to pay your bill. Is that you, or is that someone else? The bank genuinely does not know yet.</p>
+<p>Marcus: DBS is actively discouraging customers from sharing credentials, because, in her words, you just do not know how and what the agent is going to do with them. But the bank is also studying how customers could use agents for lower risk transactions, safely.</p>
+<p>Maya: UOB has effectively ring fenced it, according to its chief financial officer Leong Yung Chee. And the head of UOB's innovation group, Lee Zhu Kuang, said the plumbing has to be ready first: customer consent, authentication, and a proper record of everything the agent does.</p>
+<p>Marcus: OCBC's group chief executive, Tan Teck Long, was blunter. He said the bank will not allow third party agents to interact with it, like transferring money out on their own.</p>
+<p>Maya: Standard Chartered has also blocked outside agents from its systems here, but it is looking at building safe, governed pathways for agents to transact for organisations. So the door is closed, but they are building a side gate.</p>
+<p>Marcus: So why are the banks so nervous? One word: prompt injection.</p>
+<p>Maya: Explain that one, because it sounds like a spy movie.</p>
+<p>Marcus: An AI agent reads things to do its job: websites, documents, messages. An attacker can hide malicious instructions inside that content, and the agent follows them without realising. It is like someone slipping a fake note into your shopping list.</p>
+<p>Maya: And then there is the question nobody can answer: if the bot buys the wrong thing, who pays?</p>
+<p>Marcus: The bot cannot pay. It is not a legal entity. You cannot sue a bot. Sumyutha Sivamani, a partner at RPC Premier Law, said that in Singapore, the bill could land on the consumer, the company behind the AI service, or the merchant, depending on what the consumer authorised, what the contract says, and what caused the error.</p>
+<p>Maya: In the United States, some banks have already answered it their way. Citibank and Wells Fargo tell customers they are responsible for mistakes their AI agents make. Use the bot at your own risk.</p>
+<p>Marcus: Meta, which makes Muse, says the agent will always ask for approval before buying anything or sending an email, and users can set limits on which apps it can touch.</p>
+<p>Maya: And what do actual users think? The Straits Times spoke to a twenty nine year old software engineer, Grant Lee. He uses AI agents every day, for coding, research, his daily newsletter. But he draws the line at things he cannot undo, like online shopping.</p>
+<p>Marcus: His line was good: an AI agent being able to act on its own is both its greatest strength and danger. He said ideally he would always know what it is doing, but it is not practical to babysit an AI agent at all times.</p>
+<p>Maya: Which is fair. Nobody wants to watch their helper the way you watch a toddler with a marker.</p>
+<p>Marcus: There is also a regulator in the room. In July, the Monetary Authority of Singapore proposed a framework for AI agents in financial services, with checkpoints to verify and record what an agent plans to do before it does it.</p>
+<p>Maya: So the future is not a ban forever. It is a checklist.</p>
+<p>Marcus: Exactly. And here is a quick pause. Everything so far has been facts, from the banks, the regulator and the people quoted. What follows is our opinion, not fact, and not financial advice.</p>
+<p>Maya: My opinion is that the banks are right, for now. A bank is not a shopping website. If a bot buys the wrong shoes, you return them. If a bot moves your money to the wrong place, good luck. Until the consent and the audit trail are solid, a block is the honest answer.</p>
+<p>Marcus: My opinion is a little different. I think the block is a speed bump, not a wall. Customers want this. The banks know they want this. DBS is already studying low risk transactions, StanChart is building governed pathways. The bank that figures out safe agent banking first wins the customers who live on their phones.</p>
+<p>Maya: And the funny part is, the agents are not going away. Muse made its debut in Singapore in October, and it is marketed as the first AI personal agent for mainstream consumers. The genie is out of the bottle. It has a furry mascot and everything.</p>
+<p>Marcus: So the takeaway is this. OCBC has blocked third party AI agents like Muse from its banking platform, joining JPMorgan, Morgan Stanley and others around the world. DBS, UOB and Standard Chartered are all cautious, but they are all working on safe ways to let agents in. The open questions are who the agent counts as, first party or third party, and who pays when it gets it wrong.</p>
+<p>Maya: And the thing to watch is the MAS framework, and whether DBS or StanChart opens that governed pathway first. The bank that does will have a very good story to tell.</p>
+<p>Marcus: That is it for our first Kopi Chat. Same time, same kopitiam, next week. Thanks for listening.</p>
+<p>Maya: Thanks for listening. See you next time.</p>
+
+<h3>Key takeaways</h3><ul><li>OCBC has blocked third-party AI agents like Muse from its banking platform, with safeguards to detect and stop autonomous activity in its internet and mobile banking.</li>
+<li>JPMorgan Chase, Morgan Stanley, Charles Schwab, Neiman Marcus and Kohl's have also moved to block AI agents, while Walmart has opened its platform to them.</li>
+<li>DBS, OCBC and UOB all warn customers not to share banking credentials with AI agents; DBS is studying lower-risk transactions, UOB has ring-fenced agent use, and Standard Chartered is building governed pathways.</li>
+<li>The liability question is unresolved: bots are not legal entities, and in Singapore the bill could fall on the consumer, the AI company or the merchant, while in the US Citibank and Wells Fargo say the customer is responsible.</li>
+<li>MAS proposed a framework in July 2026 with checkpoints to verify and record an agent's planned actions before execution — the likely path to safe agent banking.</li></ul>
+<h3>Questions to consider</h3><ul><li>Should banks block AI agents outright, or build safe pathways for them?</li>
+<li>If an AI agent makes a mistake with your money, who should pay — you, the bank, or the company behind the agent?</li>
+<li>Would you let an AI agent pay your bills if the bank guaranteed the transaction?</li></ul>
+<img class="transcript-image" src="assets/Kopi%20Chat/Ep%201%20Ocbc-blocks-ai-agents-who-pays-when-the-bot-buys-podcast-episode.jpg" alt="Kopi Chat episode artwork">
+</div></details>
+</div>
+</article>
+<section class="archive"><h2>Episode archive</h2><p>More Kopi Chat episodes will appear here, newest first.</p></section>
+</main>
+<div class="footer">The Market Frame · Kopi Chat · Current affairs, not investment advice.</div>
+</div>
+</body>
+</html>
