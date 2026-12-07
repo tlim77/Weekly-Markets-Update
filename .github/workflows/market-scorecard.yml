@@ -63,3 +63,5 @@ jobs:
             git commit -m "Update daily market conditions scorecard"
             git push
           fi
+
+# Manual recovery trigger: 7 Dec 2026 SG scorecard refresh.
