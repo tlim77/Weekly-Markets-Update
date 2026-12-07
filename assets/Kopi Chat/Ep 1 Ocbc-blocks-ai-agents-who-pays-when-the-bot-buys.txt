@@ -1,0 +1,53 @@
+OCBC Blocks AI Agents — Who Pays When the Bot Buys?
+Morning news · Two hosts · ~8 min
+
+Kopi Chat opens at the kopitiam: OCBC has blocked AI agents like Muse from doing your banking — Marcus and Maya talk through who else is slamming the door, which banks are building a side gate, and the question nobody can answer yet: if the bot buys the wrong thing, who pays?
+
+Marcus: Welcome to Kopi Chat. New show, same two of us, completely different vibe. No charts today. Just kopi, current affairs, and whatever caught our eye this week.
+Maya: And what caught our eye this week is a story about us. Well, sort of us.
+Marcus: Right. OCBC has blocked AI agents from doing your banking for you. Agents like Muse. And yes, this podcast is made with the help of an AI agent. So we are, technically, reporting on our own ban.
+Maya: We are the news. Anyway, here is what happened.
+Marcus: OCBC put safeguards in place to detect and stop AI agents from getting into its internet and mobile banking, or doing anything on their own inside it. That is from Hadar Michaelis, the bank's head of group technology information security.
+Maya: And The Straits Times tested it. They told Muse to log into an OCBC account. First try: access denied. The agent could not even reach the login page.
+Marcus: But then, after a few more tries, it got in. No extra prompting. It reached the login page and asked the user to type in her credentials. So the block worked, and then it did not. Which is the whole story in one sentence, really.
+Maya: OCBC is not alone. JPMorgan Chase blocked AI agents from customer accounts in October, and went further, blocking them from using customers' credit cards to make purchases. Morgan Stanley did the same. So did Charles Schwab, Neiman Marcus and Kohl's.
+Marcus: But not everyone is slamming the door. Walmart has opened its platform to AI agents. And Amazon tried to stop Perplexity's shopping agent, but a US appeals court lifted the block in August. So the world is split: banks say no, shops say come on in.
+Maya: Let us come home to Singapore. All three local banks have warned customers not to hand their banking passwords to an AI agent. DBS, OCBC, UOB, all three.
+Marcus: DBS chief executive Tan Su Shan put it in a way that made me laugh, because it is also a genuine legal puzzle. She said every bank now has to look at its terms and conditions and work out whether an AI agent used by its own customer counts as a first party or a third party.
+Maya: Think about that. You tell your own helper to pay your bill. Is that you, or is that someone else? The bank genuinely does not know yet.
+Marcus: DBS is actively discouraging customers from sharing credentials, because, in her words, you just do not know how and what the agent is going to do with them. But the bank is also studying how customers could use agents for lower risk transactions, safely.
+Maya: UOB has effectively ring fenced it, according to its chief financial officer Leong Yung Chee. And the head of UOB's innovation group, Lee Zhu Kuang, said the plumbing has to be ready first: customer consent, authentication, and a proper record of everything the agent does.
+Marcus: OCBC's group chief executive, Tan Teck Long, was blunter. He said the bank will not allow third party agents to interact with it, like transferring money out on their own.
+Maya: Standard Chartered has also blocked outside agents from its systems here, but it is looking at building safe, governed pathways for agents to transact for organisations. So the door is closed, but they are building a side gate.
+Marcus: So why are the banks so nervous? One word: prompt injection.
+Maya: Explain that one, because it sounds like a spy movie.
+Marcus: An AI agent reads things to do its job: websites, documents, messages. An attacker can hide malicious instructions inside that content, and the agent follows them without realising. It is like someone slipping a fake note into your shopping list.
+Maya: And then there is the question nobody can answer: if the bot buys the wrong thing, who pays?
+Marcus: The bot cannot pay. It is not a legal entity. You cannot sue a bot. Sumyutha Sivamani, a partner at RPC Premier Law, said that in Singapore, the bill could land on the consumer, the company behind the AI service, or the merchant, depending on what the consumer authorised, what the contract says, and what caused the error.
+Maya: In the United States, some banks have already answered it their way. Citibank and Wells Fargo tell customers they are responsible for mistakes their AI agents make. Use the bot at your own risk.
+Marcus: Meta, which makes Muse, says the agent will always ask for approval before buying anything or sending an email, and users can set limits on which apps it can touch.
+Maya: And what do actual users think? The Straits Times spoke to a twenty nine year old software engineer, Grant Lee. He uses AI agents every day, for coding, research, his daily newsletter. But he draws the line at things he cannot undo, like online shopping.
+Marcus: His line was good: an AI agent being able to act on its own is both its greatest strength and danger. He said ideally he would always know what it is doing, but it is not practical to babysit an AI agent at all times.
+Maya: Which is fair. Nobody wants to watch their helper the way you watch a toddler with a marker.
+Marcus: There is also a regulator in the room. In July, the Monetary Authority of Singapore proposed a framework for AI agents in financial services, with checkpoints to verify and record what an agent plans to do before it does it.
+Maya: So the future is not a ban forever. It is a checklist.
+Marcus: Exactly. And here is a quick pause. Everything so far has been facts, from the banks, the regulator and the people quoted. What follows is our opinion, not fact, and not financial advice.
+Maya: My opinion is that the banks are right, for now. A bank is not a shopping website. If a bot buys the wrong shoes, you return them. If a bot moves your money to the wrong place, good luck. Until the consent and the audit trail are solid, a block is the honest answer.
+Marcus: My opinion is a little different. I think the block is a speed bump, not a wall. Customers want this. The banks know they want this. DBS is already studying low risk transactions, StanChart is building governed pathways. The bank that figures out safe agent banking first wins the customers who live on their phones.
+Maya: And the funny part is, the agents are not going away. Muse made its debut in Singapore in October, and it is marketed as the first AI personal agent for mainstream consumers. The genie is out of the bottle. It has a furry mascot and everything.
+Marcus: So the takeaway is this. OCBC has blocked third party AI agents like Muse from its banking platform, joining JPMorgan, Morgan Stanley and others around the world. DBS, UOB and Standard Chartered are all cautious, but they are all working on safe ways to let agents in. The open questions are who the agent counts as, first party or third party, and who pays when it gets it wrong.
+Maya: And the thing to watch is the MAS framework, and whether DBS or StanChart opens that governed pathway first. The bank that does will have a very good story to tell.
+Marcus: That is it for our first Kopi Chat. Same time, same kopitiam, next week. Thanks for listening.
+Maya: Thanks for listening. See you next time.
+
+Takeaways
+- OCBC has blocked third-party AI agents like Muse from its banking platform, with safeguards to detect and stop autonomous activity in its internet and mobile banking.
+- JPMorgan Chase, Morgan Stanley, Charles Schwab, Neiman Marcus and Kohl's have also moved to block AI agents, while Walmart has opened its platform to them.
+- DBS, OCBC and UOB all warn customers not to share banking credentials with AI agents; DBS is studying lower-risk transactions, UOB has ring-fenced agent use, and Standard Chartered is building governed pathways.
+- The liability question is unresolved: bots are not legal entities, and in Singapore the bill could fall on the consumer, the AI company or the merchant, while in the US Citibank and Wells Fargo say the customer is responsible.
+- MAS proposed a framework in July 2026 with checkpoints to verify and record an agent's planned actions before execution — the likely path to safe agent banking.
+
+Question what you heard
+- Should banks block AI agents outright, or build safe pathways for them?
+- If an AI agent makes a mistake with your money, who should pay — you, the bank, or the company behind the agent?
+- Would you let an AI agent pay your bills if the bank guaranteed the transaction?
