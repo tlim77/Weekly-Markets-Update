@@ -423,8 +423,12 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     }
     return {open:false,label:'Market Closed'};
   }
-  function getSgOpen(g){
-    return weekday(g)&&!sgHolidays.has(g.date)&&((g.minute>=540&&g.minute<720)||(g.minute>=780&&g.minute<1020));
+  function getSgState(g){
+    if(!weekday(g)||sgHolidays.has(g.date))return {open:false,label:'Market Closed',countdown:'to open'};
+    if(g.minute>=540&&g.minute<720)return {open:true,label:'Market Open',countdown:'to break'};
+    if(g.minute>=720&&g.minute<780)return {open:false,label:'Market Break',countdown:'to open'};
+    if(g.minute>=780&&g.minute<1020)return {open:true,label:'Market Open',countdown:'to close'};
+    return {open:false,label:'Market Closed',countdown:'to open'};
   }
   const countdownTargets={};
   function nextTransition(market,now,isOpen){
@@ -434,18 +438,18 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     const start=Math.floor(now.getTime()/60000)*60000+60000;
     for(let i=0;i<8*24*60;i++){
       const candidate=new Date(start+i*60000),p=localParts(candidate,zone);
-      const open=market==='us'?getUsSession(p).open:getSgOpen(p);
+      const open=market==='us'?getUsSession(p).open:getSgState(p).open;
       if(open!==isOpen){countdownTargets[market]={isOpen:isOpen,at:candidate.getTime()};return candidate.getTime();}
     }
     return now.getTime();
   }
-  function showCountdown(market,now,isOpen){
+  function showCountdown(market,now,isOpen,customCountdown){
     const el=document.getElementById(market+'-countdown');if(!el)return;
     const target=nextTransition(market,now,isOpen);
     let seconds=Math.max(0,Math.floor((target-now.getTime())/1000));
     const h=Math.floor(seconds/3600);seconds%=3600;
     const m=Math.floor(seconds/60),sec=seconds%60;
-    el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+(isOpen?' to close':' to open');
+    el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+(customCountdown|| (isOpen?'to close':'to open'));
   }
   function tick(){
     const now=new Date();
@@ -454,11 +458,11 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(ut)ut.textContent=usTime.format(now);
     if(uz)uz.textContent=parts(usZone,now).timeZoneName;
     if(st)st.textContent=sgTime.format(now);
-    const usSession=getUsSession(u),sgOpen=getSgOpen(g);
+    const usSession=getUsSession(u),sgState=getSgState(g);
     setStatus('us-market-status',usSession.open,usSession.label);
-    setStatus('sg-market-status',sgOpen);
+    setStatus('sg-market-status',sgState.open,sgState.label);
     showCountdown('us',now,usSession.open);
-    showCountdown('sg',now,sgOpen);
+    showCountdown('sg',now,sgState.open,sgState.countdown);
     const schedule=document.getElementById('us-clock-schedule');
     if(schedule){
       const offsetDifference=480-zoneOffsetMinutes(now,'America/New_York');
