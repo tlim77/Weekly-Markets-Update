@@ -660,24 +660,40 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   const updated=document.getElementById('daily-news-updated');
   if(!track)return;
   const escapeText=value=>String(value||'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  fetch('data/daily-news.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('News data unavailable');return response.json();}).then(data=>{
-    const items=Array.isArray(data.items)?data.items.filter(item=>item&&item.title&&/^https:\/\//.test(item.url||'')):[];
-    if(!items.length)throw new Error('No headlines yet');
+  const feeds=[
+    {url:'data/daily-news-sg.json',label:'Singapore'},
+    {url:'data/daily-news-us.json',label:'US'}
+  ];
+  Promise.all(feeds.map(async feed=>{
+    try{
+      const response=await fetch(feed.url,{cache:'no-store'});
+      if(!response.ok)throw new Error('Feed unavailable');
+      return {feed,data:await response.json()};
+    }catch(error){return {feed,data:null};}
+  })).then(results=>{
+    const available=results.filter(result=>result.data&&Array.isArray(result.data.items));
+    const allItems=available.flatMap(result=>result.data.items
+      .filter(item=>item&&item.title&&/^https:\/\//.test(item.url||''))
+      .map(item=>({...item,region:result.feed.label})));
+    if(!allItems.length)throw new Error('No regional headlines available');
     const makeGroup=()=>{
       const group=document.createElement('div');group.className='daily-news-group';
-      items.forEach((item,index)=>{
+      allItems.forEach((item,index)=>{
         if(index){const sep=document.createElement('span');sep.className='daily-news-separator';sep.textContent='✦';group.appendChild(sep);}
         const link=document.createElement('a');link.className='daily-news-item';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
-        link.innerHTML='<span class="daily-news-category">'+escapeText(item.category||'News')+'</span><span>'+escapeText(item.title)+'</span><span class="daily-news-category">('+escapeText(item.source||'Source')+')</span>';
+        link.innerHTML='<span class="daily-news-category">'+escapeText(item.region)+'</span><span>'+escapeText(item.title)+'</span><span class="daily-news-category">('+escapeText(item.source||'Source')+')</span>';
         group.appendChild(link);
       });
       return group;
     };
     track.textContent='';track.appendChild(makeGroup());
     const copy=makeGroup();copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));track.appendChild(copy);
-    if(updated)updated.textContent=data.updated_at_sgt?'Updated '+data.updated_at_sgt:'Updated daily';
+    if(updated){
+      const stamps=available.map(result=>result.data.updated_at_sgt?result.feed.label+' '+result.data.updated_at_sgt:null).filter(Boolean);
+      updated.textContent=stamps.length?'Updated · '+stamps.join(' · '):'Updated daily';
+    }
   }).catch(()=>{
-    track.innerHTML='<div class="daily-news-group"><span class="daily-news-item">Daily highlights will appear here once the first news update is published.</span></div>';
+    track.innerHTML='<div class="daily-news-group"><span class="daily-news-item">Regional news highlights will appear here after the first successful refresh.</span></div>';
     if(updated)updated.textContent='Daily update';
   });
 })();
