@@ -2,8 +2,8 @@ name: Refresh Singapore news highlights
 
 on:
   schedule:
-    # 06:15 Singapore time, independent of the market scorecard.
-    - cron: "15 22 * * 0-6"
+    # 18:15 Singapore time, after the SG market close and aligned with the scorecard.
+    - cron: "15 10 * * 1-6"
   workflow_dispatch:
 
 permissions:
