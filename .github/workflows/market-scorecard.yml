@@ -1,12 +1,6 @@
 name: Update market conditions scorecard
 
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - "scripts/update_market_scorecard.py"
-      - "data/sti-constituents.json"
-      - ".github/workflows/market-scorecard.yml"
   schedule:
     # US scorecard: 06:07 Singapore time, avoiding the exact-hour scheduling peak.
     - cron: "7 22 * * 0-5"
@@ -72,7 +66,8 @@ jobs:
           elif [ "$EVENT" = "workflow_dispatch" ]; then
             TARGET="${{ inputs.markets }}"
           else
-            TARGET="both"
+            echo "::warning::Unsupported event '$EVENT'; skipping scorecard calculation."
+            TARGET="skip"
           fi
 
           echo "Selected market target: $TARGET"
@@ -104,5 +99,6 @@ jobs:
             echo "No scorecard changes to publish."
           else
             git commit -m "Update daily market conditions scorecard"
+            git pull --rebase origin main
             git push
           fi
