@@ -89,6 +89,23 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 @media(max-width:560px){.weekly-status{padding:13px 14px}.weekly-status-row{grid-template-columns:34px minmax(0,1fr);gap:7px}.weekly-status-days{gap:5px}.weekly-status-legend{margin-left:41px;gap:9px}}
 
 
+
+/* Daily current-affairs ticker */
+.daily-news{display:flex;align-items:center;gap:0;min-height:42px;background:#081d3a;color:#eaf1fa;overflow:hidden;border-top:1px solid #17385e;border-bottom:1px solid #17385e}
+.daily-news-label{flex:0 0 auto;padding:0 15px;color:#ffd36c;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.daily-news-viewport{min-width:0;flex:1;overflow:hidden;position:relative}
+.daily-news-track{display:flex;align-items:center;width:max-content;animation:news-scroll 105s linear infinite;will-change:transform}
+.daily-news-group{display:flex;align-items:center;flex:0 0 auto}
+.daily-news-item{display:inline-flex;align-items:center;gap:8px;padding:0 24px;color:#eaf1fa;text-decoration:none;font-size:11px;white-space:nowrap}
+.daily-news-item:hover,.daily-news-item:focus{text-decoration:underline;color:#ffd36c}
+.daily-news-category{color:#8fc9f3;font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.daily-news-separator{color:#e5b64f;font-size:10px}
+.daily-news-updated{flex:0 0 auto;padding:0 12px;color:#9eafc4;font-size:9px;white-space:nowrap;border-left:1px solid #294565}
+@keyframes news-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.daily-news:hover .daily-news-track,.daily-news:focus-within .daily-news-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.daily-news-track{animation:none;transform:none}.daily-news-viewport{overflow-x:auto}.daily-news-group[aria-hidden=true]{display:none}}
+@media(max-width:560px){.daily-news{min-height:38px}.daily-news-label{padding:0 9px;font-size:9px}.daily-news-item{padding:0 14px;font-size:10px}.daily-news-updated{display:none}.daily-news-track{animation-duration:85s}}
+
 .market-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .market-clock{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;box-shadow:0 4px 14px #0b285006}
 .clock-main{min-width:0}.clock-market{font-size:10px;font-weight:800;color:#65748a;letter-spacing:.04em;text-transform:uppercase}
@@ -136,6 +153,13 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <body>
 <div class="topline"><span>Global markets • Weekly briefing</span><span>US · Singapore</span></div>
 <header class="hero"><img src="assets/market-frame-banner.webp?v=20261129" alt="The Market Frame — US and Singapore markets weekly briefing"></header>
+<div class="daily-news" id="daily-news" aria-label="Daily news highlights">
+  <div class="daily-news-label">📰 Daily Highlights</div>
+  <div class="daily-news-viewport" aria-live="polite">
+    <div class="daily-news-track" id="daily-news-track"><div class="daily-news-group"><span class="daily-news-item">Loading today's current-affairs headlines…</span></div></div>
+  </div>
+  <div class="daily-news-updated" id="daily-news-updated">Updating daily</div>
+</div>
 <div class="mobilebar" id="mobilebar"><strong style="color:#09254a">Report navigation</strong><button class="menu-btn" id="menuToggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button></div>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
@@ -626,6 +650,35 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     const expanded=list.classList.toggle('show-all');
     toggle.setAttribute('aria-expanded',String(expanded));
     toggle.textContent=expanded?'Show fewer updates':'Show older updates (3)';
+  });
+})();
+</script>
+
+<script>
+(function(){
+  const track=document.getElementById('daily-news-track');
+  const updated=document.getElementById('daily-news-updated');
+  if(!track)return;
+  const escapeText=value=>String(value||'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  fetch('data/daily-news.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('News data unavailable');return response.json();}).then(data=>{
+    const items=Array.isArray(data.items)?data.items.filter(item=>item&&item.title&&/^https:\/\//.test(item.url||'')):[];
+    if(!items.length)throw new Error('No headlines yet');
+    const makeGroup=()=>{
+      const group=document.createElement('div');group.className='daily-news-group';
+      items.forEach((item,index)=>{
+        if(index){const sep=document.createElement('span');sep.className='daily-news-separator';sep.textContent='✦';group.appendChild(sep);}
+        const link=document.createElement('a');link.className='daily-news-item';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+        link.innerHTML='<span class="daily-news-category">'+escapeText(item.category||'News')+'</span><span>'+escapeText(item.title)+'</span><span class="daily-news-category">('+escapeText(item.source||'Source')+')</span>';
+        group.appendChild(link);
+      });
+      return group;
+    };
+    track.textContent='';track.appendChild(makeGroup());
+    const copy=makeGroup();copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));track.appendChild(copy);
+    if(updated)updated.textContent=data.updated_at_sgt?'Updated '+data.updated_at_sgt:'Updated daily';
+  }).catch(()=>{
+    track.innerHTML='<div class="daily-news-group"><span class="daily-news-item">Daily highlights will appear here once the first news update is published.</span></div>';
+    if(updated)updated.textContent='Daily update';
   });
 })();
 </script>
