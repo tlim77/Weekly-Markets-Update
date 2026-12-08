@@ -1,7 +1,58 @@
 {
   "region": "US",
-  "updated_at": null,
-  "updated_at_sgt": null,
-  "items": [],
-  "sources": []
+  "updated_at": "2026-12-08T04:59:07.941158+00:00",
+  "updated_at_sgt": "08 Dec 2026, 12:59 PM SGT",
+  "items": [
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Federal court blocks Trump administration's posting of unredacted 'USAID files'",
+      "url": "https://www.npr.org/2026/12/07/g-s1-157890/trump-administration-usaid",
+      "source": "NPR",
+      "published_at": "2026-12-07T22:59:54+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "First images from NASA's Roman Space Telescope capture the universe like never before",
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos",
+      "source": "NPR",
+      "published_at": "2026-12-07T21:57:52+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Trump wants to fund his arch with TikTok settlement money. Critics call it illegal",
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6067974/trump-arch-tiktok-settlement-money",
+      "source": "NPR",
+      "published_at": "2026-12-07T21:38:10+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "How 23/5 stock trading could change the markets",
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6068031/how-23-5-stock-trading-could-change-the-markets",
+      "source": "NPR",
+      "published_at": "2026-12-07T21:13:50+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Tesla and SpaceX call off a merger — at least for now",
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
+      "source": "NPR",
+      "published_at": "2026-12-07T15:38:23+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "As Germany's far-right AfD prepares to govern its first state, resistance is growing",
+      "url": "https://www.npr.org/2026/12/07/g-s1-156830/germany-afd-saxony-anhalt-ulrich-siegmund",
+      "source": "NPR",
+      "published_at": "2026-12-07T15:38:13+00:00"
+    }
+  ],
+  "sources": [
+    "NPR"
+  ]
 }
