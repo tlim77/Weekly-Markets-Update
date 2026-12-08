@@ -7,6 +7,7 @@ keeps the previous valid market block if a new source fetch fails validation.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import io
 import json
@@ -435,6 +436,9 @@ def build_singapore() -> tuple[dict, str]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Update US and/or Singapore market scorecards.")
+    parser.add_argument("--market", choices=("both", "us", "singapore"), default="both")
+    args = parser.parse_args()
     existing = {}
     if OUT.exists():
         try:
@@ -461,7 +465,10 @@ def main() -> None:
         "note": "Latest available completed trading-session snapshot. A market block is replaced only after its data passes coverage and freshness checks."
     }
     successful = []
-    for key, builder in (("us", build_us), ("singapore", build_singapore)):
+    builders = (("us", build_us), ("singapore", build_singapore))
+    if args.market != "both":
+        builders = tuple(item for item in builders if item[0] == args.market)
+    for key, builder in builders:
         try:
             block, date = builder()
             data[key] = block
