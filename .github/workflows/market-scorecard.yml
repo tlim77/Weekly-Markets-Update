@@ -24,9 +24,16 @@ on:
     # Late fallback: 21:00 and 21:15 SGT.
     - cron: "0,15 13 * * 1-6"
   workflow_dispatch:
-
-# Recovery run requested 3 Dec 2026 after the scheduled US scorecard update was missed.
-# Push-triggered rerun also recovers missed scheduled updates; manual dispatch remains available.
+    inputs:
+      markets:
+        description: "Which market scorecard to refresh"
+        required: true
+        type: choice
+        default: both
+        options:
+          - both
+          - us
+          - singapore
 
 permissions:
   contents: write
@@ -40,19 +47,55 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Diagnose and validate trigger
+        id: guard
+        shell: bash
+        run: |
+          EVENT="${{ github.event_name }}"
+          CRON="${{ github.event.schedule }}"
+          echo "Event: $EVENT"
+          echo "Triggered cron: ${CRON:-none (manual or push)}"
+
+          if [ "$EVENT" = "schedule" ]; then
+            case "$CRON" in
+              "7 22 * * 0-5"|"22 22 * * 0-5"|"37 22 * * 0-5"|"52 22 * * 0-5")
+                TARGET="us"
+                ;;
+              "15 10 * * 1-6"|"30,45 10 * * 1-6"|"0,15,30,45 11 * * 1-6"|"0,15 12 * * 1-6"|"0,15 13 * * 1-6")
+                TARGET="singapore"
+                ;;
+              *)
+                echo "::warning::Unrecognised scheduled cron expression '$CRON'; skipping scorecard calculation."
+                TARGET="skip"
+                ;;
+            esac
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            TARGET="${{ inputs.markets }}"
+          else
+            TARGET="both"
+          fi
+
+          echo "Selected market target: $TARGET"
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+
       - name: Check out repository
+        if: steps.guard.outputs.target != 'skip'
         uses: actions/checkout@v4
       - name: Set up Python
+        if: steps.guard.outputs.target != 'skip'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install data libraries
+        if: steps.guard.outputs.target != 'skip'
         run: |
           python -m pip install --upgrade pip
           pip install "yfinance==0.2.66" "pandas==2.2.3" "exchange_calendars==4.13.2"
       - name: Calculate market conditions
-        run: python scripts/update_market_scorecard.py
+        if: steps.guard.outputs.target != 'skip'
+        run: python scripts/update_market_scorecard.py --market "${{ steps.guard.outputs.target }}"
       - name: Publish scorecard JSON
+        if: steps.guard.outputs.target != 'skip'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,5 +106,3 @@ jobs:
             git commit -m "Update daily market conditions scorecard"
             git push
           fi
-
-# Manual recovery trigger: 7 Dec 2026 SG scorecard refresh.
