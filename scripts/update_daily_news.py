@@ -29,7 +29,7 @@ MAX_ITEMS = 6
 MAX_AGE_HOURS = 48
 
 def clean_text(value: str) -> str:
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 def parse_feed(source: str, default_category: str, url: str) -> list[dict]:
     request = Request(url, headers={"User-Agent": "TheMarketFrame/1.0 (daily headlines; RSS reader)", "Accept": "application/rss+xml, application/xml, text/xml"})
@@ -120,7 +120,7 @@ def main() -> None:
         "sources": sorted({item["source"] for item in selected}),
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Published {len(selected)} headlines from {len(payload['sources'])} sources.")
 
 if __name__ == "__main__":
