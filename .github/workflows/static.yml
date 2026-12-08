@@ -12,7 +12,10 @@ on:
   # The scorecard workflow commits JSON using GITHUB_TOKEN, which does not
   # trigger a push workflow. Deploy Pages after that workflow completes.
   workflow_run:
-    workflows: ["Update market conditions scorecard"]
+    workflows:
+      - "Update market conditions scorecard"
+      - "Refresh Singapore news highlights"
+      - "Refresh US news highlights"
     types: [completed]
     branches: ["main"]
 
