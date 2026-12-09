@@ -1,0 +1,45 @@
+name: Manual US scorecard refresh
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/manual-us-scorecard.trigger"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-scorecard-update
+  cancel-in-progress: false
+
+jobs:
+  update-us:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install data libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install "yfinance==0.2.66" "pandas==2.2.3" "exchange_calendars==4.13.2"
+      - name: Calculate US market conditions only
+        run: python scripts/update_market_scorecard.py --market us
+      - name: Publish US scorecard JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market-scorecard.json
+          if git diff --cached --quiet; then
+            echo "No US scorecard changes to publish."
+          else
+            git commit -m "Update US market conditions scorecard"
+            git pull --rebase origin main
+            git push
+          fi
