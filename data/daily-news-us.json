@@ -1,55 +1,55 @@
 {
   "region": "US",
-  "updated_at": "2026-12-08T04:59:07.941158+00:00",
-  "updated_at_sgt": "08 Dec 2026, 12:59 PM SGT",
+  "updated_at": "2026-12-09T00:39:54.750570+00:00",
+  "updated_at_sgt": "09 Dec 2026, 08:39 AM SGT",
   "items": [
     {
       "region": "US",
       "category": "US",
-      "title": "Federal court blocks Trump administration's posting of unredacted 'USAID files'",
-      "url": "https://www.npr.org/2026/12/07/g-s1-157890/trump-administration-usaid",
+      "title": "It's the first study to gauge what actually happened with HIV deaths after USAID cuts",
+      "url": "https://www.npr.org/2026/12/09/g-s1-158076/hiv-aids-usaid-zambia",
       "source": "NPR",
-      "published_at": "2026-12-07T22:59:54+00:00"
+      "published_at": "2026-12-09T00:00:54+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "First images from NASA's Roman Space Telescope capture the universe like never before",
-      "url": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos",
+      "title": "Supreme Court heads toward possibly dismantling another federal voting law",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6068032/supreme-court-majority-seems-headed-toward-dismembering-another-federal-voting-law",
       "source": "NPR",
-      "published_at": "2026-12-07T21:57:52+00:00"
+      "published_at": "2026-12-08T22:56:49+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Trump wants to fund his arch with TikTok settlement money. Critics call it illegal",
-      "url": "https://www.npr.org/2026/12/07/nx-s1-6067974/trump-arch-tiktok-settlement-money",
+      "title": "'NAZA' filmmakers expose Israeli military's killing of civilians in Gaza",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6069539/naza-filmmakers",
       "source": "NPR",
-      "published_at": "2026-12-07T21:38:10+00:00"
+      "published_at": "2026-12-08T20:34:56+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "How 23/5 stock trading could change the markets",
-      "url": "https://www.npr.org/2026/12/07/nx-s1-6068031/how-23-5-stock-trading-could-change-the-markets",
+      "title": "Trump cut funding for an Arctic climate report. Scientists produced it anyway",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6065986/trump-stopped-funding-climate-report-scientists-arctic",
       "source": "NPR",
-      "published_at": "2026-12-07T21:13:50+00:00"
+      "published_at": "2026-12-08T19:00:00+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Tesla and SpaceX call off a merger — at least for now",
-      "url": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
+      "title": "Trump's EEOC overturns 1966 rule requiring companies to report workers' race and sex",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6069289/eeoc-data-discrimination-employment",
       "source": "NPR",
-      "published_at": "2026-12-07T15:38:23+00:00"
+      "published_at": "2026-12-08T18:31:00+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "As Germany's far-right AfD prepares to govern its first state, resistance is growing",
-      "url": "https://www.npr.org/2026/12/07/g-s1-156830/germany-afd-saxony-anhalt-ulrich-siegmund",
+      "title": "A 27-year-old died of Ebola. In the chaotic aftermath, nothing seemed to go right",
+      "url": "https://www.npr.org/2026/12/08/g-s1-156810/ebola-death-burial-democratic-republic-of-congo",
       "source": "NPR",
-      "published_at": "2026-12-07T15:38:13+00:00"
+      "published_at": "2026-12-08T15:48:09+00:00"
     }
   ],
   "sources": [
