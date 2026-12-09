@@ -1,14 +1,7 @@
-name: Update market conditions scorecard
+name: Update Singapore market conditions scorecard
 
 on:
   schedule:
-    # US scorecard: 06:07 Singapore time, avoiding the exact-hour scheduling peak.
-    - cron: "7 22 * * 0-5"
-    # US retry: 06:22 Singapore time if the first scheduled run is missed.
-    - cron: "22 22 * * 0-5"
-    # Additional US backups: 06:37 and 06:52 Singapore time.
-    - cron: "37 22 * * 0-5"
-    - cron: "52 22 * * 0-5"
     # Singapore close update: 18:15 SGT, after the 17:00 close and closing auction.
     - cron: "15 10 * * 1-6"
     # Retry every 15 minutes if Yahoo Finance has not published the completed close.
@@ -23,10 +16,8 @@ on:
         description: "Which market scorecard to refresh"
         required: true
         type: choice
-        default: both
+        default: singapore
         options:
-          - both
-          - us
           - singapore
 
 permissions:
@@ -52,9 +43,6 @@ jobs:
 
           if [ "$EVENT" = "schedule" ]; then
             case "$CRON" in
-              "7 22 * * 0-5"|"22 22 * * 0-5"|"37 22 * * 0-5"|"52 22 * * 0-5")
-                TARGET="us"
-                ;;
               "15 10 * * 1-6"|"30,45 10 * * 1-6"|"0,15,30,45 11 * * 1-6"|"0,15 12 * * 1-6"|"0,15 13 * * 1-6")
                 TARGET="singapore"
                 ;;
