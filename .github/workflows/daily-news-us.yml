@@ -5,6 +5,10 @@ on:
     # 06:30 Singapore time, independent of the market scorecard.
     - cron: "30 22 * * 0-6"
   workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/manual-us-news.trigger"
 
 permissions:
   contents: write
@@ -34,5 +38,6 @@ jobs:
             echo "US headlines are unchanged."
           else
             git commit -m "Refresh US news highlights"
+            git pull --rebase origin main
             git push
           fi
