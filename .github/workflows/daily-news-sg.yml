@@ -2,9 +2,17 @@ name: Refresh Singapore news highlights
 
 on:
   schedule:
-    # 18:15 Singapore time, after the SG market close and aligned with the scorecard.
+    # Primary run at 18:15 Singapore time, after the SG market close.
     - cron: "15 10 * * 1-6"
+    # Automatic retries in case an RSS source or runner is temporarily unavailable.
+    - cron: "30 10 * * 1-6"
+    - cron: "45 10 * * 1-6"
+    - cron: "0 11 * * 1-6"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/daily-news-sg.yml"
+      - "scripts/update_daily_news.py"
 
 permissions:
   contents: write
@@ -34,5 +42,6 @@ jobs:
             echo "Singapore headlines are unchanged."
           else
             git commit -m "Refresh Singapore news highlights"
+            git pull --rebase origin main
             git push
           fi
