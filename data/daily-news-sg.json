@@ -1,7 +1,58 @@
 {
   "region": "SG",
-  "updated_at": null,
-  "updated_at_sgt": null,
-  "items": [],
-  "sources": []
+  "updated_at": "2026-12-09T11:40:39.744894+00:00",
+  "updated_at_sgt": "09 Dec 2026, 07:40 PM SGT",
+  "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Apple challenges 'astonishing, unprecedented' $2 billion EU fine in Spotify case",
+      "url": "https://www.channelnewsasia.com/business/apple-challenges-astonishing-unprecedented-2-billion-eu-fine-in-spotify-case-6654046",
+      "source": "CNA",
+      "published_at": "2026-12-09T11:32:24+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "South Africa assistant coach Stick gets two-match ban",
+      "url": "https://www.channelnewsasia.com/sport/south-africa-assistant-coach-stick-gets-two-match-ban-6654051",
+      "source": "CNA",
+      "published_at": "2026-12-09T11:29:42+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Australia hits TikTok with first fine over social media ban",
+      "url": "https://www.channelnewsasia.com/world/australia-fine-tiktok-social-media-ban-6653726",
+      "source": "CNA",
+      "published_at": "2026-12-09T11:27:52+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Fed poised to unveil rate hike, updated policymaker projections",
+      "url": "https://www.channelnewsasia.com/business/fed-poised-unveil-rate-hike-updated-policymaker-projections-6653891",
+      "source": "CNA",
+      "published_at": "2026-12-09T11:23:46+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Analysis:Corporate resistance tests SEC's vision for blockchain-based stock trading",
+      "url": "https://www.channelnewsasia.com/business/analysiscorporate-resistance-tests-secs-vision-blockchain-based-stock-trading-6652991",
+      "source": "CNA",
+      "published_at": "2026-12-09T11:13:04+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Trump administration seeks AI cybersecurity engineers to protect federal systems, Axios reports",
+      "url": "https://www.channelnewsasia.com/business/trump-administration-seeks-ai-cybersecurity-engineers-protect-federal-systems-axios-reports-6652996",
+      "source": "CNA",
+      "published_at": "2026-12-09T11:10:36+00:00"
+    }
+  ],
+  "sources": [
+    "CNA"
+  ]
 }
