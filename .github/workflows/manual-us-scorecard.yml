@@ -1,6 +1,12 @@
-name: Manual US scorecard refresh
+name: Update US market conditions scorecard
 
 on:
+  schedule:
+    # Preserve the existing US close schedule: 06:07 SGT with three 15-minute backups.
+    - cron: "7 22 * * 0-5"
+    - cron: "22 22 * * 0-5"
+    - cron: "37 22 * * 0-5"
+    - cron: "52 22 * * 0-5"
   workflow_dispatch:
   push:
     branches: ["main"]
