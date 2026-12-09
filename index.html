@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .daily-news{display:flex;align-items:center;gap:0;min-height:42px;background:#081d3a;color:#eaf1fa;overflow:hidden;border-top:1px solid #17385e;border-bottom:1px solid #17385e}
 .daily-news-label{flex:0 0 auto;padding:0 15px;color:#ffd36c;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .daily-news-viewport{min-width:0;flex:1;overflow:hidden;position:relative}
-.daily-news-track{display:flex;align-items:center;width:max-content;animation:news-scroll 95s linear infinite;will-change:transform}
+.daily-news-track{display:flex;align-items:center;width:max-content;animation:news-scroll 105s linear infinite;will-change:transform}
 .daily-news-group{display:flex;align-items:center;flex:0 0 auto}
 .daily-news-item{display:inline-flex;align-items:center;gap:8px;padding:0 24px;color:#eaf1fa;text-decoration:none;font-size:11px;white-space:nowrap}
 .daily-news-item:hover,.daily-news-item:focus{text-decoration:underline;color:#ffd36c}
@@ -104,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 @keyframes news-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .daily-news:hover .daily-news-track,.daily-news:focus-within .daily-news-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.daily-news-track{animation:none;transform:none}.daily-news-viewport{overflow-x:auto}.daily-news-group[aria-hidden=true]{display:none}}
-@media(max-width:560px){.daily-news{min-height:38px}.daily-news-label{padding:0 9px;font-size:9px}.daily-news-item{padding:0 14px;font-size:10px}.daily-news-updated{display:none}.daily-news-track{animation-duration:78s}}
+@media(max-width:560px){.daily-news{min-height:38px}.daily-news-label{padding:0 9px;font-size:9px}.daily-news-item{padding:0 14px;font-size:10px}.daily-news-updated{display:none}.daily-news-track{animation-duration:85s}}
 
 .market-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .market-clock{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;box-shadow:0 4px 14px #0b285006}
