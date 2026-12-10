@@ -1,8 +1,40 @@
 {
   "region": "US",
-  "updated_at": "2026-12-10T00:23:37.608806+00:00",
-  "updated_at_sgt": "10 Dec 2026, 08:23 AM SGT",
+  "updated_at": "2026-12-10T10:43:32.293798+00:00",
+  "updated_at_sgt": "10 Dec 2026, 06:43 PM SGT",
   "items": [
+    {
+      "region": "US",
+      "category": "US",
+      "title": "This California city already had a soda tax. Voters just agreed to double it",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6049119/this-california-city-already-had-a-soda-tax-voters-just-agreed-to-double-it",
+      "source": "NPR",
+      "published_at": "2026-12-10T10:00:00+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Morning news brief",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6064818/morning-news-brief",
+      "source": "NPR",
+      "published_at": "2026-12-10T09:47:41+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Napoleon's sword outlived his empire. Now it could fetch millions",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
+      "source": "NPR",
+      "published_at": "2026-12-10T07:13:14+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "House passes bill that would ban lawmakers from buying stocks",
+      "url": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
+      "source": "NPR",
+      "published_at": "2026-12-10T02:07:07+00:00"
+    },
     {
       "region": "US",
       "category": "US",
@@ -18,38 +50,6 @@
       "url": "https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation",
       "source": "NPR",
       "published_at": "2026-12-09T19:05:41+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Republicans are on divergent paths as they try to avoid another government shutdown",
-      "url": "https://www.npr.org/2026/12/09/nx-s1-6070659/government-funding-congress-shutdown",
-      "source": "NPR",
-      "published_at": "2026-12-09T18:20:36+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Jensen Huang didn't start the leather jacket trend, and he won't end it either",
-      "url": "https://www.npr.org/2026/12/09/nx-s1-6068124/leather-jacket-jensen-huang-nvidia",
-      "source": "NPR",
-      "published_at": "2026-12-09T16:20:13+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Hacks on water facilities more widespread than previously thought, new research finds",
-      "url": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
-      "source": "NPR",
-      "published_at": "2026-12-09T13:00:00+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "SCOTUS to weigh third-country deportation policy. And, CEO accused of helping Megaspeed",
-      "url": "https://www.npr.org/2026/12/09/g-s1-158286/up-first-newsletter-megaspeed-nvidia-third-country-removals-fed-rates-alexandria-ocasio-cortez",
-      "source": "NPR",
-      "published_at": "2026-12-09T12:10:33+00:00"
     }
   ],
   "sources": [
