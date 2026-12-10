@@ -45,3 +45,5 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+# Manual retry trigger: 10 Dec 2026 evening refresh was missed.
