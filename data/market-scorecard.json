@@ -1,6 +1,6 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-10T00:57:15+00:00",
+  "updated_at": "2026-12-10T01:01:59+00:00",
   "market_data_as_of": {
     "us": "2026-12-09",
     "singapore": "2026-12-09"
@@ -108,7 +108,7 @@
       "thresholds_pct": {
         "calm_below": 8.31,
         "normal_below": 11.48,
-        "elevated_below": 14.54
+        "elevated_below": 14.55
       },
       "threshold_method": "Rolling 20-day annualised realised volatility; trailing five-year 25th, 75th and 90th percentiles."
     }
