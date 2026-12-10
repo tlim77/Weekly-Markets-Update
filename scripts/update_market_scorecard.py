@@ -382,10 +382,12 @@ def build_singapore() -> tuple[dict, str]:
                 raise RuntimeError(f"Yahoo returned {direct_date.date()} instead of {expected_session.date()}")
             source = "direct Yahoo endpoint"
         except Exception as yahoo_error:
-            # One-off verified fallback for the 25 Nov 2026 STI close.
-            # FT historical prices and SGX both reported 4,930.83.
+            # One-off verified fallbacks for delayed Yahoo STI publication.
+            # 25 Nov: FT historical prices and SGX both reported 4,930.83.
+            # 9 Dec: official SGX closing value was 4,906.18.
             verified_sti_closes = {
-                "2026-11-25": (4930.83, "FT/SGX verified historical close")
+                "2026-11-25": (4930.83, "FT/SGX verified historical close"),
+                "2026-12-09": (4906.18, "SGX official closing value")
             }
             fallback = verified_sti_closes.get(expected_session.strftime("%Y-%m-%d"))
             if fallback is None:
