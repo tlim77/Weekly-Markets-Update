@@ -1,1 +1,1 @@
-Manual US news refresh requested on 2026-12-09.
+Manual US news refresh requested on 10 Dec 2026 (SGT).
