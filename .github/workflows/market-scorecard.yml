@@ -10,6 +10,10 @@ on:
     - cron: "0,15 12 * * 1-6"
     # Late fallback: 21:00 and 21:15 SGT.
     - cron: "0,15 13 * * 1-6"
+  push:
+    branches: ["main"]
+    paths:
+      - "data/manual-sg-scorecard.trigger"
   workflow_dispatch:
     inputs:
       markets:
@@ -53,6 +57,8 @@ jobs:
             esac
           elif [ "$EVENT" = "workflow_dispatch" ]; then
             TARGET="${{ inputs.markets }}"
+          elif [ "$EVENT" = "push" ]; then
+            TARGET="singapore"
           else
             echo "::warning::Unsupported event '$EVENT'; skipping scorecard calculation."
             TARGET="skip"
