@@ -1,6 +1,6 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-10T00:05:17+00:00",
+  "updated_at": "2026-12-10T00:07:19+00:00",
   "market_data_as_of": {
     "us": "2026-12-09",
     "singapore": "2026-12-09"
@@ -93,16 +93,16 @@
   },
   "singapore": {
     "market_state": "Strongly bearish",
-    "summary": "5/30 STI constituents above their 50-day average; STI 20-day momentum -7.2%.",
+    "summary": "5/29 STI constituents above their 50-day average; STI 20-day momentum -7.2%.",
     "volatility": "Elevated · 12.2% annualised",
     "as_of": "2026-12-09",
-    "directional_score": -43.8,
+    "directional_score": -43.3,
     "indicators": {
       "index_close": 4906.18,
       "sma_50": 5265.72,
       "sma_200": 5261.16,
-      "constituents_above_50d_pct": 16.7,
-      "constituents_covered": 30,
+      "constituents_above_50d_pct": 17.2,
+      "constituents_covered": 29,
       "momentum_20d_pct": -7.25,
       "realised_20d_annualised_pct": 12.24,
       "thresholds_pct": {
