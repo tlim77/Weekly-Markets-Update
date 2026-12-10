@@ -1,7 +1,7 @@
 {
   "region": "US",
-  "updated_at": "2026-12-10T10:47:05.912234+00:00",
-  "updated_at_sgt": "10 Dec 2026, 06:47 PM SGT",
+  "updated_at": "2026-12-10T11:03:21.511954+00:00",
+  "updated_at_sgt": "10 Dec 2026, 07:03 PM SGT",
   "items": [
     {
       "region": "US",
@@ -18,6 +18,14 @@
       "url": "https://www.npr.org/2026/12/10/nx-s1-6064818/morning-news-brief",
       "source": "NPR",
       "published_at": "2026-12-10T09:47:41+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "What to know about Israel's new government",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government",
+      "source": "NPR",
+      "published_at": "2026-12-10T09:44:44+00:00"
     },
     {
       "region": "US",
@@ -42,14 +50,6 @@
       "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
       "source": "NPR",
       "published_at": "2026-12-09T23:47:39+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "The Federal Reserve raises key interest rate despite pressure from Trump to cut",
-      "url": "https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation",
-      "source": "NPR",
-      "published_at": "2026-12-09T19:05:41+00:00"
     }
   ],
   "sources": [
