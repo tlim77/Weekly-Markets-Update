@@ -46,4 +46,4 @@ jobs:
             git push
           fi
 
-# Manual retry trigger: 10 Dec 2026 evening refresh was missed.
+# Manual retry trigger: 11 Dec 2026 post-close refresh was missed.
