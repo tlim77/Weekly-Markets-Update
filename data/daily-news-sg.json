@@ -1,8 +1,24 @@
 {
   "region": "SG",
-  "updated_at": "2026-12-11T03:22:19.940914+00:00",
-  "updated_at_sgt": "11 Dec 2026, 11:22 AM SGT",
+  "updated_at": "2026-12-11T03:46:49.381056+00:00",
+  "updated_at_sgt": "11 Dec 2026, 11:46 AM SGT",
   "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Japan core inflation seen above BOJ price target for third month",
+      "url": "https://www.channelnewsasia.com/business/japan-core-inflation-seen-above-boj-price-target-third-month-6709501",
+      "source": "CNA",
+      "published_at": "2026-12-11T03:37:54+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Thailand's prime minister wins parliamentary no-confidence vote",
+      "url": "https://www.channelnewsasia.com/asia/thailand-prime-minister-anutin-wins-parliamentary-no-confidence-vote-6709446",
+      "source": "CNA",
+      "published_at": "2026-12-11T03:33:30+00:00"
+    },
     {
       "region": "Singapore",
       "category": "Singapore",
@@ -34,22 +50,6 @@
       "url": "https://www.channelnewsasia.com/world/trump-israel-new-prime-minister-eisenkot-world-leaders-6709056",
       "source": "CNA",
       "published_at": "2026-12-11T02:35:00+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Oil falls after US House vote to curb Iran war, Netanyahu ouster",
-      "url": "https://www.channelnewsasia.com/business/oil-falls-after-us-house-vote-curb-iran-war-netanyahu-ouster-6709321",
-      "source": "CNA",
-      "published_at": "2026-12-11T02:10:31+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "DeepSeek weighs US$250 billion IPO valuation, filing by early February: Sources",
-      "url": "https://www.channelnewsasia.com/business/deepseek-ipo-filing-250-billion-valuation-february-2027-6688846",
-      "source": "CNA",
-      "published_at": "2026-12-11T02:03:00+00:00"
     }
   ],
   "sources": [
