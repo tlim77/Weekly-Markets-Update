@@ -1,8 +1,8 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-10T12:37:01+00:00",
+  "updated_at": "2026-12-11T00:04:16+00:00",
   "market_data_as_of": {
-    "us": "2026-12-09",
+    "us": "2026-12-10",
     "singapore": "2026-12-10"
   },
   "weekly_status": {
@@ -30,7 +30,8 @@
         {
           "day": "Thu",
           "date": "2026-12-10",
-          "status": "pending"
+          "status": "down",
+          "change_pct": -2.91
         },
         {
           "day": "Fri",
@@ -75,21 +76,21 @@
     }
   },
   "us": {
-    "market_state": "Neutral",
-    "summary": "295/501 S&P 500 stocks above their 50-day average; 9/11 sectors above their 50-day average; S&P 500 20-day momentum -3.5%.",
-    "volatility": "Elevated · VIX 20.7",
-    "as_of": "2026-12-09",
-    "directional_score": 7.6,
+    "market_state": "Bearish",
+    "summary": "215/502 S&P 500 stocks above their 50-day average; 4/11 sectors above their 50-day average; S&P 500 20-day momentum -7.5%.",
+    "volatility": "Elevated · VIX 26.2",
+    "as_of": "2026-12-10",
+    "directional_score": -24.8,
     "indicators": {
-      "index_close": 7258.07,
-      "sma_50": 7533.78,
-      "sma_200": 7372.76,
-      "constituents_above_50d_pct": 58.9,
-      "constituents_covered": 501,
-      "sector_etfs_above_50d": 9,
+      "index_close": 7046.57,
+      "sma_50": 7521.68,
+      "sma_200": 7373.26,
+      "constituents_above_50d_pct": 42.8,
+      "constituents_covered": 502,
+      "sector_etfs_above_50d": 4,
       "sector_etfs_covered": 11,
-      "momentum_20d_pct": -3.5,
-      "vix": 20.73
+      "momentum_20d_pct": -7.52,
+      "vix": 26.23
     }
   },
   "singapore": {
