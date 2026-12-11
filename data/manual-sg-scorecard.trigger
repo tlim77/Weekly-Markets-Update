@@ -1,2 +1,1 @@
-Retry Singapore scorecard after US update completed; SGX verified 9 Dec close 4,906.18.
-Manual retry requested 10 Dec 2026 after evening SG refresh was missed.
+Manual Singapore scorecard refresh requested on 11 Dec 2026 after SGX close; scheduled 18:15 SGT run was not present.
