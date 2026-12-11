@@ -1,7 +1,7 @@
 {
   "region": "US",
-  "updated_at": "2026-12-11T11:46:24.203254+00:00",
-  "updated_at_sgt": "11 Dec 2026, 07:46 PM SGT",
+  "updated_at": "2026-12-11T11:54:53.667623+00:00",
+  "updated_at_sgt": "11 Dec 2026, 07:54 PM SGT",
   "items": [
     {
       "region": "US",
@@ -30,8 +30,16 @@
     {
       "region": "US",
       "category": "US",
-      "title": "Hundreds of immigrants join in detention center hunger strikes",
-      "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
+      "title": "Federal THC ban is a buzzkill for customers and businesses",
+      "url": "https://www.npr.org/2026/12/11/nx-s1-6065813/federal-thc-ban-north-carolina",
+      "source": "NPR",
+      "published_at": "2026-12-11T10:00:00+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Trump administration turns to AI to screen civil rights complaints",
+      "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
       "source": "NPR",
       "published_at": "2026-12-11T10:00:00+00:00"
     },
@@ -40,14 +48,6 @@
       "category": "US",
       "title": "Eat, pray, write. Why Liz Gilbert thinks you should pen a love letter to yourself",
       "url": "https://www.npr.org/2026/12/11/nx-s1-6068158/self-doubt-love-yourself-elizabeth-gilbert",
-      "source": "NPR",
-      "published_at": "2026-12-11T10:00:00+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "With a potential shutdown looming, Senate will vote on government funding bill",
-      "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
       "source": "NPR",
       "published_at": "2026-12-11T10:00:00+00:00"
     }
