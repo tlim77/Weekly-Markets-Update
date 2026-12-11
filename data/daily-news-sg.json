@@ -1,8 +1,48 @@
 {
   "region": "SG",
-  "updated_at": "2026-12-11T03:50:57.618701+00:00",
-  "updated_at_sgt": "11 Dec 2026, 11:50 AM SGT",
+  "updated_at": "2026-12-11T04:18:21.727900+00:00",
+  "updated_at_sgt": "11 Dec 2026, 12:18 PM SGT",
   "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Malaysian BTS fans go all out to turn Kuala Lumpur purple ahead of this weekend's sold-out concerts",
+      "url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-malaysian-army-fans-kuala-lumpur-purple-concerts-6709386",
+      "source": "CNA",
+      "published_at": "2026-12-11T04:07:24+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Government studying bike lane barriers and double yellow zigzag lines after two cyclist deaths",
+      "url": "https://www.channelnewsasia.com/singapore/cyclists-tanah-merah-coast-road-bike-lane-zigzag-6664006",
+      "source": "CNA",
+      "published_at": "2026-12-11T04:04:00+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Diverting canals and protecting a sewage pipe: How three new MRT stations in the east were built",
+      "url": "https://www.channelnewsasia.com/singapore/bedok-south-sungei-xilin-mrt-stations-construction-6705691",
+      "source": "CNA",
+      "published_at": "2026-12-11T04:00:54+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Punggol Digital District to support about 10,000 jobs from 2027, says PM Wong",
+      "url": "https://www.channelnewsasia.com/singapore/punggol-digital-district-jobs-robots-pm-wong-6709146",
+      "source": "CNA",
+      "published_at": "2026-12-11T04:00:27+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Foreign vehicles with unpaid traffic fines to be barred from leaving Malaysia from Jan 4",
+      "url": "https://www.channelnewsasia.com/asia/foreign-vehicles-unpaid-traffic-fines-be-barred-leaving-malaysia-jan-4-6709491",
+      "source": "CNA",
+      "published_at": "2026-12-11T03:47:00+00:00"
+    },
     {
       "region": "Singapore",
       "category": "Singapore",
@@ -10,46 +50,6 @@
       "url": "https://www.channelnewsasia.com/business/japan-core-inflation-seen-above-boj-price-target-third-month-reuters-poll-6709501",
       "source": "CNA",
       "published_at": "2026-12-11T03:37:54+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Thailand's prime minister wins parliamentary no-confidence vote",
-      "url": "https://www.channelnewsasia.com/asia/thailand-prime-minister-anutin-wins-parliamentary-no-confidence-vote-6709446",
-      "source": "CNA",
-      "published_at": "2026-12-11T03:33:30+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Australia warns cybersecurity threats 'accelerated' by AI",
-      "url": "https://www.channelnewsasia.com/world/australia-cybersecurity-attacks-threats-ai-6709406",
-      "source": "CNA",
-      "published_at": "2026-12-11T03:01:39+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "IMF approves US$105 million for Nepal after devastating floods",
-      "url": "https://www.channelnewsasia.com/asia/imf-nepal-floods-105-million-6709411",
-      "source": "CNA",
-      "published_at": "2026-12-11T02:59:00+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Stars react to celebrity hairstylist David Gan closing Passion hair salon after 44 years",
-      "url": "https://www.channelnewsasia.com/lifestyle/entertainment/celebrities-react-david-gan-hair-salon-closing-6709166",
-      "source": "CNA",
-      "published_at": "2026-12-11T02:43:19+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Trump congratulates Israel's new PM Eisenkot as other world leaders react",
-      "url": "https://www.channelnewsasia.com/world/trump-israel-new-prime-minister-eisenkot-world-leaders-6709056",
-      "source": "CNA",
-      "published_at": "2026-12-11T02:35:00+00:00"
     }
   ],
   "sources": [
