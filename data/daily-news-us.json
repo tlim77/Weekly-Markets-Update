@@ -1,55 +1,55 @@
 {
   "region": "US",
-  "updated_at": "2026-12-10T11:03:21.511954+00:00",
-  "updated_at_sgt": "10 Dec 2026, 07:03 PM SGT",
+  "updated_at": "2026-12-11T00:04:05.896714+00:00",
+  "updated_at_sgt": "11 Dec 2026, 08:04 AM SGT",
   "items": [
     {
       "region": "US",
       "category": "US",
-      "title": "This California city already had a soda tax. Voters just agreed to double it",
-      "url": "https://www.npr.org/2026/12/10/nx-s1-6049119/this-california-city-already-had-a-soda-tax-voters-just-agreed-to-double-it",
+      "title": "'I think I will know exactly how much I'm ready': Diane Rehm on choosing physician-assisted death",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6065742/diane-rehm-cancer-diagnosis-npr-interview-assisted-death-conversation-advocacy",
       "source": "NPR",
-      "published_at": "2026-12-10T10:00:00+00:00"
+      "published_at": "2026-12-10T22:00:00+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Morning news brief",
-      "url": "https://www.npr.org/2026/12/10/nx-s1-6064818/morning-news-brief",
+      "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S.",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
       "source": "NPR",
-      "published_at": "2026-12-10T09:47:41+00:00"
+      "published_at": "2026-12-10T20:19:00+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "What to know about Israel's new government",
-      "url": "https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government",
+      "title": "Do mosquitoes like beer drinkers? Shun sunscreen users? An offbeat study dives in",
+      "url": "https://www.npr.org/2026/12/10/g-s1-158411/mosquitoes-beer-sunscreen-viruses",
       "source": "NPR",
-      "published_at": "2026-12-10T09:44:44+00:00"
+      "published_at": "2026-12-10T19:01:50+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Napoleon's sword outlived his empire. Now it could fetch millions",
-      "url": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
+      "title": "Census Bureau report undercuts Trump's bid to limit data for protecting LGBTQ+ rights",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6070909/lgbtq-statistics-sexual-orientation-gender-identity",
       "source": "NPR",
-      "published_at": "2026-12-10T07:13:14+00:00"
+      "published_at": "2026-12-10T18:00:11+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "House passes bill that would ban lawmakers from buying stocks",
-      "url": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
+      "title": "The once-unthinkable idea gaining traction in college sports: collective bargaining",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6071661/collective-bargaining-college-sports-ncaa",
       "source": "NPR",
-      "published_at": "2026-12-10T02:07:07+00:00"
+      "published_at": "2026-12-10T17:26:38+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
-      "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
+      "title": "Trump administration strips ABA's authority to accredit law schools",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6071683/trump-administration-strips-abas-authority-to-accredit-law-schools",
       "source": "NPR",
-      "published_at": "2026-12-09T23:47:39+00:00"
+      "published_at": "2026-12-10T16:24:06+00:00"
     }
   ],
   "sources": [
