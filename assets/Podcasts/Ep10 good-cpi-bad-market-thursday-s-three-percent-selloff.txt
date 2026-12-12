@@ -1,0 +1,59 @@
+Good CPI, Bad Market — Thursday's Three Percent Selloff
+Morning news · Two hosts · ~9 min
+
+November inflation came in exactly as expected — and Wall Street fell three percent anyway. Marcus and Maya unpack Thursday's selloff: a CPI report that gave the Fed no reason to slow down, Nscale pausing its West Virginia data centre for Anthropic while it hunts for at least $30 billion, and Friday's only-partial bounce.
+
+Marcus: Welcome back. I am Marcus.
+Maya: And I am Maya. Today we are asking a strange question. What happens when the inflation news is exactly what everybody expected, and the stock market falls three percent anyway?
+Marcus: That is what happened on Thursday. The November inflation report came in right on forecast. And Wall Street had one of its worst days of the year.
+Maya: Let us start with the damage, because the numbers are remarkable.
+Marcus: The Dow Jones fell one thousand five hundred and eighty-seven points, down three point one percent. That was its worst day since the fifth of November.
+Maya: The S and P five hundred fell two point nine percent, to seven thousand and forty-seven. That leaves it nine point nine percent below its record close from the sixth of October. A fall of ten percent is what traders call a correction, so the market is right on the edge of one.
+Marcus: The Nasdaq fell three percent. And this was not a handful of big names dragging everything down. Ninety-four percent of the stocks in the S and P five hundred fell. All eleven sectors finished lower.
+Maya: Thursday alone wiped about one point five trillion dollars off the value of the S and P five hundred. Since the October peak, the index has shed about six trillion dollars, and Nvidia accounts for roughly half of that decline.
+Marcus: The fear gauge, the VIX, pushed above twenty-six. Even the banks got hit. The main bank index fell three percent on Thursday, and it is now down about twenty-one percent from its August peak. The big banks are flirting with a bear market of their own.
+Maya: So here is the puzzle. If the inflation number was fine, why did everything fall?
+Marcus: Because fine is not the same as good. Prices fell zero point one percent in November, and they are up three point seven percent from a year ago. Both numbers matched forecasts exactly.
+Maya: But look underneath. The monthly dip was mostly gasoline, which fell eight point six percent. Core inflation, which leaves out food and energy, rose zero point two percent in the month and two point nine percent over the year. That is up from two point six percent in September.
+Marcus: And remember the timing. This report landed one day after the Federal Reserve raised interest rates and signalled about two more hikes next year. The Fed wants inflation at two percent. At three point seven percent, this report gave it no reason at all to slow down.
+Maya: One strategist put it well. Inflation is starting to show signs of cooling, but it is still too high, and more rate hikes are warranted. In other words, the good news was not good enough.
+Marcus: That was the first worry. The second worry was bigger, and it came from West Virginia.
+Maya: Tell us about Nscale.
+Marcus: Nscale is a British company, backed by Nvidia, that builds data centres and rents out computing power. Its flagship project is the Monarch Compute Campus in Mason County, West Virginia. Two thousand two hundred and fifty acres, roughly one thousand seven hundred football fields.
+Maya: And it is being built for Anthropic, the artificial intelligence company, under a deal worth about forty-five billion dollars over six years.
+Marcus: On Wednesday, Nscale announced a managed ramp-down of construction. Work is pausing while the company tries to secure financing. It hopes the money closes in the first quarter of next year, but it admits current market conditions are making it take longer.
+Maya: How much money does it still need?
+Marcus: At least thirty billion dollars in debt and equity to finish the project, according to its own filings. And here is the catch. If Nscale cannot secure the financing, or cannot deliver the capacity on time, Anthropic can walk away from the deal without liability.
+Maya: So the customer holds the exit, and the builder holds the bill.
+Marcus: Exactly. And Nscale is showing strain elsewhere. In the same week it scrapped a one point six five billion dollar acquisition, pushed its stock market listing back to next year, paused hiring for many roles, and reportedly delayed paying some invoices.
+Maya: There is also the Nvidia connection. Nvidia had been in talks to provide a kind of credit guarantee for the campus. Those talks have stalled, and there are signs Nvidia is rethinking how much financial backing it gives to data centre builders.
+Marcus: In fact, in its own delayed quarterly report on Wednesday, Nvidia warned that its neocloud partners have faced delays raising capital, and challenges securing land and power, and finishing data centres on schedule.
+Maya: That sentence landed like a warning shot. CoreWeave fell about seven percent on Thursday. Nebius fell nearly ten percent. Nvidia itself fell five point five percent, to one hundred and twenty-five dollars and fifty-seven cents, just above its fifty-two week low.
+Marcus: Even Caterpillar fell seven point eight percent, because it was supposed to supply the gas power for that West Virginia site. When a paused construction project can knock eight percent off a tractor company, you know the fear is spreading.
+Maya: One analyst at Baird wrote, so it begins, and added that a large customer contract is not the same thing as a funded data centre. That line captures the whole day.
+Marcus: There was one exception. Broadcom rose two percent on Thursday after reporting that its artificial intelligence chip revenue jumped two hundred and forty-five percent, and raising its outlook. Demand for chips is clearly still there. The question is who can pay to house them.
+Maya: And what about Friday? Did the market recover?
+Marcus: Partly. The Nasdaq bounced one point one percent, chip stocks recovered a chunk of Thursday's losses, and Broadcom jumped nearly nine percent. Oil prices plunged about six percent on hopes of a resolution to the conflict in the Middle East, which helped airlines.
+Maya: But the Dow still slipped, small companies fell, and the S and P five hundred gained only zero point three percent. For the week, the S and P lost three point two percent, and it has now closed below its two hundred day average for six straight sessions.
+Marcus: Singapore felt it a day late, as usual. The Straits Times Index barely moved on Thursday, then fell two point seven percent on Friday, led by the banks.
+Maya: So what should we watch next week?
+Marcus: Oracle reports earnings on Monday, and Oracle is one of the most watched names in this whole financing story, because of its huge computing contract with OpenAI. Micron reports on Thursday, and the Bank of Japan meets on Thursday and Friday. Any of those could move this story again.
+Maya: Now for our opinion segment. As always, this is opinion, not financial advice.
+Marcus: My opinion is that Thursday marked a change in the question investors are asking. For two years the question was, how fast can they build? Now the question is, who is lending the money, and on what terms? Financing, not demand, is becoming the bottleneck.
+Maya: I agree, and I would add this. A forty-five billion dollar contract sounds like certainty, but as Nscale just showed, a contract is only as solid as the financing behind the building. When the money slows down, the whole chain feels it, from chipmakers to tractor companies.
+Marcus: The counterpoint is Broadcom. Its numbers say the spending is real and still growing. So this does not look like the end of the artificial intelligence build-out. It looks like the moment the bill started arriving, and the market is deciding who can afford to pay it.
+Maya: And with the S and P five hundred sitting just below correction territory, that decision could get louder before it gets quieter.
+Marcus: That is the story of the week. Good inflation news, a bad market, and a paused construction site in West Virginia that told us more about artificial intelligence than any product launch.
+Maya: Thanks for listening. We will see you next episode.
+
+Takeaways
+- On Thursday 10 Dec the Dow fell 3.13%, the S&P 500 fell 2.91% to 7,046.57 — 9.9% below its October record — and the Nasdaq fell 3.03%, with 94% of S&P 500 stocks down.
+- November CPI came in exactly as expected at -0.1% on the month and 3.7% on the year, but core inflation rose to 2.9% and the report landed a day after the Fed hiked and pointed to two more hikes in 2027.
+- Nscale paused construction of its West Virginia Monarch data centre for Anthropic while it seeks at least $30 billion of financing; Anthropic can walk away if the money does not arrive.
+- CoreWeave fell about 7%, Nebius nearly 10%, Nvidia 5.5% and Caterpillar 7.8% on Thursday, while Broadcom rose 2% after AI chip revenue jumped 245%.
+- Friday brought only a partial bounce — Nasdaq up 1.09%, S&P 500 up 0.28% — leaving the S&P down 3.16% for the week, and the STI fell 2.69% on Friday led by the banks.
+
+Question what you heard
+- Why did stocks fall three percent on inflation news that matched forecasts?
+- What does the Nscale pause tell us about how the AI build-out is financed?
+- What should investors watch next week, starting with Oracle's earnings on Monday?
