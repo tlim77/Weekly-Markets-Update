@@ -1,8 +1,40 @@
 {
   "region": "US",
-  "updated_at": "2026-12-12T00:19:43.358491+00:00",
-  "updated_at_sgt": "12 Dec 2026, 08:19 AM SGT",
+  "updated_at": "2026-12-12T11:56:59.007531+00:00",
+  "updated_at_sgt": "12 Dec 2026, 07:56 PM SGT",
   "items": [
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Women drivers love these autorickshaws. So does Prince William's Earthshot Prize",
+      "url": "https://www.npr.org/2026/12/12/g-s1-158133/earthshot-prize-prince-william-india-rickshaws",
+      "source": "NPR",
+      "published_at": "2026-12-12T10:00:00+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "When people with eating disorders turn to AI chatbots, 'sick choices' can happen",
+      "url": "https://www.npr.org/2026/12/12/nx-s1-6068150/eating-disorders-open-ai-chatgpt-gemini-claude",
+      "source": "NPR",
+      "published_at": "2026-12-12T10:00:00+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "A huge blast at a Serbian explosives factory causes fatalities and injures hundreds",
+      "url": "https://www.npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
+      "source": "NPR",
+      "published_at": "2026-12-12T09:18:01+00:00"
+    },
+    {
+      "region": "US",
+      "category": "US",
+      "title": "What we know about the Milwaukee Islamic center shooting",
+      "url": "https://www.npr.org/2026/12/11/nx-s1-6076311/two-people-dead-including-suspect-in-shooting-at-a-milwaukee-mosque",
+      "source": "NPR",
+      "published_at": "2026-12-11T22:58:23+00:00"
+    },
     {
       "region": "US",
       "category": "US",
@@ -18,38 +50,6 @@
       "url": "https://www.npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027",
       "source": "NPR",
       "published_at": "2026-12-11T22:05:31+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Milwaukee mosque was targeted in shooting by a 19-year-old gunman, authorities say",
-      "url": "https://www.npr.org/2026/12/11/nx-s1-6076309/milwaukee-shooting-islamic-center",
-      "source": "NPR",
-      "published_at": "2026-12-11T20:51:10+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Sports romance is scoring big right now — and real-life teams are trying to cash in",
-      "url": "https://www.npr.org/2026/12/11/nx-s1-6060359/sports-romance-books",
-      "source": "NPR",
-      "published_at": "2026-12-11T19:02:25+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Guggenheim Abu Dhabi opens, casting a light on global pop art",
-      "url": "https://www.npr.org/2026/12/11/g-s1-158936/abu-dhabi-guggenheim-uae-art",
-      "source": "NPR",
-      "published_at": "2026-12-11T18:26:52+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "Public Square: How a story about an election became a series about community",
-      "url": "https://www.npr.org/sections/the-picture-show/2026/12/11/g-s1-156834/how-a-story-about-election-became-series-about-community",
-      "source": "NPR",
-      "published_at": "2026-12-11T17:55:20+00:00"
     }
   ],
   "sources": [
