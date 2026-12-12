@@ -1,0 +1,82 @@
+name: Compress and publish podcast episode 10
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/compress-ep10.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "podcast-episode-10-publish"
+  cancel-in-progress: false
+
+jobs:
+  compress-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Compress and verify audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE="assets/Podcasts/Ep10 good-cpi-bad-market-thursday-s-three-percent-selloff.mp3"
+          TEMP="/tmp/episode-10-96k.mp3"
+          test -s "$SOURCE"
+          ORIGINAL_DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SOURCE")
+          ORIGINAL_SIZE=$(stat -c%s "$SOURCE")
+          ffmpeg -hide_banner -loglevel error -y -i "$SOURCE" -vn -ac 1 -ar 44100 -c:a libmp3lame -b:a 96k -map_metadata 0 "$TEMP"
+          test -s "$TEMP"
+          NEW_DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TEMP")
+          NEW_SIZE=$(stat -c%s "$TEMP")
+          CHANNELS=$(ffprobe -v error -select_streams a:0 -show_entries stream=channels -of csv=p=0 "$TEMP")
+          SAMPLE_RATE=$(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate -of csv=p=0 "$TEMP")
+          BIT_RATE=$(ffprobe -v error -show_entries format=bit_rate -of csv=p=0 "$TEMP")
+          python - "$ORIGINAL_DURATION" "$NEW_DURATION" "$ORIGINAL_SIZE" "$NEW_SIZE" "$CHANNELS" "$SAMPLE_RATE" <<'PY'
+          import sys
+          old_d,new_d,old_s,new_s,ch,sr=sys.argv[1:]
+          if abs(float(old_d)-float(new_d)) > 0.5:
+              raise SystemExit("Duration verification failed")
+          if int(new_s) >= int(old_s):
+              raise SystemExit("Compressed file is not smaller than original")
+          if ch != "1" or sr != "44100":
+              raise SystemExit("Audio format verification failed")
+          PY
+          cp "$TEMP" "$SOURCE"
+          echo "Original: $ORIGINAL_SIZE bytes, ${ORIGINAL_DURATION}s"
+          echo "Compressed: $NEW_SIZE bytes, ${NEW_DURATION}s, ${CHANNELS} channel, ${SAMPLE_RATE} Hz, ${BIT_RATE} bit/s"
+
+      - name: Commit verified compressed audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "assets/Podcasts/Ep10 good-cpi-bad-market-thursday-s-three-percent-selloff.mp3"
+          if [ -f data/compress-ep10.trigger ]; then git rm data/compress-ep10.trigger; fi
+          git commit -m "Compress podcast episode 10 to 96 kbps mono"
+          git push origin HEAD:main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy updated site
+        id: deployment
+        uses: actions/deploy-pages@v4
