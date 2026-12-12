@@ -1,1 +1,1 @@
-Compress and verify Episode 10 at 96 kbps mono, 44.1 kHz; then publish the updated podcast page and homepage.
+Retry Episode 10 compression after syncing latest homepage and podcast page edits.
