@@ -1,8 +1,16 @@
 {
   "region": "US",
-  "updated_at": "2026-12-12T11:58:42.053825+00:00",
-  "updated_at_sgt": "12 Dec 2026, 07:58 PM SGT",
+  "updated_at": "2026-12-12T12:09:00.038263+00:00",
+  "updated_at_sgt": "12 Dec 2026, 08:09 PM SGT",
   "items": [
+    {
+      "region": "US",
+      "category": "US",
+      "title": "Data centers are eyesores. Better design could help more than just their looks",
+      "url": "https://www.npr.org/2026/12/12/nx-s1-6068166/ai-data-center-design-architecture",
+      "source": "NPR",
+      "published_at": "2026-12-12T12:00:00+00:00"
+    },
     {
       "region": "US",
       "category": "US",
@@ -42,14 +50,6 @@
       "url": "https://www.npr.org/2026/12/11/nx-s1-6076340/principal-retirement-accounts-outage",
       "source": "NPR",
       "published_at": "2026-12-11T22:58:14+00:00"
-    },
-    {
-      "region": "US",
-      "category": "US",
-      "title": "U.S. draw sets up Sweden showdown at 2027 Women's World Cup",
-      "url": "https://www.npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027",
-      "source": "NPR",
-      "published_at": "2026-12-11T22:05:31+00:00"
     }
   ],
   "sources": [
