@@ -1,8 +1,16 @@
 {
   "region": "SG",
-  "updated_at": "2026-12-13T01:58:28.790917+00:00",
-  "updated_at_sgt": "13 Dec 2026, 09:58 AM SGT",
+  "updated_at": "2026-12-13T02:13:42.604955+00:00",
+  "updated_at_sgt": "13 Dec 2026, 10:13 AM SGT",
   "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Trump plans Vietnam trade agreement at G20 as India talks make progress",
+      "url": "https://www.channelnewsasia.com/asia/trump-plans-vietnam-trade-agreement-g20-india-talks-make-progress-6712621",
+      "source": "CNA",
+      "published_at": "2026-12-13T01:57:29+00:00"
+    },
     {
       "region": "Singapore",
       "category": "Singapore",
@@ -40,14 +48,6 @@
       "category": "Singapore",
       "title": "Commentary: Secret Santa - the best gifts to buy, according to economics",
       "url": "https://www.channelnewsasia.com/commentary/christmas-gift-ideas-secret-santa-office-budget-economics-6710276",
-      "source": "CNA",
-      "published_at": "2026-12-12T22:00:00+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Thai national dress wins UNESCO recognition, but who will weave its silk?",
-      "url": "https://www.channelnewsasia.com/asia/thailand-silk-unesco-chud-thai-weaving-6644351",
       "source": "CNA",
       "published_at": "2026-12-12T22:00:00+00:00"
     }
