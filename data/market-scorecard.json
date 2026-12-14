@@ -1,43 +1,38 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-13T05:05:05+00:00",
+  "updated_at": "2026-12-14T09:56:08+00:00",
   "market_data_as_of": {
     "us": "2026-12-11",
     "singapore": "2026-12-11"
   },
   "weekly_status": {
     "us": {
-      "week_start": "2026-12-07",
+      "week_start": "2026-12-14",
       "days": [
         {
           "day": "Mon",
-          "date": "2026-12-07",
-          "status": "down",
-          "change_pct": -1.02
+          "date": "2026-12-14",
+          "status": "pending"
         },
         {
           "day": "Tue",
-          "date": "2026-12-08",
-          "status": "up",
-          "change_pct": 0.48
+          "date": "2026-12-15",
+          "status": "pending"
         },
         {
           "day": "Wed",
-          "date": "2026-12-09",
-          "status": "up",
-          "change_pct": 0.01
+          "date": "2026-12-16",
+          "status": "pending"
         },
         {
           "day": "Thu",
-          "date": "2026-12-10",
-          "status": "down",
-          "change_pct": -2.91
+          "date": "2026-12-17",
+          "status": "pending"
         },
         {
           "day": "Fri",
-          "date": "2026-12-11",
-          "status": "up",
-          "change_pct": 0.28
+          "date": "2026-12-18",
+          "status": "pending"
         }
       ]
     },
