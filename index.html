@@ -75,12 +75,15 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .weekly-status-market{font-size:12px;font-weight:800;color:var(--navy)}
 .weekly-status-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .weekly-status-day{min-width:0;text-align:center}
-.weekly-status-segment{height:9px;width:100%;border-radius:3px;background:#e8edf3}
-.weekly-status-segment.up{background:#07865b}
-.weekly-status-segment.down{background:#c44747}
-.weekly-status-segment.flat{background:#8793a5}
+.weekly-status-segment{display:block;appearance:none;padding:0;border:0;height:9px;width:100%;border-radius:3px;background:#e8edf3;cursor:default}
+.weekly-status-segment.up{background:#07865b;cursor:pointer}
+.weekly-status-segment.down{background:#c44747;cursor:pointer}
+.weekly-status-segment.flat{background:#8793a5;cursor:pointer}
 .weekly-status-segment.holiday{background:transparent}
 .weekly-status-segment.pending{background:#e8edf3;border:1px dashed #cbd5e1}
+.weekly-status-segment.up:focus-visible,.weekly-status-segment.down:focus-visible,.weekly-status-segment.flat:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.weekly-status-detail{display:none;margin-top:5px;padding:5px 3px;border-radius:5px;background:#f1f6fb;color:#24364b;font-size:10px;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.weekly-status-day.is-selected .weekly-status-detail{display:block}
 .weekly-status-label{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.2}
 .weekly-status-legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0 52px;color:var(--muted);font-size:10px}
 .weekly-status-legend span{display:inline-flex;align-items:center;gap:5px}
@@ -312,19 +315,37 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     ['Mon','Tue','Wed','Thu','Fri'].forEach(label=>{
       const item=days.find(day=>day.day===label);
       const cell=document.createElement('div');cell.className='weekly-status-day';
-      const segment=document.createElement('div');
       const status=item?.status||'pending';
+      const hasMove=status==='up'||status==='down'||status==='flat';
+      const segment=document.createElement(hasMove?'button':'div');
+      if(hasMove)segment.type='button';
       segment.className='weekly-status-segment '+status;
       let detail=item?.date||'Data pending';
-      if(status==='up'||status==='down'||status==='flat'){
+      let moveText='';
+      if(hasMove){
         const change=Number(item.change_pct);
-        detail+=' · '+(change>0?'+':'')+change.toFixed(2)+'%';
+        moveText=(change>0?'+':'')+change.toFixed(2)+'%';
+        detail+=' · '+moveText;
+        segment.setAttribute('aria-expanded','false');
+        segment.setAttribute('aria-label',label+' '+detail+'. Tap to show daily index move.');
       }else if(status==='holiday'){detail+=' · Market holiday';}
       else{detail+=' · Awaiting close';}
       segment.title=detail;
-      segment.setAttribute('aria-label',detail);
       const caption=document.createElement('span');caption.className='weekly-status-label';caption.textContent=label;
-      cell.append(segment,caption);container.appendChild(cell);
+      const move=document.createElement('div');move.className='weekly-status-detail';
+      if(hasMove){
+        move.textContent=moveText+' · '+(item.date||label);
+        segment.addEventListener('click',()=>{
+          const wasOpen=cell.classList.contains('is-selected');
+          container.querySelectorAll('.weekly-status-day.is-selected').forEach(openCell=>{
+            openCell.classList.remove('is-selected');
+            const openButton=openCell.querySelector('button.weekly-status-segment');
+            if(openButton)openButton.setAttribute('aria-expanded','false');
+          });
+          if(!wasOpen){cell.classList.add('is-selected');segment.setAttribute('aria-expanded','true');}
+        });
+      }
+      cell.append(segment,caption,move);container.appendChild(cell);
     });
   }
   fetch('data/market-scorecard.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No scorecard data');return r.json();}).then(data=>{
