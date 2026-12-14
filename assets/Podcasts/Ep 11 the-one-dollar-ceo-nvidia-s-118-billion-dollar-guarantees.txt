@@ -1,0 +1,64 @@
+The One Dollar CEO — Nvidia's 118 Billion Dollar Guarantees
+Morning news · Two hosts · ~9 min
+
+Nvidia finally filed its delayed quarterly report — no restatement, and Jensen Huang now paid $1 a year. But the salary is the smallest number in the story: Marcus and Maya unpack the $118 billion of data-centre financing guarantees, the four material weaknesses, and Huang's closed-door House Intelligence hearing.
+
+Marcus: Welcome back. I am Marcus.
+Maya: And I am Maya. Today we are talking about the most expensive one dollar in technology.
+Marcus: On Wednesday, Nvidia finally filed the quarterly report it had delayed. And alongside it came a pay disclosure that made headlines around the world. Jensen Huang, the chief executive, will now be paid one dollar a year.
+Maya: One dollar. But as we will see, the salary is the smallest number in this story. The big number is one hundred and eighteen billion.
+Marcus: Let us start with the filing itself, because the first reaction was relief.
+Maya: Nvidia submitted the report at four forty-one in the afternoon on Wednesday, inside the five day extension it had claimed, and ahead of the deadline. The quarter ended on the twenty-fifth of October.
+Marcus: The numbers inside are still enormous. Revenue was about one hundred and sixteen billion dollars for the quarter, roughly double the fifty-seven billion from a year earlier. Net income was above sixty-five billion.
+Maya: And the headline finding was the one shareholders wanted. The company said the material weaknesses in its internal controls did not result in any misstatement of its financial statements. No restatement. The numbers stand.
+Marcus: One analyst called that the removal of one of the bigger risks. Another said the filing was about as good as could be expected.
+Maya: So why did the stock still fall five point five percent on Thursday, touching its lowest level of the year?
+Marcus: Because of everything else in the document. Start with the pay.
+Maya: When Huang resigned on the eleventh of November, over violations of the company code of conduct and conflict of interest policy, he forfeited all his unvested equity awards. Those were worth up to one hundred and eighty-nine million dollars.
+Marcus: When the board brought him back twelve days later, the compensation committee reset his pay. One dollar a year in base salary through the end of fiscal twenty twenty-eight. No cash bonus. No new equity awards in the next pay cycle.
+Maya: That sounds like a heavy punishment. Is it?
+Marcus: Here is the context. Huang's fortune is estimated at about one hundred and eleven billion dollars, and ninety-seven percent of it is Nvidia stock. The one hundred and eighty-nine million he forfeited is about zero point one seven percent of that fortune.
+Maya: So the one dollar salary is mostly theatre.
+Marcus: One commentator put it bluntly. The one dollar salary is a formality. The stock did the actual punishing, and it punished every shareholder with him. Nvidia shares are down about thirty-three percent this year.
+Maya: Meanwhile, the company paid to keep the rest of the team. Four senior executives, including the chief financial officer and the general counsel, each received retention awards of fifteen million dollars in restricted stock.
+Marcus: Now, what does the filing say about the company itself?
+Maya: It says Nvidia's disclosure controls were not effective as of the twenty-fifth of October. It lists four material weaknesses in internal controls, including failures by senior management to set the right tone. And it says the earlier sign-off on those controls should no longer be relied upon.
+Marcus: The risk factor section doubled, from about six pages to fourteen. The board's independent investigation, opened on the eighth of November into Huang's relationship with a former Megaspeed executive, is still continuing.
+Maya: And the list of investigators is long. The Securities and Exchange Commission, the Justice Department, the Commerce Department, and multiple state authorities are examining export control compliance, the Megaspeed relationship, Huang's personal relationships, and the board's decision to reinstate him.
+Marcus: There are at least eight shareholder lawsuits as well, including one in Delaware alleging the directors breached their duties by bringing Huang back.
+Maya: The filing also warns about money. Nvidia is reviewing certain chip deliveries to Taiwan for export control compliance, and it says potential fines are, in its words, reasonably possible and material.
+Marcus: Which brings us to the biggest number in the document. The guarantees.
+Maya: Explain what Nvidia is guaranteeing.
+Marcus: Nvidia helps its customers finance data centres. It backs their leases, their power bills, and their construction, so that banks will lend and builders will build. At the end of October, the maximum exposure under those guarantees had risen to one hundred and eighteen billion dollars.
+Maya: Break that down for us.
+Marcus: The largest piece, one hundred and five billion dollars, supports SB Energy building a data centre campus in Pike County, Ohio, leased to an affiliate of OpenAI. In return, that campus will exclusively host Nvidia technology. Another nine point five billion supports power and systems, and three point five billion covers leases for neoclouds, the rental cloud companies that buy Nvidia chips.
+Maya: How big is one hundred and eighteen billion, in context?
+Marcus: It is about forty-four percent of Nvidia's shareholders' equity. It is roughly two point seven quarters of the free cash flow the company generated in a single quarter. And that is before counting five hundred and eighteen billion dollars of future purchase commitments, most of it for supply and capacity.
+Maya: To be fair, this is a maximum, not a bill. It is a contingent exposure, not a recorded liability. The Ohio backstop is capped, phased over nine construction stages, and does not even take effect until the leases begin, with the first phase scheduled for fiscal twenty twenty-nine. Nvidia says it has not made a single payment under any guarantee so far.
+Marcus: True. But critics have a name for this arrangement. Circular financing. Nvidia guarantees the borrowing that lets customers buy Nvidia chips, and the sales then show up as Nvidia revenue. As long as the customers thrive, nobody pays. The guarantee only matters on the worst day.
+Maya: And last week gave us a glimpse of that worst day, when Nscale paused its West Virginia data centre because the financing would not close. That is exactly the kind of project these guarantees exist to support.
+Marcus: Then on Thursday, Huang was back on Capitol Hill, for the third time in just over a week. This time a closed door, classified session with the House Intelligence Committee, lasting nearly three hours. No transcript will be released.
+Maya: The committee's top Democrat called the whole affair a counterintelligence catastrophe, and said the federal government still had not questioned Huang about potential security breaches. The Republican chairman called the session a success, but said he was disappointed Huang could not answer some questions.
+Marcus: In his written statement, Huang called his affair with Alice Huang a serious personal mistake that reflected poor judgment about security. And he unveiled a major change. Nvidia will retain ownership of the chips it supplies to regional cloud companies, and inspect them periodically, to stop them being diverted to China.
+Maya: Authorities in both the United States and Singapore are investigating Megaspeed, the Singapore based former customer at the centre of the smuggling allegations.
+Marcus: What should we watch next?
+Maya: Answers to letters from Senators Warren and Wyden are due today. Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on Thursday, and lawmakers want to know whether his department enforced the export controls properly. And the investigations, and the lawsuits, will run for a long time yet.
+Marcus: Now for our opinion segment. As always, this is opinion, not financial advice.
+Maya: My opinion is that the one dollar salary is the least important number in this filing. It is a headline designed to show accountability, and it costs Huang almost nothing. The guarantees are the real story. Nvidia is quietly becoming a bank for its own customers.
+Marcus: I agree. And I would add that the relief over no restatement may be premature comfort. The numbers are fine, but the process that certified the numbers cannot be relied upon, by the company's own admission. That combination holds only until someone asks what the certification was for.
+Maya: The counterpoint is that Nvidia can afford this. A company generating over forty billion dollars of free cash flow in a quarter can carry a lot of contingent promises. The guarantees may never cost a cent.
+Marcus: Perhaps. But guarantees are cheap precisely until the moment they are not. And after last week, investors have seen what that moment looks like.
+Maya: A one dollar salary, and one hundred and eighteen billion dollars of promises. Only one of those numbers will matter in the end.
+Marcus: Thanks for listening. We will see you next episode.
+
+Takeaways
+- Nvidia filed its delayed 10-Q on Wednesday 9 Dec inside the extension; the material weaknesses caused no misstatement and there is no restatement, with quarterly revenue about $115.8 billion.
+- Jensen Huang forfeited up to $189 million of unvested equity and is now paid $1 a year through fiscal 2028 with no bonus or new equity — about 0.17% of his roughly $111 billion fortune.
+- Disclosure controls were not effective, with four material weaknesses, risk factors doubled to about 14 pages, SEC, Justice, Commerce and state investigations, at least eight shareholder lawsuits, and possible material export fines.
+- Maximum guarantee exposure is $118 billion — $105 billion for SB Energy's Ohio campus leased to an OpenAI affiliate, $9.5 billion for power and systems, $3.5 billion for neocloud leases — about 44% of shareholders' equity, though contingent and with no payments made so far.
+- At Thursday's closed-door House Intelligence hearing, the top Democrat called the affair a counterintelligence catastrophe, while Huang pledged Nvidia will retain ownership of chips supplied to regional cloud companies and inspect them periodically.
+
+Question what you heard
+- Is the $1 salary real accountability or theatre?
+- What does $118 billion of guarantees mean for Nvidia's risk?
+- What should investors watch next, from the Warren and Wyden answers to Lutnick's testimony on Thursday?
