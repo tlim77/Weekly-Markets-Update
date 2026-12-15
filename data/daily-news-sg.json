@@ -1,8 +1,24 @@
 {
   "region": "SG",
-  "updated_at": "2026-12-15T07:36:19.504978+00:00",
-  "updated_at_sgt": "15 Dec 2026, 03:36 PM SGT",
+  "updated_at": "2026-12-15T07:54:50.167859+00:00",
+  "updated_at_sgt": "15 Dec 2026, 03:54 PM SGT",
   "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Warner says he and Cummins still 'mates' despite Sandpapergate fallout",
+      "url": "https://www.channelnewsasia.com/sport/warner-says-he-and-cummins-still-mates-despite-sandpapergate-fallout-6717141",
+      "source": "CNA",
+      "published_at": "2026-12-15T07:34:44+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Carey hopes Australia skipper Cummins plays in second NZ test",
+      "url": "https://www.channelnewsasia.com/sport/carey-hopes-australia-skipper-cummins-plays-in-second-nz-test-6717131",
+      "source": "CNA",
+      "published_at": "2026-12-15T07:29:59+00:00"
+    },
     {
       "region": "Singapore",
       "category": "Singapore",
@@ -34,22 +50,6 @@
       "url": "https://www.channelnewsasia.com/east-asia/central-eastern-china-blizzards-rain-travel-6717036",
       "source": "CNA",
       "published_at": "2026-12-15T07:06:00+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Analysis:Foreigners are bringing Japan's bonds in from the cold",
-      "url": "https://www.channelnewsasia.com/business/analysisforeigners-are-bringing-japans-bonds-in-cold-6717016",
-      "source": "CNA",
-      "published_at": "2026-12-15T06:45:35+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "The Lord Of The Rings: The Hunt For Gollum trailer shows return of Andy Serkis, Ian McKellen, Elijah Wood",
-      "url": "https://www.channelnewsasia.com/lifestyle/entertainment/lord-rings-hunt-gollum-trailer-6716681",
-      "source": "CNA",
-      "published_at": "2026-12-15T06:17:42+00:00"
     }
   ],
   "sources": [
