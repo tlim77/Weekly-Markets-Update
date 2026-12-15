@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .scorecard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .scorebox{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcfe;min-width:0}
 .scorebox label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.scorebox strong{display:block;color:var(--navy);font-size:19px;line-height:1.25;margin:5px 0 2px}
+.scorebox strong{display:flex;align-items:center;gap:7px;color:var(--navy);font-size:19px;line-height:1.25;margin:5px 0 2px}.scorebox strong .market-animal{font-size:21px;line-height:1;letter-spacing:-3px;white-space:nowrap}
 .scorebox strong.state-bullish{color:var(--green)}
 .scorebox strong.state-bearish{color:var(--red)}
 .scorebox small{display:block;color:var(--muted);font-size:11px}
@@ -350,9 +350,21 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   }
   fetch('data/market-scorecard.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No scorecard data');return r.json();}).then(data=>{
     const set=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value;};
-    set('us-market-state',data.us?.market_state);set('us-market-note',data.us?.summary);
-    set('sg-market-state',data.singapore?.market_state);set('sg-market-note',data.singapore?.summary);
-    [['us-market-state',data.us?.market_state],['sg-market-state',data.singapore?.market_state]].forEach(([id,state])=>{const el=document.getElementById(id);if(!el)return;el.classList.remove('state-bullish','state-bearish');const label=String(state||'').toLowerCase();if(label.includes('bullish'))el.classList.add('state-bullish');else if(label.includes('bearish'))el.classList.add('state-bearish');});
+    const setMarketState=(id,state)=>{
+      const el=document.getElementById(id);if(!el||!state)return;
+      const label=String(state).trim();const lower=label.toLowerCase();
+      el.textContent='';el.classList.remove('state-bullish','state-bearish');
+      const isBull=lower.includes('bullish');const isBear=lower.includes('bearish');
+      if(isBull||isBear){
+        const count=/very|strongly/.test(lower)?2:1;
+        const animal=document.createElement('span');animal.className='market-animal';animal.setAttribute('aria-hidden','true');
+        animal.textContent=(isBull?'🐂':'🐻').repeat(count);el.appendChild(animal);
+        el.appendChild(document.createTextNode(label));
+        el.classList.add(isBull?'state-bullish':'state-bearish');
+      }else{el.textContent=label;}
+    };
+    setMarketState('us-market-state',data.us?.market_state);set('us-market-note',data.us?.summary);
+    setMarketState('sg-market-state',data.singapore?.market_state);set('sg-market-note',data.singapore?.summary);
     set('us-vol-state',data.us?.volatility);set('sg-vol-state',data.singapore?.volatility);
     renderWeeklyStatus('us-weekly-days',data.weekly_status?.us);
     renderWeeklyStatus('sg-weekly-days',data.weekly_status?.singapore);
