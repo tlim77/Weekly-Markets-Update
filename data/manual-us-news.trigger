@@ -1,1 +1,1 @@
-Manual US news refresh requested on 12 Dec 2026 (SGT); expected morning scheduled refresh was not present.
+Manual US news refresh requested on 2026-12-15 SGT; expected scheduled morning refresh is not reflected in the published news timestamp.
