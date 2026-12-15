@@ -1,8 +1,40 @@
 {
   "region": "SG",
-  "updated_at": "2026-12-15T07:56:33.022582+00:00",
-  "updated_at_sgt": "15 Dec 2026, 03:56 PM SGT",
+  "updated_at": "2026-12-15T08:28:53.690592+00:00",
+  "updated_at_sgt": "15 Dec 2026, 04:28 PM SGT",
   "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Japan seeks nearly US$100 billion in new funds for defence buildup",
+      "url": "https://www.channelnewsasia.com/east-asia/japan-seeks-nearly-us100-billion-in-new-funds-defence-buildup-6717071",
+      "source": "CNA",
+      "published_at": "2026-12-15T08:13:21+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Italian data centre prepares for hackers as Europe builds digital euro",
+      "url": "https://www.channelnewsasia.com/business/italian-data-centre-prepares-hackers-europe-builds-digital-euro-6717221",
+      "source": "CNA",
+      "published_at": "2026-12-15T08:07:06+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Stellantis to compensate French drivers in Takata recall case",
+      "url": "https://www.channelnewsasia.com/business/stellantis-compensate-french-drivers-in-takata-recall-case-6717211",
+      "source": "CNA",
+      "published_at": "2026-12-15T08:03:41+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Bank of Korea sees lingering inflation risks despite split on rate hike pace, minutes show",
+      "url": "https://www.channelnewsasia.com/business/bank-korea-sees-lingering-inflation-risks-despite-split-rate-hike-pace-minutes-show-6717171",
+      "source": "CNA",
+      "published_at": "2026-12-15T07:58:07+00:00"
+    },
     {
       "region": "Singapore",
       "category": "Singapore",
@@ -18,38 +50,6 @@
       "url": "https://www.channelnewsasia.com/sport/carey-hopes-australia-skipper-cummins-plays-in-second-nz-test-6717131",
       "source": "CNA",
       "published_at": "2026-12-15T07:29:59+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Man warded for blurred vision and giddiness molests hospital employee, gets jail",
-      "url": "https://www.channelnewsasia.com/singapore/man-warded-molest-hospital-employee-jail-6717011",
-      "source": "CNA",
-      "published_at": "2026-12-15T07:22:45+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Inside Louis Vuitton’s largest flagship in the world: A love letter to Hong Kong",
-      "url": "https://www.channelnewsasia.com/luxury/obsessions/louis-vuitton-hong-kong-k11-musea-6714896",
-      "source": "CNA",
-      "published_at": "2026-12-15T07:21:32+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Troubled cop put drug in waitress' drink, gets jail after she spots it",
-      "url": "https://www.channelnewsasia.com/singapore/cop-drug-waitress-drink-jail-6716976",
-      "source": "CNA",
-      "published_at": "2026-12-15T07:09:00+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Blizzards, freezing rain paralyse travel across central and eastern China",
-      "url": "https://www.channelnewsasia.com/east-asia/central-eastern-china-blizzards-rain-travel-6717036",
-      "source": "CNA",
-      "published_at": "2026-12-15T07:06:00+00:00"
     }
   ],
   "sources": [
