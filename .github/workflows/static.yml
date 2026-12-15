@@ -34,8 +34,10 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout latest default branch
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Optimize banner image for Pages
         run: |
