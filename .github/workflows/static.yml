@@ -39,6 +39,38 @@ jobs:
         with:
           ref: main
 
+      - name: Verify scorecard freshness against latest main
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          from datetime import datetime
+          from pathlib import Path
+
+          local_path = Path('data/market-scorecard.json')
+          with local_path.open(encoding='utf-8') as handle:
+              local = json.load(handle)
+
+          url = 'https://raw.githubusercontent.com/tlim77/Weekly-Markets-Update/main/data/market-scorecard.json'
+          request = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              latest = json.load(response)
+
+          local_stamp = local.get('updated_at')
+          latest_stamp = latest.get('updated_at')
+          if not local_stamp or not latest_stamp:
+              raise SystemExit('Scorecard freshness check failed: updated_at is missing.')
+
+          local_time = datetime.fromisoformat(local_stamp.replace('Z', '+00:00'))
+          latest_time = datetime.fromisoformat(latest_stamp.replace('Z', '+00:00'))
+          print(f'Checked-out scorecard: {local_stamp}')
+          print(f'Latest main scorecard: {latest_stamp}')
+          if local_time < latest_time:
+              raise SystemExit('Scorecard is older than the latest version on main. Refusing to publish stale data.')
+
+          print('Scorecard freshness check passed.')
+          PY
+
       - name: Optimize banner image for Pages
         run: |
           python -m pip install --quiet Pillow
