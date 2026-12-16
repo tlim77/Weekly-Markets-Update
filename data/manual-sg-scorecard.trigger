@@ -1,1 +1,1 @@
-Manual Singapore scorecard refresh requested on 16 Dec 2026: repair missing daily STI session rows and calculate each weekday against the immediately preceding SGX session close. Verify 15 and 16 Dec separately; publish only if source data passes validation.
+Manual Singapore scorecard refresh requested on 16 Dec 2026: use verified 15 Dec STI close fallback when Yahoo omits the daily row; publish Tuesday and Wednesday weekday returns separately against their preceding SGX session closes.
