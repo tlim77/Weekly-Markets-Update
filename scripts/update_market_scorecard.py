@@ -112,27 +112,56 @@ def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     sessions = calendar.sessions_in_range(monday.isoformat(), friday.isoformat())
     session_dates = {session.date() for session in sessions}
     days = []
-    prices = index_series.dropna().sort_index()
+    prices = index_series.dropna().sort_index().copy()
+    # Calculate each day's move against the immediately preceding exchange
+    # session, never merely the previous row returned by the data provider.
+    # Yahoo occasionally omits an interior STI row; using the prior available
+    # row would then turn a two-session move into a misleading one-day return.
+    calendar = xcals.get_calendar(calendar_name)
     for offset, label in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri"]):
         day = monday + timedelta(days=offset)
         day_text = day.isoformat()
         if day not in session_dates:
             days.append({"day": label, "date": day_text, "status": "holiday"})
-        elif day > today:
+            continue
+        if day > today:
             days.append({"day": label, "date": day_text, "status": "pending"})
-        else:
-            stamp = pd.Timestamp(day)
-            if stamp not in prices.index:
-                days.append({"day": label, "date": day_text, "status": "pending"})
-                continue
-            previous = prices.loc[prices.index < stamp]
-            if previous.empty:
-                days.append({"day": label, "date": day_text, "status": "pending"})
-                continue
-            change = (float(prices.loc[stamp]) / float(previous.iloc[-1]) - 1.0) * 100.0
-            status = "flat" if abs(change) < 0.00005 else ("up" if change > 0 else "down")
-            days.append({"day": label, "date": day_text, "status": status,
-                         "change_pct": round(change, 2)})
+            continue
+
+        stamp = pd.Timestamp(day)
+        if stamp not in prices.index and calendar_name == "XSES":
+            try:
+                _, close = fetch_yahoo_sti_direct(stamp)
+                prices.loc[stamp] = close
+                prices = prices.sort_index()
+            except Exception as exc:
+                print(f"Could not fill missing STI close for {day_text}: {exc}", file=sys.stderr)
+
+        prior_sessions = calendar.sessions_in_range(
+            (day - timedelta(days=10)).isoformat(),
+            (day - timedelta(days=1)).isoformat()
+        )
+        if stamp not in prices.index or len(prior_sessions) == 0:
+            days.append({"day": label, "date": day_text, "status": "pending"})
+            continue
+
+        previous_day = pd.Timestamp(prior_sessions[-1]).tz_localize(None).normalize()
+        if previous_day not in prices.index and calendar_name == "XSES":
+            try:
+                _, close = fetch_yahoo_sti_direct(previous_day)
+                prices.loc[previous_day] = close
+                prices = prices.sort_index()
+            except Exception as exc:
+                print(f"Could not fill previous STI close for {previous_day.date()}: {exc}", file=sys.stderr)
+
+        if previous_day not in prices.index:
+            days.append({"day": label, "date": day_text, "status": "pending"})
+            continue
+
+        change = (float(prices.loc[stamp]) / float(prices.loc[previous_day]) - 1.0) * 100.0
+        status = "flat" if abs(change) < 0.00005 else ("up" if change > 0 else "down")
+        days.append({"day": label, "date": day_text, "status": status,
+                     "change_pct": round(change, 2)})
     return {"week_start": monday.isoformat(), "days": days}
 
 
@@ -319,8 +348,9 @@ def fetch_yahoo_sti_direct(target_date: pd.Timestamp) -> tuple[pd.Timestamp, flo
     result = payload["chart"]["result"][0]
     timestamps = result.get("timestamp") or []
     closes = result["indicators"]["quote"][0].get("close") or []
+    exchange_tz = result.get("meta", {}).get("exchangeTimezoneName", "UTC")
     observations = [
-        (pd.Timestamp(datetime.fromtimestamp(ts, timezone.utc).date()),
+        (pd.Timestamp(datetime.fromtimestamp(ts, ZoneInfo(exchange_tz)).date()),
          float(close))
         for ts, close in zip(timestamps, closes)
         if close is not None
