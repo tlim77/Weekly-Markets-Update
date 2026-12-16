@@ -1,12 +1,6 @@
 name: Refresh US news highlights
 
 on:
-  schedule:
-    # Main US news refresh: 06:30 Singapore time.
-    - cron: "30 22 * * 0-6"
-    # Backups at 06:45 and 07:00 SGT if the first scheduled run is missed.
-    - cron: "45 22 * * 0-6"
-    - cron: "0 23 * * 0-6"
   workflow_dispatch:
   push:
     branches: ["main"]
