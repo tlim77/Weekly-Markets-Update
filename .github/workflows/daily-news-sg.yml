@@ -1,18 +1,13 @@
 name: Refresh Singapore news highlights
 
 on:
-  schedule:
-    # Primary run at 18:15 Singapore time, after the SG market close.
-    - cron: "15 10 * * 1-6"
-    # Automatic retries in case an RSS source or runner is temporarily unavailable.
-    - cron: "30 10 * * 1-6"
-    - cron: "45 10 * * 1-6"
-    - cron: "0 11 * * 1-6"
   workflow_dispatch:
   push:
+    branches: ["main"]
     paths:
       - ".github/workflows/daily-news-sg.yml"
       - "scripts/update_daily_news.py"
+      - "data/manual-sg-news.trigger"
 
 permissions:
   contents: write
@@ -45,5 +40,3 @@ jobs:
             git pull --rebase origin main
             git push
           fi
-
-# Manual retry trigger: refresh requested on 15 Dec 2026 because no scheduled post-close run was recorded.
