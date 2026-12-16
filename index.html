@@ -312,8 +312,19 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(!container)return;
     container.textContent='';
     const days=marketData?.days||[];
-    ['Mon','Tue','Wed','Thu','Fri'].forEach(label=>{
-      const item=days.find(day=>day.day===label);
+    const labels=['Mon','Tue','Wed','Thu','Fri'];
+    // Anchor each cell to its calendar date, not the source's weekday label.
+    // This prevents a stale/mislabelled weekday field from shifting a move
+    // into the neighbouring day's column.
+    const weekStart=marketData?.week_start;
+    const expectedDates=labels.map((_,index)=>{
+      if(!weekStart)return null;
+      const date=new Date(weekStart+'T12:00:00Z');
+      date.setUTCDate(date.getUTCDate()+index);
+      return date.toISOString().slice(0,10);
+    });
+    labels.forEach((label,index)=>{
+      const item=(expectedDates[index]&&days.find(day=>day.date===expectedDates[index]))||days.find(day=>day.day===label);
       const cell=document.createElement('div');cell.className='weekly-status-day';
       const status=item?.status||'pending';
       const hasMove=status==='up'||status==='down'||status==='flat';
