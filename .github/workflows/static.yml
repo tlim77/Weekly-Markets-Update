@@ -14,6 +14,7 @@ on:
   workflow_run:
     workflows:
       - "Update market conditions scorecard"
+      - "Update US market conditions scorecard"
       - "Refresh Singapore news highlights"
       - "Refresh US news highlights"
     types: [completed]
