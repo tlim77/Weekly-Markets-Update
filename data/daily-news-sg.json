@@ -1,8 +1,24 @@
 {
   "region": "SG",
-  "updated_at": "2026-12-16T04:51:36.408923+00:00",
-  "updated_at_sgt": "16 Dec 2026, 12:51 PM SGT",
+  "updated_at": "2026-12-16T04:59:17.414296+00:00",
+  "updated_at_sgt": "16 Dec 2026, 12:59 PM SGT",
   "items": [
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Foster parents now have access to HealthHub for children's appointments; Parents Gateway to follow next year",
+      "url": "https://www.channelnewsasia.com/singapore/foster-parent-children-healthhub-parents-gateway-access-6719376",
+      "source": "CNA",
+      "published_at": "2026-12-16T04:45:00+00:00"
+    },
+    {
+      "region": "Singapore",
+      "category": "Singapore",
+      "title": "Surfing-Picklum, Moore to battle for world title at Pipeline final",
+      "url": "https://www.channelnewsasia.com/sport/surfing-picklum-moore-battle-world-title-pipeline-final-6719551",
+      "source": "CNA",
+      "published_at": "2026-12-16T04:41:36+00:00"
+    },
     {
       "region": "Singapore",
       "category": "Singapore",
@@ -34,22 +50,6 @@
       "url": "https://www.channelnewsasia.com/world/2010-new-zealand-pike-river-mine-disaster-manslaughter-charges-6719511",
       "source": "CNA",
       "published_at": "2026-12-16T04:22:39+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "India's Infosys tightens return-to-office mandate, raises minimum hours, memo shows",
-      "url": "https://www.channelnewsasia.com/business/indias-infosys-tightens-return-office-mandate-raises-minimum-hours-memo-shows-6719501",
-      "source": "CNA",
-      "published_at": "2026-12-16T04:16:53+00:00"
-    },
-    {
-      "region": "Singapore",
-      "category": "Singapore",
-      "title": "Zelenskyy says he would be willing to step down if Russia ends the war",
-      "url": "https://www.channelnewsasia.com/world/volodymyr-zelenskyy-vladimir-putin-russia-ends-war-ukraine-6719471",
-      "source": "CNA",
-      "published_at": "2026-12-16T04:04:46+00:00"
     }
   ],
   "sources": [
