@@ -1,15 +1,6 @@
 name: Update Singapore market conditions scorecard
 
 on:
-  schedule:
-    # Singapore close update: 18:15 SGT, after the 17:00 close and closing auction.
-    - cron: "15 10 * * 1-6"
-    # Retry every 15 minutes if Yahoo Finance has not published the completed close.
-    - cron: "30,45 10 * * 1-6"
-    - cron: "0,15,30,45 11 * * 1-6"
-    - cron: "0,15 12 * * 1-6"
-    # Late fallback: 21:00 and 21:15 SGT.
-    - cron: "0,15 13 * * 1-6"
   push:
     branches: ["main"]
     paths:
@@ -41,21 +32,8 @@ jobs:
         shell: bash
         run: |
           EVENT="${{ github.event_name }}"
-          CRON="${{ github.event.schedule }}"
           echo "Event: $EVENT"
-          echo "Triggered cron: ${CRON:-none (manual or push)}"
-
-          if [ "$EVENT" = "schedule" ]; then
-            case "$CRON" in
-              "15 10 * * 1-6"|"30,45 10 * * 1-6"|"0,15,30,45 11 * * 1-6"|"0,15 12 * * 1-6"|"0,15 13 * * 1-6")
-                TARGET="singapore"
-                ;;
-              *)
-                echo "::warning::Unrecognised scheduled cron expression '$CRON'; skipping scorecard calculation."
-                TARGET="skip"
-                ;;
-            esac
-          elif [ "$EVENT" = "workflow_dispatch" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ]; then
             TARGET="${{ inputs.markets }}"
           elif [ "$EVENT" = "push" ]; then
             TARGET="singapore"
@@ -63,7 +41,6 @@ jobs:
             echo "::warning::Unsupported event '$EVENT'; skipping scorecard calculation."
             TARGET="skip"
           fi
-
           echo "Selected market target: $TARGET"
           echo "target=$TARGET" >> "$GITHUB_OUTPUT"
 
