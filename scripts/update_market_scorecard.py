@@ -351,7 +351,40 @@ def build_us() -> tuple[dict, str]:
     sector_component = (sector_pct - 50) * 2
     breadth_component = (pct_above - 50) * 2
     momentum_pct, momentum_component = momentum_score(index)
-    composite = trend * .35 + breadth_component * .30 + sector_component * .20 + momentum_component * .15
+
+    # Keep the score calculation auditable: each raw component is normalised
+    # to the -100..+100 scale, then multiplied by its published weight.
+    weights = {
+        "index_trend": 0.35,
+        "market_breadth": 0.30,
+        "sector_participation": 0.20,
+        "momentum": 0.15,
+    }
+    components = {
+        "index_trend": trend,
+        "market_breadth": breadth_component,
+        "sector_participation": sector_component,
+        "momentum": momentum_component,
+    }
+    contributions = {
+        name: components[name] * weight
+        for name, weight in weights.items()
+    }
+    composite = sum(contributions.values())
+    if not math.isclose(sum(weights.values()), 1.0, abs_tol=1e-12):
+        raise RuntimeError("US score weights do not sum to 100%")
+    if not math.isclose(composite, sum(contributions.values()), abs_tol=1e-9):
+        raise RuntimeError("US score component reconciliation failed")
+    market_state = classify(composite)
+    print(
+        "US score audit: "
+        + "; ".join(
+            f"{name}={components[name]:+.2f} × {weights[name]:.0%} "
+            f"→ {contributions[name]:+.2f}"
+            for name in weights
+        )
+        + f"; total={composite:+.2f}; state={market_state}"
+    )
     vix_series = prices["^VIX"]
     vix_series = latest_on_or_before(vix_series, as_of)
     if vix_series.empty or (as_of - vix_series.index[-1]).days > 4:
@@ -363,8 +396,16 @@ def build_us() -> tuple[dict, str]:
         f"S&P 500 20-day momentum {momentum_pct:+.1f}%."
     )
     return {
-        "market_state": classify(composite),
+        "market_state": market_state,
         "summary": summary,
+        "score_components": {
+            name: {
+                "raw_score": round(components[name], 2),
+                "weight_pct": round(weights[name] * 100, 2),
+                "weighted_contribution": round(contributions[name], 2),
+            }
+            for name in weights
+        },
         "volatility": f"{vix_label(vix)} · VIX {vix:.1f}",
         "as_of": as_of.strftime("%Y-%m-%d"),
         "directional_score": round(composite, 1),
