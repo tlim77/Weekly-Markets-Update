@@ -1,55 +1,55 @@
 {
   "region": "US",
-  "updated_at": "2026-12-16T10:04:16.686946+00:00",
-  "updated_at_sgt": "16 Dec 2026, 06:04 PM SGT",
+  "updated_at": "2026-12-17T00:24:56.648279+00:00",
+  "updated_at_sgt": "17 Dec 2026, 08:24 AM SGT",
   "items": [
     {
       "region": "US",
       "category": "US",
-      "title": "Morning news brief",
-      "url": "https://www.npr.org/2026/12/16/nx-s1-6075970/morning-news-brief",
+      "title": "A Trump order led to an English-only federal voter registration form and a lawsuit",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6080202/federal-voter-registration-form-multilingual-support",
       "source": "NPR",
-      "published_at": "2026-12-16T09:03:06+00:00"
+      "published_at": "2026-12-16T22:57:06+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
-      "url": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+      "title": "Rep. Henry Cuellar, who Trump pardoned, may now be facing a censure in the House",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6081614/henry-cuellar-house-ethics-committee",
       "source": "NPR",
-      "published_at": "2026-12-16T06:48:18+00:00"
+      "published_at": "2026-12-16T22:52:15+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
-      "url": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
+      "title": "Q was deported before she could apply for asylum. Months later, she was fatally beaten",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6072462/q-was-deported-before-she-could-apply-for-asylum-months-later-she-was-fatally-beaten",
       "source": "NPR",
-      "published_at": "2026-12-16T02:03:40+00:00"
+      "published_at": "2026-12-16T22:38:59+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "BBC lawyers to question Trump under oath next month in defamation case",
-      "url": "https://www.npr.org/2026/12/15/nx-s1-6080124/trump-bbc-deposition-defamation-lawsuit",
+      "title": "Google says it will let schools turn off its AI features following a $1B settlement",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
       "source": "NPR",
-      "published_at": "2026-12-15T22:37:17+00:00"
+      "published_at": "2026-12-16T22:01:42+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability",
-      "url": "https://www.npr.org/2026/12/15/nx-s1-6068123/tired-of-bailouts-and-tariff-losses-farmers-want-a-farm-bill-that-delivers-long-term-stability",
+      "title": "'Morning Edition' hosts revisit their favorite interviews of 2026",
+      "url": "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026",
       "source": "NPR",
-      "published_at": "2026-12-15T22:06:56+00:00"
+      "published_at": "2026-12-16T20:51:51+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
-      "url": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
+      "title": "A blue 5-gallon bucket went viral over the weekend. Yep, a bucket",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6079958/bucket-viral-bluesky-multipail",
       "source": "NPR",
-      "published_at": "2026-12-15T19:10:20+00:00"
+      "published_at": "2026-12-16T18:37:36+00:00"
     }
   ],
   "sources": [
