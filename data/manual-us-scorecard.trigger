@@ -1,1 +1,1 @@
-Manual US scorecard retry requested on 2026-12-17 at 09:07 SGT; prior refresh failed because Yahoo Finance had no completed S&P 500 close for 2026-12-16. Retry the latest completed US session and publish only if all freshness and coverage checks pass.
+Manual US scorecard refresh requested on 2026-12-17 after adding Yahoo Finance S&P 500 index source priority: ^SPX, then ^GSPC, then SPY rebased to the latest overlapping index close. Run the existing coverage and freshness safeguards; publish only when all required market data passes validation.
