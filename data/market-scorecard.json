@@ -1,8 +1,8 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-16T11:05:03+00:00",
+  "updated_at": "2026-12-17T01:25:39+00:00",
   "market_data_as_of": {
-    "us": "2026-12-15",
+    "us": "2026-12-16",
     "singapore": "2026-12-16"
   },
   "weekly_status": {
@@ -24,7 +24,8 @@
         {
           "day": "Wed",
           "date": "2026-12-16",
-          "status": "pending"
+          "status": "up",
+          "change_pct": 1.17
         },
         {
           "day": "Thu",
@@ -74,21 +75,22 @@
   },
   "us": {
     "market_state": "Strongly bearish",
-    "summary": "135/502 S&P 500 stocks above their 50-day average; 2/11 sectors above their 50-day average; S&P 500 20-day momentum -7.1%.",
-    "volatility": "Elevated · VIX 25.4",
-    "as_of": "2026-12-15",
-    "directional_score": -41.6,
+    "summary": "137/502 S&P 500 stocks above their 50-day average; 2/11 sectors above their 50-day average; S&P 500 20-day momentum -5.0%.",
+    "volatility": "Elevated · VIX 23.8",
+    "as_of": "2026-12-16",
+    "directional_score": -41.4,
     "indicators": {
-      "index_close": 6893.46,
-      "sma_50": 7477.3,
-      "sma_200": 7374.64,
-      "constituents_above_50d_pct": 26.9,
+      "index_close": 6974.08,
+      "sma_50": 7460.41,
+      "sma_200": 7375.43,
+      "constituents_above_50d_pct": 27.3,
       "constituents_covered": 502,
       "sector_etfs_above_50d": 2,
       "sector_etfs_covered": 11,
-      "momentum_20d_pct": -7.05,
-      "vix": 25.4
-    }
+      "momentum_20d_pct": -4.99,
+      "vix": 23.77
+    },
+    "index_data_source": "Yahoo Finance ^SPX"
   },
   "singapore": {
     "market_state": "Strongly bearish",
@@ -113,7 +115,7 @@
     }
   },
   "sources": {
-    "prices": "Yahoo Finance historical daily closes via yfinance; delayed/availability may vary.",
+    "prices": "Yahoo Finance historical daily closes via yfinance; S&P 500 index priority: ^SPX, then ^GSPC, then SPY rebased to the latest overlapping index close. Delayed/availability may vary.",
     "sp500_universe": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies-financials/main/data/constituents.csv",
     "sti_universe": "data/sti-constituents.json; State Street SPDR STI ETF prospectus and FTSE Russell September 2026 review."
   },
