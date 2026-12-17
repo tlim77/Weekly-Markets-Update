@@ -1,1 +1,1 @@
-Manual US scorecard refresh requested on 2026-12-17 SGT; published US data is stale at 2026-12-15 despite the latest completed US session on 16 Dec 2026.
+Manual US scorecard retry requested on 2026-12-17 at 09:07 SGT; prior refresh failed because Yahoo Finance had no completed S&P 500 close for 2026-12-16. Retry the latest completed US session and publish only if all freshness and coverage checks pass.
