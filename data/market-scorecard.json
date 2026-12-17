@@ -1,6 +1,6 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-17T01:25:39+00:00",
+  "updated_at": "2026-12-17T01:33:05+00:00",
   "market_data_as_of": {
     "us": "2026-12-16",
     "singapore": "2026-12-16"
@@ -76,6 +76,28 @@
   "us": {
     "market_state": "Strongly bearish",
     "summary": "137/502 S&P 500 stocks above their 50-day average; 2/11 sectors above their 50-day average; S&P 500 20-day momentum -5.0%.",
+    "score_components": {
+      "index_trend": {
+        "raw_score": 0,
+        "weight_pct": 35.0,
+        "weighted_contribution": 0.0
+      },
+      "market_breadth": {
+        "raw_score": -45.42,
+        "weight_pct": 30.0,
+        "weighted_contribution": -13.63
+      },
+      "sector_participation": {
+        "raw_score": -63.64,
+        "weight_pct": 20.0,
+        "weighted_contribution": -12.73
+      },
+      "momentum": {
+        "raw_score": -100,
+        "weight_pct": 15.0,
+        "weighted_contribution": -15.0
+      }
+    },
     "volatility": "Elevated · VIX 23.8",
     "as_of": "2026-12-16",
     "directional_score": -41.4,
