@@ -1,0 +1,1 @@
+Manual Singapore news refresh requested by ChatGPT on 17 Dec 2026 after SGX close. Refresh Singapore headlines only; publish data/daily-news-sg.json.
