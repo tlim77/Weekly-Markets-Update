@@ -1,0 +1,51 @@
+Oracle Beat Earnings — and Burned 24 Billion Doing It
+Morning news · Two hosts · ~8 min
+
+Oracle beat Monday's earnings — revenue up 38%, cloud revenue up 80%, and $42 billion of new contracts from Google, Meta and others. But it burned $24.4 billion of free cash flow in one quarter doing it. Marcus and Maya ask whether the debt-funded AI buildout is a masterstroke or overreach, and why the stock market and the bond market disagree.
+
+Marcus: Welcome back. I am Marcus.
+Maya: And I am Maya. Today, a company that beat earnings, grew its cloud business by eighty percent, and still managed to frighten its own bondholders.
+Marcus: Oracle reported results on Monday night. And the two numbers that matter most are these. Revenue up thirty-eight percent. Free cash flow, negative twenty-four billion dollars.
+Maya: Let us start with the good news, because there is plenty of it.
+Marcus: For the quarter ended the thirtieth of November, Oracle's revenue rose thirty-eight percent to twenty-two point one billion dollars, ahead of the twenty-one point three billion analysts expected. Adjusted earnings were two dollars and four cents a share, against expectations of one dollar and eighty-nine cents.
+Maya: The engine is cloud infrastructure, renting out computing power, increasingly to companies training artificial intelligence models. That business grew one hundred and forty-six percent to ten billion dollars in a single quarter.
+Marcus: Total cloud revenue rose eighty percent to fourteen point three billion, above even Oracle's own guidance. Cloud is now about sixty-five percent of everything Oracle sells, up from about half a year ago. Its graphics processor fleet is ninety-eight percent utilised. In plain terms, almost every machine it has switched on is already spoken for.
+Maya: Oracle also signed forty-two billion dollars of new cloud contracts in the quarter, with Google, Meta and others. And it announced that its gigawatt scale data centre campus in Abilene, Texas, is complete, ahead of schedule.
+Marcus: It guided to revenue growth of thirty-six to forty percent next quarter, and reaffirmed its target of at least two hundred and twenty-five billion dollars of revenue by fiscal twenty thirty.
+Maya: So demand is not the problem. What is?
+Marcus: The bill. Oracle spent thirty point eight billion dollars on capital expenditure in one quarter. Its operating cash flow was six point four billion. So free cash flow, the money left after investment, was negative twenty-four point four billion dollars.
+Maya: To put that in perspective, Oracle burned more cash in three months than it took in as revenue.
+Marcus: It is keeping its full year spending plan of ninety to ninety-five billion dollars, though it says the burn should slow to about five billion in the second half, turn positive in the second half of fiscal twenty twenty-eight, and reach at least thirty billion in fiscal twenty twenty-nine.
+Maya: And how is all this being paid for?
+Marcus: Borrowing and share sales. Oracle's debt is about one hundred and thirty-five billion dollars, or about one hundred and sixty-nine billion including leases, with a further two hundred and eighty-eight billion of reported off balance sheet data centre lease commitments. Since June it has sold about thirty billion dollars of stock. In November alone it raised ten billion in shares and ten billion in bonds, paying interest rates between seven and eight point six five percent.
+Maya: Those are not the borrowing costs of a blue chip. Standard and Poor's rates Oracle triple B minus, one notch above junk, after cutting it in July. Moody's has a negative outlook.
+Marcus: The credit market has been blunter. On the fourth of December, the cost of insuring Oracle's debt against default hit a record, and it later rose above four hundred basis points, roughly double where it stood three months earlier. Traders were pricing something like a twenty-nine percent chance of default over five years. Its bonds due in twenty thirty-one yielded about eight and a half percent.
+Maya: Now, the backlog. This is the number the whole story rests on.
+Marcus: Oracle's contracted backlog stands at six hundred and thirty-eight billion dollars, up one hundred and fifteen billion from a year ago. But it fell twenty-six billion from the previous quarter, and missed what analysts expected. Oracle said it removed some contracts because of a new United States Commerce Department rule on remote access to advanced chips.
+Maya: And roughly half that backlog is one customer. Standard and Poor's estimates OpenAI accounts for about half, under a contract reported at three hundred billion dollars over about five years, a figure neither company has confirmed.
+Marcus: Which is why the third of December mattered so much. The Wall Street Journal reported OpenAI ended November with annualised revenue near fifty billion dollars, about twenty percent below its internal target. Oracle shares fell nine percent the next day, and its debt insurance hit that record.
+Maya: There is also a courtroom thread. On the second of December, a judge refused to dismiss a bondholder class action alleging Oracle's bond offering documents concealed how much more it planned to borrow, and how dependent it was on OpenAI. Oracle disputes that, and points to warnings in its prospectus.
+Marcus: So how did the market take Monday's results?
+Maya: In two minds. The stock had closed Monday at ninety-eight dollars and sixty-one cents, down about half this year, on pace for its worst year since two thousand and one. It jumped as much as seven percent after hours, then gave most of it back during the earnings call. On Tuesday it rose about ten percent, to around one hundred and eight dollars.
+Marcus: And yet at least six brokers cut their price targets after the report, and one tally found none that raised. UBS cut from two hundred and fifty dollars to two hundred and fifteen, while keeping its buy rating. One smaller broker cut from three hundred to one hundred and sixty-five. RBC's target is one hundred dollars, below where the shares trade.
+Maya: On CNBC, one panellist summed up the bear case. Oracle's problem is its balance sheet and leverage, not earnings or growth. Another asked how the backlog can shrink while management says the company is fully funded through twenty thirty.
+Marcus: Management's answer is that the investment programme is fully funded, excluding refinancing existing debt, and that customer prepayments and supplier financing will help. Some analysts agree the funding question is now largely resolved. Others note that interest on one hundred and thirty-five billion of debt will weigh on profits, and that new data centres carry heavy costs before they fill up. Oracle itself expects its operating margin to slip from forty-two percent over the next two quarters.
+Maya: Now for our opinion segment. As always, this is opinion, not financial advice.
+Marcus: My opinion is that Oracle has become the balance sheet test of the entire AI buildout. Nobody doubts the demand. A ninety-eight percent utilised fleet and forty-two billion of new contracts in a quarter is not a bubble hallucination. The doubt is whether one company, rated one notch above junk, should be financing this much of it on borrowed money, for a customer whose own revenue is running behind target.
+Maya: I would add that this connects everything we have covered this month. Nvidia guaranteeing its customers' data centres. Nscale pausing a campus because the financing would not close. Oracle borrowing at eight percent to build for OpenAI. The technology works. The financing is the experiment.
+Marcus: The counterpoint is that Oracle is converting backlog into revenue faster than expected, diversifying beyond OpenAI with Google and Meta, and guiding to strongly positive cash flow by fiscal twenty twenty-nine. If it delivers, today's debt looks like the price of owning the AI cloud.
+Maya: Perhaps. But notice what the bond market is saying while the stock market argues. Equity investors bought the beat on Tuesday. Credit investors are still charging Oracle like a speculative borrower.
+Marcus: When those two markets disagree this loudly, one of them is wrong. The next few quarters of cash flow will tell us which.
+Maya: Thanks for listening. We will see you next episode.
+
+Takeaways
+- Oracle beat Monday's earnings: revenue up 38% to $22.1 billion, adjusted EPS $2.04 versus $1.89 expected, cloud revenue up 80% and cloud infrastructure up 146%, with the GPU fleet 98% utilised and $42 billion of new contracts from Google, Meta and others.
+- The bill: $30.8 billion of capex in one quarter left free cash flow at negative $24.4 billion, with debt about $135 billion and a BBB- rating one notch above junk.
+- The backlog is $638 billion but fell $26 billion in the quarter after contracts were removed under a new US Commerce rule, and roughly half of it is OpenAI, whose revenue is running about 20% below its internal target.
+- The credit market is charging Oracle like a speculative borrower: debt insurance hit a record above 400 basis points and its bonds yield about 8.5%.
+- The stock jumped about 10% Tuesday, yet at least six brokers cut price targets and none raised — equity bought the beat while credit stayed sceptical.
+
+Question what you heard
+- Is Oracle's debt-funded buildout a masterstroke or overreach?
+- How much does the OpenAI concentration matter?
+- Which market is right, stocks or bonds?
