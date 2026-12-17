@@ -1,1 +1,1 @@
-Manual US scorecard refresh requested on 2026-12-17 after adding Yahoo Finance S&P 500 index source priority: ^SPX, then ^GSPC, then SPY rebased to the latest overlapping index close. Run the existing coverage and freshness safeguards; publish only when all required market data passes validation.
+Manual US scorecard refresh requested on 2026-12-17 to publish the auditable component breakdown and validate the weighted score before publication. Run the existing coverage and freshness safeguards; publish only when all required market data passes validation.
