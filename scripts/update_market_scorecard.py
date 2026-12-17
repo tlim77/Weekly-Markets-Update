@@ -379,7 +379,8 @@ def build_us() -> tuple[dict, str]:
             "momentum_20d_pct": round(momentum_pct, 2),
             "vix": round(vix, 2)
         },
-        "weekly_status": weekly_market_status(index, "XNYS")
+        "weekly_status": weekly_market_status(index, "XNYS"),
+        "index_data_source": index_source
     }, as_of.strftime("%Y-%m-%d")
 
 
