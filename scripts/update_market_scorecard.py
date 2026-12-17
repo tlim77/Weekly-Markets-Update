@@ -277,25 +277,59 @@ def singapore_volatility(index_series: pd.Series) -> tuple[str, dict]:
     }
 
 
+def select_us_index_series(prices: dict[str, pd.Series],
+                            expected_session: pd.Timestamp) -> tuple[pd.Series, str]:
+    """Select a completed S&P 500 index close; use SPY only as a rebased last resort."""
+    for symbol in ("^SPX", "^GSPC"):
+        series = prices.get(symbol)
+        if series is None:
+            continue
+        completed = series.loc[series.index.normalize() <= expected_session].dropna()
+        if not completed.empty and completed.index[-1].normalize() == expected_session:
+            return completed.copy(), f"Yahoo Finance {symbol}"
+
+    spy = prices.get("SPY")
+    if spy is not None:
+        spy = spy.loc[spy.index.normalize() <= expected_session].dropna()
+        if not spy.empty and spy.index[-1].normalize() == expected_session:
+            # Rebase SPY's price history to the latest available S&P 500 index
+            # close so the scorecard continues to display index-like levels.
+            anchors = []
+            for symbol in ("^SPX", "^GSPC"):
+                anchor = prices.get(symbol)
+                if anchor is None:
+                    continue
+                common = anchor.dropna().index.intersection(spy.dropna().index)
+                if len(common):
+                    day = common[-1]
+                    anchors.append((day, float(anchor.loc[day]), float(spy.loc[day]), symbol))
+            if anchors:
+                day, index_close, spy_close, symbol = max(anchors, key=lambda item: item[0])
+                if spy_close > 0:
+                    rebased = spy * (index_close / spy_close)
+                    return rebased, f"Yahoo Finance SPY, rebased to {symbol} on {day.date()}"
+    latest = {}
+    for symbol in ("^SPX", "^GSPC", "SPY"):
+        series = prices.get(symbol)
+        latest[symbol] = str(series.dropna().index[-1].date()) if series is not None and not series.dropna().empty else "none"
+    raise RuntimeError(
+        f"No S&P 500 proxy has a completed close for {expected_session.date()}; "
+        f"latest available rows: {latest}"
+    )
+
+
 def build_us() -> tuple[dict, str]:
     symbols = download_sp500_symbols()
-    universe = symbols + ["^GSPC", "^VIX"] + SECTORS
+    universe = symbols + ["^SPX", "^GSPC", "SPY", "^VIX"] + SECTORS
     prices = download_prices(universe, "18mo")
-    if "^GSPC" not in prices or "^VIX" not in prices:
-        raise RuntimeError("S&P 500 or VIX history unavailable")
-    index = prices["^GSPC"].copy()
+    if "^VIX" not in prices:
+        raise RuntimeError("VIX history unavailable")
     # US scorecard remains anchored to the regular NYSE close. Ignore Yahoo's
     # in-progress daily candle during extended/23-hour trading or manual runs.
     expected_session = latest_completed_session(
         "XNYS", "America/New_York", 16, 15
     )
-    index = index.loc[index.index.normalize() <= expected_session]
-    if index.empty or index.index[-1].normalize() < expected_session:
-        latest_date = index.index[-1].date() if not index.empty else "none"
-        raise RuntimeError(
-            f"S&P 500 data has no completed regular close for {expected_session.date()} "
-            f"(latest available row: {latest_date})"
-        )
+    index, index_source = select_us_index_series(prices, expected_session)
     as_of = expected_session
     index = latest_on_or_before(index, as_of)
     trend, trend_detail = trend_score(index)
@@ -505,7 +539,7 @@ def main() -> None:
         "us": existing.get("us", {}),
         "singapore": existing.get("singapore", {}),
         "sources": {
-            "prices": "Yahoo Finance historical daily closes via yfinance; delayed/availability may vary.",
+            "prices": "Yahoo Finance historical daily closes via yfinance; S&P 500 index priority: ^SPX, then ^GSPC, then SPY rebased to the latest overlapping index close. Delayed/availability may vary.",
             "sp500_universe": SP500_URL,
             "sti_universe": "data/sti-constituents.json; State Street SPDR STI ETF prospectus and FTSE Russell September 2026 review."
         },
