@@ -524,7 +524,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     const schedule=document.getElementById('us-clock-schedule');
     if(schedule){
       const offsetDifference=480-zoneOffsetMinutes(now,'America/New_York');
-      schedule.textContent='23/5 · Night '+formatSgMinute(1260,offsetDifference)+'–'+formatSgMinute(240,offsetDifference)+' SGT · Day '+formatSgMinute(240,offsetDifference)+'–'+formatSgMinute(1200,offsetDifference)+' · Pause '+formatSgMinute(1200,offsetDifference)+'–'+formatSgMinute(1260,offsetDifference);
+      schedule.textContent='23/5 · Overnight '+formatSgMinute(1260,offsetDifference)+'–'+formatSgMinute(240,offsetDifference)+' SGT · Pre-market '+formatSgMinute(240,offsetDifference)+'–'+formatSgMinute(570,offsetDifference)+' · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(960,offsetDifference)+' · After-hours '+formatSgMinute(960,offsetDifference)+'–'+formatSgMinute(1200,offsetDifference)+' · Pause '+formatSgMinute(1200,offsetDifference)+'–'+formatSgMinute(1260,offsetDifference);
     }
   }
   // The opening bell is enabled by default. Browsers may block autoplay until
