@@ -7,7 +7,7 @@
 <style>
 :root{--navy:#06152d;--navy2:#0b2850;--blue:#1476c8;--gold:#f4b52d;--ink:#17243a;--muted:#66758b;--paper:#f3f6fb;--line:#e3e9f2;--green:#07865b;--red:#c44747}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.hero{background:#06152d;overflow:hidden}.hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+.hero{position:relative;background:#06152d;overflow:hidden}.hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}.hero-bell-control{position:absolute;right:clamp(10px,2vw,24px);bottom:clamp(8px,1.5vw,18px);width:clamp(44px,5vw,58px);height:clamp(44px,5vw,58px);display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 5px #0009);-webkit-tap-highlight-color:transparent}.hero-bell-control img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.hero-bell-control:focus-visible{outline:2px solid #ffd36c;outline-offset:3px}.hero-bell-control.is-playing{filter:drop-shadow(0 0 7px #ffd36c)}@media(max-width:560px){.hero-bell-control{width:48px;height:48px;right:9px;bottom:7px}}
 .community-placeholder{margin-top:20px;padding:13px 10px 2px;border-top:1px solid var(--line);color:#728096}
 .community-placeholder strong{display:block;margin-bottom:5px;color:#8793a5;font-size:10px;font-weight:800;letter-spacing:.13em}
 .community-placeholder a{display:block;font-size:11px;line-height:1.45;color:inherit;text-decoration:none}.community-placeholder a:hover{text-decoration:underline;color:var(--blue)}
@@ -155,7 +155,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 </head>
 <body>
 <div class="topline"><span>Global markets • Weekly briefing</span><span>US · Singapore</span></div>
-<header class="hero"><img src="assets/Christmas-banner.gif?v=20261215" alt="The Market Frame — US and Singapore markets weekly briefing"></header>
+<header class="hero"><img src="assets/Christmas-banner.gif?v=20261215" alt="The Market Frame — US and Singapore markets weekly briefing"><button class="hero-bell-control" id="christmas-music-toggle" type="button" aria-label="Play Jingle Bells" aria-pressed="false" title="Play Jingle Bells"><img src="assets/christmas-bell.gif?v=20261218" alt=""></button><audio id="christmas-music" src="assets/Jingle%20Bells.mp3" preload="none"></audio></header>
 <div class="daily-news" id="daily-news" aria-label="Daily news highlights">
   <div class="daily-news-label">📰 Daily Highlights</div>
   <div class="daily-news-viewport" aria-live="polite">
@@ -719,6 +719,42 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     track.innerHTML='<div class="daily-news-group"><span class="daily-news-item">Regional news highlights will appear here after the first successful refresh.</span></div>';
     if(updated)updated.textContent='Daily update';
   });
+})();
+</script>
+
+<script>
+(function(){
+  const button=document.getElementById('christmas-music-toggle');
+  const audio=document.getElementById('christmas-music');
+  if(!button||!audio)return;
+  audio.loop=false;
+  function resetButton(){
+    button.classList.remove('is-playing');
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-label','Play Jingle Bells');
+    button.title='Play Jingle Bells';
+  }
+  button.addEventListener('click',async function(){
+    if(!audio.paused&&!audio.ended){
+      audio.pause();
+      audio.currentTime=0;
+      resetButton();
+      return;
+    }
+    audio.currentTime=0;
+    try{
+      await audio.play();
+      button.classList.add('is-playing');
+      button.setAttribute('aria-pressed','true');
+      button.setAttribute('aria-label','Stop Jingle Bells');
+      button.title='Stop Jingle Bells';
+    }catch(error){
+      resetButton();
+      console.warn('Jingle Bells could not be played:',error);
+    }
+  });
+  audio.addEventListener('ended',resetButton);
+  audio.addEventListener('pause',function(){if(audio.currentTime===0||audio.ended)resetButton();});
 })();
 </script>
 </body></html>
