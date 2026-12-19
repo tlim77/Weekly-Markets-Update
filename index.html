@@ -135,6 +135,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 @media(max-width:560px){.site-updates{padding:14px}.site-updates-list{grid-template-columns:1fr}.site-updates-head{display:block}}
 .site-update-title{display:block;color:var(--navy);font-size:12px;font-weight:800;line-height:1.35}
 .site-updates-toggle{display:none;margin-top:10px;width:100%;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f6f8fb;color:#1265a5;font-size:11px;font-weight:800}
+.site-updates-list .site-update:nth-child(n+7){display:none}
 @media(max-width:560px){.site-updates-list:not(.show-all) .site-update:nth-child(n+4){display:none}.site-updates-toggle{display:block}}
 
 
@@ -197,7 +198,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   <div class="site-updates-head">
     <div><h2 id="site-updates-title">🆕 Site updates</h2><div class="sub">Latest additions this week · newest first</div></div>
   </div>
-  <div class="site-updates-list">
+  <div class="site-updates-list" id="site-updates-list">
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">Oracle Beat Earnings — and Burned $24 Billion Doing It — Podcast episode 12</a><p>Oracle's cloud growth is surging, but $24.4 billion in quarterly negative free cash flow and rising debt raise questions about its AI buildout.</p><span class="site-update-date">17 Dec 2026 · Podcast</span></div></div>
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">The One-Dollar CEO — NVIDIA&#39;s $118 Billion Guarantees — Podcast episode 11</a><p>Nvidia's $1 CEO salary is headline news, but the $118 billion in data-centre guarantees and weaknesses in internal controls raise much bigger questions.</p><span class="site-update-date">14 Dec 2026 · Podcast</span></div></div>
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">Good CPI, Bad Market — Thursday&#39;s Three Percent Selloff — Podcast episode 10</a><p>November CPI matched forecasts, but stocks sold off sharply as investors questioned the Fed outlook and the financing behind the AI data-centre build-out.</p><span class="site-update-date">12 Dec 2026 · Podcast</span></div></div>
@@ -206,6 +207,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">☕</span><div class="site-update-copy"><a href="kopi-chat.html">23-Hour US Trading Is Here — What It Means for Singapore Traders — Kopi Chat episode 2</a><p>Wall Street’s new overnight session brings US stock trading into Singapore’s workday. Marcus and Maya explain the new hours, wider spreads, thin liquidity and what options traders should watch.</p><span class="site-update-date">9 Dec 2026 · Kopi Chat</span></div></div>
     <div class="site-update"><span class="site-update-icon" aria-hidden="true">🎧</span><div class="site-update-copy"><a href="podcasts.html">Tesla and SpaceX Call Off the Biggest Merger Ever — Podcast episode 8</a><p>Why the record-breaking merger talks collapsed over valuation, the regulatory hurdles, and what Tesla and SpaceX must prove on their own.</p><span class="site-update-date">8 Dec 2026 · Podcast</span></div></div>
   </div>
+  <button class="site-updates-toggle" type="button" aria-controls="site-updates-list" aria-expanded="false">Show 3 more updates</button>
 </section>
 
 <div class="headrow" id="overview"><div><div class="eyebrow">Weekly market briefing</div><h1>Markets at a glance</h1><p class="glance-hint">The latest report for 14–18 December 2026 is now available. Check out this week’s market summary below before viewing the full report near the bottom of this page.</p></div><div class="date">WEEK ENDING<br><strong>Friday, 18 December 2026</strong></div></div>
@@ -672,7 +674,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   toggle.addEventListener('click',function(){
     const expanded=list.classList.toggle('show-all');
     toggle.setAttribute('aria-expanded',String(expanded));
-    toggle.textContent=expanded?'Show fewer updates':'Show older updates (3)';
+    toggle.textContent=expanded?'Show fewer updates':'Show 3 more updates';
   });
 })();
 </script>
