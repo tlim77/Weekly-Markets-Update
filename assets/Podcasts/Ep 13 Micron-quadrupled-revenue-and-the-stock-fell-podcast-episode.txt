@@ -1,0 +1,44 @@
+Micron Quadrupled Revenue — and the Stock Fell
+Morning news · Two hosts · ~6 min
+
+Micron quadrupled revenue to a record $63.6 billion, beat forecasts, and sold out its AI memory for all of 2027 — and the stock fell anyway. Marcus and Maya ask what it takes to please a market where the price already assumes perfection.
+
+Marcus: Welcome back. I am Marcus.
+Maya: And I am Maya. Today, a company that quadrupled its revenue, beat forecasts, sold out next year's flagship product, and watched its stock fall anyway.
+Marcus: Micron reported earnings on Thursday night. And if you want one episode that captures the mood of this market, this is it.
+Maya: Start with the numbers, because they are staggering.
+Marcus: For the quarter ended the third of December, Micron's revenue was a record sixty-three point six billion dollars. That is up three hundred and sixty-six percent from thirteen point six billion a year earlier. More than quadruple, in twelve months.
+Maya: Adjusted earnings were thirty-nine dollars and ninety-three cents a share, ahead of the thirty-eight thirty-four analysts expected. Net income was forty-seven point two billion dollars, against five point two billion a year ago.
+Marcus: Gross margin reached eighty-six point seven percent, compared with fifty-six percent in the same quarter last year. For a memory chip maker, an industry famous for brutal cycles and thin margins, that is software-like profitability.
+Maya: The driver is high bandwidth memory, or HBM, the stacked memory chips that sit beside artificial intelligence processors. Micron's chief executive, Sanjay Mehrotra, said HBM is sold out for calendar twenty twenty-seven, and that supply and demand should stay tight through twenty twenty-seven and twenty twenty-eight.
+Marcus: He expects the HBM market to roughly triple next year, to nearly two hundred billion dollars. And Micron is one of only three companies on Earth that make DRAM, the working memory in every laptop, phone and AI server, at scale. When supply is tight and there are only three suppliers, pricing power follows.
+Maya: The data centre business alone brought in twenty point nine billion dollars, about a third of sales. And the momentum is not slowing. For next quarter, Micron guided revenue to about sixty-eight billion dollars, with gross margin around eighty-seven percent, both above what analysts expected.
+Marcus: It also added thirty-six billion dollars to its share buyback programme. And on Thursday, before the report, it announced a twenty-five billion dollar advanced packaging plant in New York. A day earlier, Apple committed to buy about eight point five billion dollars of memory from Micron's Virginia plant for its own modems.
+Maya: Three years ago, this same company saw revenue fall by half and cut fifteen percent of its staff. That is the memory cycle in one sentence.
+Marcus: So with numbers like that, what did the stock do?
+Maya: It fell. Micron shares had closed Thursday up seven point two percent at eight hundred and fifty-nine dollars and eighty-one cents, capping a run of about eighteen percent in five days and roughly two hundred percent this year, the best performance in the semiconductor index. After the report, the stock dropped six to seven percent in extended trading, and it closed Friday down six point two percent at about eight hundred and six dollars.
+Marcus: What were investors unhappy about?
+Maya: Three things. First, the beat was narrower than in recent quarters. Guidance was above consensus, but only just, after a year of blowouts. Second, gross margin was flat compared with the previous quarter, eighty-six point seven against eighty-six point eight percent. Management said prices are still rising, but higher raw material costs, pay and new factory start-up costs are eating the gains. To investors, flat margins at the top of a cycle smell like a peak.
+Marcus: And third, the careful wording. Mehrotra flagged factors hurting the demand outlook: export control licensing, data centre regulations and financing conditions, and weakness in consumer markets. The softness is mostly in NAND, the flash storage in phones and solid state drives, while DRAM stays very tight.
+Maya: Notice the pattern. Export controls. Data centre financing. Those are the same two worries that have run through every episode this month, from Nvidia's guarantees to Oracle's debt to Nscale's paused campus.
+Marcus: There is also a quieter detail worth watching. Micron's long term customer contract liabilities, essentially money tied to memory it will deliver later, rose to twenty-six point six billion dollars. Customers are paying up front to lock in supply. That is either a sign of durable demand, or of customers stockpiling at peak prices. History says it can be both.
+Maya: Meanwhile the rest of the market looked straight past Micron's slide. Friday the S and P five hundred rose one point five percent and the Nasdaq one point nine, capping a three day rally through a record quadruple witching expiry, with about seven point six trillion dollars of options expiring.
+Marcus: So the index celebrated while its best performing chip stock got sold. What does that tell us?
+Maya: Now for our opinion segment. As always, this is opinion, not financial advice.
+Marcus: My opinion is that Micron did nothing wrong on Thursday. It delivered a record quarter and told investors next year is sold out. The stock fell because the price already assumed perfection. When a share has tripled in a year, good news stops being a reason to buy and becomes a reason to take profits.
+Maya: I agree, with a caveat. Memory is the most cyclical business in semiconductors. An eighty-seven percent gross margin is not a permanent state of nature; it is what scarcity looks like. The question is not whether margins eventually fall, but whether twenty twenty-eight demand arrives before new supply does. Micron says tight through twenty twenty-eight. The stock market, on Friday, was not so sure.
+Marcus: And that is really the story of December. Broadcom raised its outlook and soared. Oracle beat and burned cash, and analysts cut targets. Micron quadrupled revenue and fell. The market is no longer rewarding growth. It is interrogating what the growth costs, and how long it lasts.
+Maya: Which, after the year these stocks have had, might be the healthiest thing it could do.
+Marcus: Thanks for listening. We will see you next episode.
+
+Takeaways
+- Micron reported record revenue of $63.6 billion, up 366% year on year, with adjusted EPS of $39.93 beating forecasts and gross margin at 86.7%.
+- Its AI memory is sold out for all of 2027, supply should stay tight through 2028, and it added $36 billion to its buyback.
+- The stock still fell 6–7% after hours and 6.2% Friday, after roughly tripling this year — the price already assumed perfection.
+- Flat sequential margins and careful wording on export controls, data centre financing and consumer weakness gave investors their reasons to sell.
+- The wider market looked past it: Friday capped a three-day rally through a record quadruple-witching expiry.
+
+Question what you heard
+- Has Micron's margin peaked?
+- How long can memory stay this tight?
+- Is this market now impossible to please?
