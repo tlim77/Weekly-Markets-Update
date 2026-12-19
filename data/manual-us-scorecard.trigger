@@ -1,1 +1,1 @@
-Manual US scorecard refresh requested on 2026-12-18 SGT for the latest completed US regular trading session (2026-12-17). Run the existing coverage and freshness safeguards; publish only when all required market data passes validation.
+Manual US scorecard refresh requested on 2026-12-19 SGT for the latest completed US regular trading session (2026-12-18). Run the existing coverage and freshness safeguards; publish only when all required market data passes validation.
