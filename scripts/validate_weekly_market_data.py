@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Validate the canonical weekly market dataset before GitHub Pages deployment.
+
+The weekly report automation writes data/weekly-market-data.json. Returns are
+recomputed from stored closes so stale or hand-entered percentage figures fail.
+"""
+import json
+import math
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+PATH = Path("data/weekly-market-data.json")
+EXPECTED_SECTORS = {"XLK", "XLC", "XLF", "XLY", "XLP", "XLV", "XLI", "XLE", "XLB", "XLRE", "XLU"}
+EXPECTED_INDEXES = {"SP500", "DOW", "NASDAQ", "RUSSELL2000", "STI"}
+TOLERANCE = 0.06  # percentage points; allows normal display/source rounding
+
+def fail(message):
+    raise SystemExit("WEEKLY DATA VALIDATION FAILED: " + message)
+
+def pct(close, base):
+    if not isinstance(close, (int, float)) or not isinstance(base, (int, float)) or base <= 0:
+        fail("closing prices and baselines must be positive numbers")
+    return (close / base - 1) * 100
+
+def check_return(label, actual, expected):
+    if not isinstance(actual, (int, float)) or not math.isfinite(actual):
+        fail(f"{label}: missing/non-numeric calculated return")
+    if abs(actual - expected) > TOLERANCE:
+        fail(f"{label}: stored {actual:.4f}% but close-based calculation is {expected:.4f}%")
+
+def main():
+    if not PATH.exists():
+        print("Weekly dataset not present yet; validation skipped for this non-weekly deployment.")
+        return
+    try:
+        data = json.loads(PATH.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"cannot parse {PATH}: {exc}")
+    if data.get("schema_version") != 1:
+        fail("schema_version must be 1")
+    try:
+        week_ending = date.fromisoformat(data["week_ending"])
+        datetime.fromisoformat(data["prepared_at"].replace("Z", "+00:00"))
+    except Exception as exc:
+        fail(f"week_ending/prepared_at missing or invalid: {exc}")
+
+    instruments = data.get("instruments")
+    if not isinstance(instruments, list) or not instruments:
+        fail("instruments must be a non-empty array")
+    ids = set()
+    seen_indexes, seen_sectors = set(), set()
+    for item in instruments:
+        ident = item.get("symbol")
+        if not ident or ident in ids:
+            fail(f"missing or duplicate instrument symbol: {ident}")
+        ids.add(ident)
+        if item.get("observation_date") != week_ending.isoformat():
+            fail(f"{ident}: observation_date must match week_ending (or explicitly use a separate session object for holiday markets)")
+        urls = item.get("source_urls")
+        if not isinstance(urls, list) or not urls or not all(isinstance(u, str) and u.startswith("https://") for u in urls):
+            fail(f"{ident}: at least one HTTPS source URL is required")
+        for field in ("close", "previous_close", "prior_week_close", "year_end_close"):
+            if not isinstance(item.get(field), (int, float)) or item[field] <= 0:
+                fail(f"{ident}: {field} must be a positive number")
+        check_return(f"{ident} daily_change_pct", item.get("daily_change_pct"), pct(item["close"], item["previous_close"]))
+        check_return(f"{ident} weekly_change_pct", item.get("weekly_change_pct"), pct(item["close"], item["prior_week_close"]))
+        check_return(f"{ident} ytd_change_pct", item.get("ytd_change_pct"), pct(item["close"], item["year_end_close"]))
+        kind = item.get("kind")
+        if kind == "index":
+            seen_indexes.add(ident)
+        elif kind == "sector":
+            seen_sectors.add(ident)
+        else:
+            fail(f"{ident}: kind must be index or sector")
+
+    missing_indexes = EXPECTED_INDEXES - seen_indexes
+    missing_sectors = EXPECTED_SECTORS - seen_sectors
+    if missing_indexes:
+        fail("missing benchmark indices: " + ", ".join(sorted(missing_indexes)))
+    if missing_sectors or seen_sectors != EXPECTED_SECTORS:
+        fail("sector ETF list must contain exactly the 11 S&P sectors; missing=" + ", ".join(sorted(missing_sectors)) + ", unexpected=" + ", ".join(sorted(seen_sectors - EXPECTED_SECTORS)))
+
+    macro = data.get("macro_observations", [])
+    for observation in macro:
+        if not observation.get("name") or not observation.get("as_of") or not observation.get("source_urls"):
+            fail("each macro observation needs name, as_of and source_urls")
+    print(f"Weekly data validation passed for week ending {week_ending}: {len(seen_indexes)} indices, {len(seen_sectors)} sector ETFs, {len(macro)} macro observations.")
+
+if __name__ == "__main__":
+    main()
