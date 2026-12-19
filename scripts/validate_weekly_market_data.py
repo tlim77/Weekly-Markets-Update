@@ -55,8 +55,15 @@ def main():
         if not ident or ident in ids:
             fail(f"missing or duplicate instrument symbol: {ident}")
         ids.add(ident)
-        if item.get("observation_date") != week_ending.isoformat():
-            fail(f"{ident}: observation_date must match week_ending (or explicitly use a separate session object for holiday markets)")
+        try:
+            observed = date.fromisoformat(item["observation_date"])
+            previous_session = date.fromisoformat(item["previous_session_date"])
+            prior_week_session = date.fromisoformat(item["prior_week_session_date"])
+            year_end_session = date.fromisoformat(item["year_end_session_date"])
+        except Exception as exc:
+            fail(f"{ident}: observation/baseline session dates missing or invalid: {exc}")
+        if observed > week_ending or previous_session >= observed or prior_week_session >= observed or year_end_session >= observed:
+            fail(f"{ident}: session dates are out of order or later than the report week; holiday sessions must be explicitly dated")
         urls = item.get("source_urls")
         if not isinstance(urls, list) or not urls or not all(isinstance(u, str) and u.startswith("https://") for u in urls):
             fail(f"{ident}: at least one HTTPS source URL is required")
@@ -83,8 +90,10 @@ def main():
 
     macro = data.get("macro_observations", [])
     for observation in macro:
-        if not observation.get("name") or not observation.get("as_of") or not observation.get("source_urls"):
-            fail("each macro observation needs name, as_of and source_urls")
+        if not observation.get("name") or observation.get("value") is None or not observation.get("unit") or not observation.get("as_of") or not observation.get("source_urls"):
+            fail("each macro observation needs name, value, unit, as_of and source_urls")
+        if not all(isinstance(u, str) and u.startswith("https://") for u in observation["source_urls"]):
+            fail(f"{observation.get('name')}: macro source URLs must use HTTPS")
     print(f"Weekly data validation passed for week ending {week_ending}: {len(seen_indexes)} indices, {len(seen_sectors)} sector ETFs, {len(macro)} macro observations.")
 
 if __name__ == "__main__":
