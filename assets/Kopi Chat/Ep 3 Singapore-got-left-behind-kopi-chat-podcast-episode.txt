@@ -1,0 +1,45 @@
+Singapore Got Left Behind — Kopi Chat
+Morning news · Two hosts · ~6 min
+
+Kopi Chat asks a slightly painful question: Wall Street partied this week — the Nasdaq up 5.5% — while the STI fell 1.5% to 4,705, nearly 19% below its high. Marcus and Maya talk through the three banks shedding about US$44 billion, Citi's downgrade of DBS, November's export miss, and JPMorgan's call that the correction is overdone. Left behind, or just cheaper?
+
+Marcus: Welcome to Kopi Chat. I am Marcus.
+Maya: And I am Maya. Kopi in hand, and today we are asking a slightly painful question. Why did Singapore get left behind this week?
+Marcus: Painful is right. Wall Street had a party. The Nasdaq rose five point five percent for the week, the S and P five hundred gained three point three. And the Straits Times Index? Down one point five percent.
+Maya: It closed Friday at four thousand seven hundred and five, up a little on the day, but for the week it went backwards. It is now nearly nineteen percent below its fifty-two week high. On Thursday it touched its lowest close since early January.
+Marcus: So while America was celebrating a three day rally, we were watching our index slide. What happened?
+Maya: The banks happened. DBS, OCBC and UOB make up roughly half the index, and they have had a rough month. Since the middle of November, the three of them have shed about forty-four billion US dollars in market value.
+Marcus: Forty-four billion. That is not kopi money.
+Maya: Definitely not. The trigger was Washington. In November, the United States introduced licensing requirements on exports of advanced AI chips to Singapore, Malaysia, Thailand and Indonesia. And our banks happen to be among the most active lenders to data centre developers across the region.
+Marcus: Ah, so the fear is: if the chips need licences, the data centres get delayed, and the loans behind them look shakier.
+Maya: Exactly. Then on Thursday, Citi downgraded DBS from buy to neutral and cut its target price from seventy-eight dollars to sixty-three, citing softer wealth management, cooling loan demand, data centre headwinds and cyber security costs. DBS ended the week at fifty-nine dollars and thirty cents.
+Marcus: From above seventy-eight at its peak to below sixty. That is a proper kena moment for shareholders.
+Maya: And it was not just the banks. November exports grew twenty-eight point three percent, which sounds fantastic until you hear forecasters expected fifty-one percent. It was the slowest growth since July, after October's record surge. Electronics exports were still up about one hundred and forty-nine percent, but the miss fed the jitters.
+Marcus: Here is the strange part though. The economy itself is booming. The MAS survey this week raised the twenty twenty-six growth forecast to six percent. Six! And yet the stock market is sulking.
+Maya: That is the Singapore paradox of twenty twenty-six. The growth is real, but it is concentrated in AI chips and servers. And in that same survey, eighty-seven point five percent of economists named an AI bubble burst as the top risk to the outlook. So investors are looking at the same boom and asking, how long can this last?
+Marcus: Meanwhile in America, Micron quadrupled its revenue and investors shrugged. Here, we worry the whole party ends. Different market, same anxiety.
+Maya: There were some bright spots though. Sembcorp Industries rose nearly nine percent for the week. Genting Singapore jumped almost four percent on Friday. Somebody at the kopitiam is smiling.
+Marcus: And not everybody is gloomy. JPMorgan published its twenty twenty-seven outlook on Thursday and argued the correction has been overdone. Their call: the STI at six thousand by twenty twenty-seven.
+Maya: Six thousand. From four thousand seven hundred. That would be quite the comeback story.
+Marcus: They also point to the Equity Market Development Programme, with another one point four five billion dollars of funds expected to flow into the market in the first quarter of next year. Government money gently pushing local stocks up.
+Maya: So which is it, Marcus? Left behind, or just catching our breath?
+Marcus: Now for our opinion bit, and remember, this is just two people chatting over kopi, not financial advice.
+Maya: My take: Singapore did not get left behind because something broke. It got left behind because the world suddenly repriced the thing we are best at, which is financing and hosting the AI buildout. When Washington puts licences on chips, the worry lands on our banks first.
+Marcus: I would add that our index is top heavy. When three banks are half the market, a bad month for banks is a bad month for everybody, even if the economy grows six percent. The STI is not the economy. It is mostly a bank index with some very good companies attached.
+Maya: And the flip side is, if JPMorgan is right and the selloff is overdone, then being left behind might just mean being cheaper. DBS below sixty dollars was unthinkable a few months ago.
+Marcus: True. But cheap can stay cheap while the data centre questions hang around. Next week we get Singapore inflation data, China's rate decision and America's PCE inflation numbers, all in a holiday shortened week. Christmas Day is Friday, volumes will be thin, and thin markets can move on very little.
+Maya: So, shiok or not shiok?
+Marcus: Ask me again after the January MAS meeting. For now, order another kopi. The market will still be there after Christmas.
+Maya: It always is. Thanks for joining us on Kopi Chat. See you next time.
+
+Takeaways
+- Wall Street partied — Nasdaq up 5.5% for the week — while the STI fell 1.5% to 4,705, nearly 19% below its high.
+- The three banks, about half the index, have shed roughly US$44 billion in market value since US chip licensing hit ASEAN data centre lending fears.
+- Citi downgraded DBS to neutral with a $63 target; DBS ended the week below $60.
+- November exports grew 28.3%, far below the 51% forecast, even as the MAS survey lifted 2026 growth to 6% with an AI bubble as the top risk.
+- JPMorgan calls the correction overdone and sees the STI at 6,000 by 2027.
+
+Question what you heard
+- Left behind, or just cheaper?
+- How long will data centre worries weigh on the banks?
+- What should we watch in Christmas week?
