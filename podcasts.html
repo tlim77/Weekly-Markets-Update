@@ -913,8 +913,8 @@ Your browser does not support the audio player. <a href="assets/Podcasts/Jensen%
   var episodes=Array.prototype.slice.call(document.querySelectorAll('article.episode'));
   if(episodes.length<=PER_PAGE) return;
   var pages=Math.ceil(episodes.length/PER_PAGE);
-  var nav=document.createElement('nav');
-  nav.className='pagination'; nav.setAttribute('aria-label','Episode pages');
+  var nav=document.createElement('div');
+  nav.className='pagination'; nav.setAttribute('role','navigation'); nav.setAttribute('aria-label','Episode pages');
   var anchorEl=document.querySelector('.archive')||episodes[episodes.length-1];
   anchorEl.parentNode.insertBefore(nav,anchorEl.nextSibling);
   var current=1;
