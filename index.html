@@ -164,8 +164,9 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 
 /* Animated stickman in the Singapore market card */
 .market-clock{flex-wrap:wrap}
-.sg-stickman{flex:0 0 100%;width:100%;margin-top:2px}
-.sg-stickman svg{display:block;width:100%;height:auto;max-height:118px}
+.sg-stickman{flex:1 1 100%;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;margin-top:2px}
+@media(max-width:560px){.sg-stickman{flex:none;width:100%}}
+.sg-stickman svg{display:block;width:100%;max-width:100%;height:auto;max-height:118px}
 .sg-stickman-caption{text-align:center;color:var(--muted);font-size:10px;font-style:italic;font-weight:600;margin-top:1px;min-height:13px}
 .sg-session-indicator{display:none!important}
 .stick-scene{display:none}
