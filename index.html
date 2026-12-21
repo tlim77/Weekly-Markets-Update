@@ -168,7 +168,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 @media(max-width:560px){.sg-stickman{flex:none;width:100%}}
 .sg-stickman svg{display:block;width:100%;max-width:100%;height:auto;max-height:118px}
 .sg-stickman-caption{text-align:center;color:var(--muted);font-size:10px;font-style:italic;font-weight:600;margin-top:1px;min-height:13px}
-.sg-session-indicator{display:none!important}
+.sg-session-indicator{display:inline-block!important;font-size:14px;line-height:1;margin-left:5px;vertical-align:1px}
 .stick-scene{display:none}
 .stick-scene.active{display:block}
 @keyframes stick-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
@@ -234,7 +234,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     <span class="clock-status" id="us-market-status"><span id="us-market-label">Market Closed</span><small id="us-countdown">--:--:--</small></span>
   </div>
   <div class="market-clock">
-    <div class="clock-main"><div class="clock-market">🇸🇬 Singapore Market</div><div><span class="clock-time" id="sg-clock">--:--:--</span><span class="clock-zone">SGT</span></div></div>
+    <div class="clock-main"><div class="clock-market">🇸🇬 Singapore Market</div><div><span class="clock-time" id="sg-clock">--:--:--</span><span class="clock-zone">SGT</span><span class="sg-session-indicator" id="sg-session-indicator" aria-hidden="true">🔴</span></div></div>
 <div class="sg-stickman" id="sg-stickman" role="img" aria-label="Animated stickman showing what he is doing at this time of day">
 <svg viewBox="0 0 220 110" aria-hidden="true" focusable="false">
 <g class="stick-scene" data-scene="wake"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/><g class="anim-spin-slow"><circle cx="192" cy="24" r="10" fill="#f4b52d" stroke="#d99019" stroke-width="2.5"/><g stroke="#f4b52d" stroke-width="3" stroke-linecap="round"><line x1="192" y1="6" x2="192" y2="11"/><line x1="192" y1="37" x2="192" y2="42"/><line x1="174" y1="24" x2="179" y2="24"/><line x1="205" y1="24" x2="210" y2="24"/><line x1="179" y1="11" x2="183" y2="15"/><line x1="201" y1="33" x2="205" y2="37"/><line x1="205" y1="11" x2="201" y2="15"/><line x1="183" y1="33" x2="179" y2="37"/></g></g>
@@ -307,7 +307,6 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 </svg>
 <div class="sg-stickman-caption" id="sg-stickman-caption"></div>
 </div>
-    <span class="sg-session-indicator" id="sg-session-indicator" aria-hidden="true">☕</span>
     <span class="clock-status" id="sg-market-status"><span id="sg-market-label">Market Closed</span><small id="sg-countdown">--:--:--</small></span>
   </div>
 </div>
