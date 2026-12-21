@@ -1,55 +1,55 @@
 {
   "region": "US",
-  "updated_at": "2026-12-19T00:21:28.137521+00:00",
-  "updated_at_sgt": "19 Dec 2026, 08:21 AM SGT",
+  "updated_at": "2026-12-21T22:59:05.199869+00:00",
+  "updated_at_sgt": "22 Dec 2026, 06:59 AM SGT",
   "items": [
     {
       "region": "US",
       "category": "US",
-      "title": "Rep. Cory Mills referred to DOJ over cash payments, alleged misconduct",
-      "url": "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
+      "title": "Congress just made it harder to sell Nvidia chips to China. Here's what's in the bill",
+      "url": "https://www.npr.org/2026/12/21/nx-s1-6087207/congress-nvidia-china-export-control-bill",
       "source": "NPR",
-      "published_at": "2026-12-18T23:47:40+00:00"
+      "published_at": "2026-12-21T22:29:58+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts",
-      "url": "https://www.npr.org/2026/12/18/nx-s1-6076328/farm-bill-snap-food-assistance-delay-cuts",
+      "title": "2026: The images that stayed with us",
+      "url": "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us",
       "source": "NPR",
-      "published_at": "2026-12-18T15:53:15+00:00"
+      "published_at": "2026-12-21T20:36:21+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Is cheaper gasoline on the way? Congress votes to make E15 legal year-round",
-      "url": "https://www.npr.org/2026/12/18/nx-s1-5823849/e15-cheaper-gasoline-ethanol-farm-bill",
+      "title": "The lawsuits are starting. When could we see more Epstein files?",
+      "url": "https://www.npr.org/2026/12/21/nx-s1-6088017/epstein-trump-doj-files",
       "source": "NPR",
-      "published_at": "2026-12-18T15:52:14+00:00"
+      "published_at": "2026-12-21T20:23:58+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "In the fight over the Epstein files, Thomas Massie gets the last word over Trump",
-      "url": "https://www.npr.org/2026/12/18/nx-s1-6084816/thomas-massie-epstein-files-trump-veto-override",
+      "title": "U.S. Soccer names Roberto Martínez as head coach of the men's national team",
+      "url": "https://www.npr.org/2026/12/21/nx-s1-6087174/usmnt-coach-roberto-martinez-us-soccer",
       "source": "NPR",
-      "published_at": "2026-12-18T15:26:52+00:00"
+      "published_at": "2026-12-21T14:02:39+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Whistleblower warns FAA's 'hasty' rollout of AI tool puts flying public at risk",
-      "url": "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk",
+      "title": "GOP-led Congress tackles its last priorities. And, Israel's protests turn violent",
+      "url": "https://www.npr.org/2026/12/21/g-s1-160662/gop-led-congress-tackles-its-last-priorities-and-israels-protests-turn-violent",
       "source": "NPR",
-      "published_at": "2026-12-18T14:15:36+00:00"
+      "published_at": "2026-12-21T12:10:21+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "'Artificial,' ChatGPT's origin story, is the year's funniest horror or scariest comedy",
-      "url": "https://www.npr.org/2026/12/18/nx-s1-6078300/artificial-review-ai-chatgpt",
+      "title": "Trump calls Taiwan chips 'made in China,' raising U.S. policy questions",
+      "url": "https://www.npr.org/2026/12/21/g-s1-160660/trump-calls-taiwan-chips-made-in-china-raising-u-s-policy-questions",
       "source": "NPR",
-      "published_at": "2026-12-18T14:01:47+00:00"
+      "published_at": "2026-12-21T12:00:25+00:00"
     }
   ],
   "sources": [
