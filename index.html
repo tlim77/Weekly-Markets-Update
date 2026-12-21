@@ -161,6 +161,39 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   .metric-chart .mini-spark,.metric-chart .tradingview-widget-container,
   .metric-chart .tradingview-widget-container__widget{width:100%;height:54px}
 }
+
+/* Animated stickman in the Singapore market card */
+.market-clock{flex-wrap:wrap}
+.sg-stickman{flex:0 0 100%;width:100%;margin-top:2px}
+.sg-stickman svg{display:block;width:100%;height:auto;max-height:118px}
+.sg-stickman-caption{text-align:center;color:var(--muted);font-size:10px;font-style:italic;font-weight:600;margin-top:1px;min-height:13px}
+.sg-session-indicator{display:none!important}
+.stick-scene{display:none}
+.stick-scene.active{display:block}
+@keyframes stick-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes stick-wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+@keyframes stick-type{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes stick-flicker{0%,100%{opacity:1}45%{opacity:.75}55%{opacity:.95}70%{opacity:.8}}
+@keyframes stick-zzz{0%{opacity:0;transform:translate(0,4px) scale(.8)}35%{opacity:1}100%{opacity:0;transform:translate(7px,-12px) scale(1.15)}}
+@keyframes stick-steam{0%{opacity:0;transform:translateY(2px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes stick-dash{to{stroke-dashoffset:-28}}
+@keyframes stick-swing{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes stick-bobber{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+@keyframes stick-spin{to{transform:rotate(360deg)}}
+.anim-bob{animation:stick-bob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.anim-wave{animation:stick-wave 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+.anim-type{animation:stick-type .45s ease-in-out infinite}
+.anim-flicker{animation:stick-flicker 1.6s linear infinite}
+.anim-zzz{animation:stick-zzz 2.6s ease-in-out infinite;transform-box:fill-box}
+.anim-zzz2{animation:stick-zzz 2.6s ease-in-out infinite;animation-delay:.85s;transform-box:fill-box}
+.anim-zzz3{animation:stick-zzz 2.6s ease-in-out infinite;animation-delay:1.7s;transform-box:fill-box}
+.anim-steam{animation:stick-steam 1.8s ease-in-out infinite}
+.anim-chart{stroke-dasharray:7 7;animation:stick-dash 1.4s linear infinite}
+.anim-swing{animation:stick-swing .55s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.anim-swing-rev{animation:stick-swing .55s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top center}
+.anim-bobber{animation:stick-bobber 1.6s ease-in-out infinite}
+.anim-spin-slow{animation:stick-spin 24s linear infinite;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.sg-stickman *{animation:none!important}}
 </style>
 <!-- homepage-content-refresh-2026-11-22 -->
 
@@ -201,6 +234,78 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   </div>
   <div class="market-clock">
     <div class="clock-main"><div class="clock-market">🇸🇬 Singapore Market</div><div><span class="clock-time" id="sg-clock">--:--:--</span><span class="clock-zone">SGT</span></div></div>
+<div class="sg-stickman" id="sg-stickman" role="img" aria-label="Animated stickman showing what he is doing at this time of day">
+<svg viewBox="0 0 220 110" aria-hidden="true" focusable="false">
+<g class="stick-scene" data-scene="wake"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/><g class="anim-spin-slow"><circle cx="192" cy="24" r="10" fill="#f4b52d" stroke="#d99019" stroke-width="2.5"/><g stroke="#f4b52d" stroke-width="3" stroke-linecap="round"><line x1="192" y1="6" x2="192" y2="11"/><line x1="192" y1="37" x2="192" y2="42"/><line x1="174" y1="24" x2="179" y2="24"/><line x1="205" y1="24" x2="210" y2="24"/><line x1="179" y1="11" x2="183" y2="15"/><line x1="201" y1="33" x2="205" y2="37"/><line x1="205" y1="11" x2="201" y2="15"/><line x1="183" y1="33" x2="179" y2="37"/></g></g>
+<g class="anim-bob"><circle cx="62" cy="40" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="57" cy="38" r="2" fill="#17243a"/><circle cx="67" cy="38" r="2" fill="#17243a"/><path d="M57 45 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="62" y1="55" x2="62" y2="78" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="62" y1="62" x2="42" y2="44" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-wave"/><line x1="62" y1="62" x2="84" y2="50" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="62" y1="78" x2="50" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="62" y1="78" x2="74" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<rect x="112" y="76" width="78" height="6" rx="3" fill="#b07a45"/><line x1="122" y1="82" x2="122" y2="98" stroke="#8a5a30" stroke-width="4"/><line x1="180" y1="82" x2="180" y2="98" stroke="#8a5a30" stroke-width="4"/>
+<path class="anim-steam" d="M129 56 q3-4 0-8" fill="none" stroke="#9db4cc" stroke-width="2" stroke-linecap="round"/><path d="M124 62 h14 l-2 11 h-10 z" fill="#fff" stroke="#17243a" stroke-width="2.5"/><path d="M138 64 q7 2 0 7" fill="none" stroke="#17243a" stroke-width="2.5"/><ellipse cx="131" cy="63" rx="6" ry="2" fill="#7a4a21"/>
+<ellipse cx="166" cy="74" rx="17" ry="4" fill="#e8f2ff" stroke="#17243a" stroke-width="2"/>
+<rect x="154" y="62" width="24" height="11" rx="5" fill="#f6c177" stroke="#b07a45" stroke-width="2.5"/><rect x="154" y="67" width="24" height="3" fill="#7fb069"/></g>
+<g class="stick-scene" data-scene="preopen"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<g class="anim-bob"><circle cx="58" cy="42" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="53" cy="40" r="2" fill="#17243a"/><circle cx="63" cy="40" r="2" fill="#17243a"/><path d="M53 47 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="58" y1="57" x2="58" y2="79" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="58" y1="63" x2="38" y2="40" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-wave"/><line x1="58" y1="63" x2="78" y2="40" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="58" y1="79" x2="46" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="58" y1="79" x2="70" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<rect x="112" y="26" width="76" height="52" rx="6" fill="#0b2850"/>
+<polyline class="anim-chart" points="120,66 134,54 146,60 160,42 172,48 182,34" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="128" y1="78" x2="120" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round"/><line x1="172" y1="78" x2="180" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="96" cy="24" r="11" fill="#fff" stroke="#17243a" stroke-width="2.5"/><path d="M96 17 v7 l5 4" fill="none" stroke="#17243a" stroke-width="2.5" stroke-linecap="round"/></g>
+<g class="stick-scene" data-scene="trading"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<rect x="104" y="30" width="84" height="48" rx="6" fill="#0b2850"/>
+<polyline class="anim-chart" points="112,66 126,52 138,59 152,40 164,47 180,33" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="146" y1="78" x2="146" y2="86" stroke="#17243a" stroke-width="4"/>
+<rect x="52" y="84" width="142" height="6" rx="3" fill="#b07a45"/><line x1="64" y1="90" x2="64" y2="98" stroke="#8a5a30" stroke-width="4"/><line x1="182" y1="90" x2="182" y2="98" stroke="#8a5a30" stroke-width="4"/>
+<rect x="98" y="78" width="44" height="6" rx="3" fill="#526176"/>
+<g><circle cx="66" cy="44" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="61" cy="42" r="2" fill="#17243a"/><circle cx="71" cy="42" r="2" fill="#17243a"/><path d="M61 49 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="66" y1="59" x2="68" y2="82" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><g class="anim-type"><line x1="67" y1="66" x2="96" y2="79" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="67" y1="70" x2="92" y2="83" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g><line x1="68" y1="82" x2="88" y2="88" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="88" y1="88" x2="88" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+</g>
+<g class="stick-scene" data-scene="afternoon"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<rect x="104" y="30" width="84" height="48" rx="6" fill="#0b2850"/>
+<polyline class="anim-chart" points="112,66 126,52 138,59 152,40 164,47 180,33" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="146" y1="78" x2="146" y2="86" stroke="#17243a" stroke-width="4"/>
+<rect x="52" y="84" width="142" height="6" rx="3" fill="#b07a45"/><line x1="64" y1="90" x2="64" y2="98" stroke="#8a5a30" stroke-width="4"/><line x1="182" y1="90" x2="182" y2="98" stroke="#8a5a30" stroke-width="4"/>
+<rect x="98" y="78" width="44" height="6" rx="3" fill="#526176"/>
+<g><circle cx="66" cy="44" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="61" cy="42" r="2" fill="#17243a"/><circle cx="71" cy="42" r="2" fill="#17243a"/><path d="M61 49 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="66" y1="59" x2="68" y2="82" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><g class="anim-type"><line x1="67" y1="66" x2="96" y2="79" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="67" y1="70" x2="92" y2="83" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g><line x1="68" y1="82" x2="88" y2="88" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="88" y1="88" x2="88" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<path class="anim-steam" d="M173 64 q3-4 0-8" fill="none" stroke="#9db4cc" stroke-width="2" stroke-linecap="round"/><path d="M168 70 h14 l-2 11 h-10 z" fill="#fff" stroke="#17243a" stroke-width="2.5"/><path d="M182 72 q7 2 0 7" fill="none" stroke="#17243a" stroke-width="2.5"/><ellipse cx="175" cy="71" rx="6" ry="2" fill="#7a4a21"/></g>
+<g class="stick-scene" data-scene="lunch"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/><g class="anim-spin-slow"><circle cx="192" cy="24" r="10" fill="#f4b52d" stroke="#d99019" stroke-width="2.5"/><g stroke="#f4b52d" stroke-width="3" stroke-linecap="round"><line x1="192" y1="6" x2="192" y2="11"/><line x1="192" y1="37" x2="192" y2="42"/><line x1="174" y1="24" x2="179" y2="24"/><line x1="205" y1="24" x2="210" y2="24"/><line x1="179" y1="11" x2="183" y2="15"/><line x1="201" y1="33" x2="205" y2="37"/><line x1="205" y1="11" x2="201" y2="15"/><line x1="183" y1="33" x2="179" y2="37"/></g></g>
+<g class="anim-bob"><circle cx="60" cy="42" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="55" cy="40" r="2" fill="#17243a"/><circle cx="65" cy="40" r="2" fill="#17243a"/><ellipse cx="60" cy="48" rx="3.5" ry="4.5" fill="#17243a"/><line x1="60" y1="57" x2="62" y2="80" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="61" y1="64" x2="88" y2="58" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="61" y1="68" x2="84" y2="76" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="62" y1="80" x2="50" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="62" y1="80" x2="74" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<line x1="88" y1="57" x2="106" y2="69" stroke="#8a5a30" stroke-width="2.5" stroke-linecap="round"/><line x1="90" y1="53" x2="110" y2="66" stroke="#8a5a30" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="104" y="78" width="86" height="6" rx="3" fill="#b07a45"/><line x1="114" y1="84" x2="114" y2="98" stroke="#8a5a30" stroke-width="4"/><line x1="180" y1="84" x2="180" y2="98" stroke="#8a5a30" stroke-width="4"/>
+<path d="M118 64 h44 a22 14 0 0 1-44 0z" fill="#fff" stroke="#17243a" stroke-width="2.5"/><ellipse cx="140" cy="64" rx="22" ry="5" fill="#fff3d6" stroke="#17243a" stroke-width="2"/>
+<ellipse cx="132" cy="62" rx="9" ry="4" fill="#f2c14e"/><circle cx="150" cy="61" r="4" fill="#7fb069"/>
+<path d="M172 60 h12 l-2 18 h-8z" fill="#ffd9a0" stroke="#17243a" stroke-width="2.5"/><line x1="180" y1="48" x2="176" y2="62" stroke="#e4572e" stroke-width="3" stroke-linecap="round"/></g>
+<g class="stick-scene" data-scene="evening"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="190" cy="30" r="13" fill="#ff9f5a" stroke="#e4572e" stroke-width="2.5"/>
+<g><rect x="24" y="58" width="7" height="40" fill="#8a5a30"/><circle cx="27" cy="46" r="19" fill="#7fb069"/><circle cx="14" cy="56" r="12" fill="#95c47d"/><circle cx="41" cy="56" r="12" fill="#95c47d"/></g>
+<g class="anim-bob"><circle cx="112" cy="36" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="107" cy="34" r="2" fill="#17243a"/><circle cx="117" cy="34" r="2" fill="#17243a"/><path d="M107 41 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="112" y1="51" x2="106" y2="72" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="110" y1="57" x2="92" y2="66" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-swing"/><line x1="110" y1="57" x2="128" y2="48" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-swing-rev"/><line x1="106" y1="72" x2="88" y2="86" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-swing-rev"/><line x1="106" y1="72" x2="124" y2="84" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-swing"/></g>
+<g stroke="#c9d8ea" stroke-width="3" stroke-linecap="round"><line x1="58" y1="52" x2="76" y2="52"/><line x1="52" y1="64" x2="74" y2="64"/><line x1="60" y1="76" x2="76" y2="76"/></g></g>
+<g class="stick-scene" data-scene="tv"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<rect x="150" y="30" width="58" height="40" rx="5" fill="#17243a"/>
+<rect class="anim-flicker" x="155" y="35" width="48" height="30" rx="3" fill="#bfe3ff"/>
+<polyline points="159,58 168,48 176,53 186,42 198,46" fill="none" stroke="#1476c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="179" y1="70" x2="179" y2="80" stroke="#17243a" stroke-width="4"/><line x1="164" y1="82" x2="194" y2="82" stroke="#17243a" stroke-width="4" stroke-linecap="round"/>
+<rect x="22" y="58" width="104" height="34" rx="12" fill="#2a9d8f"/><rect x="14" y="48" width="24" height="44" rx="10" fill="#238276"/><rect x="112" y="48" width="24" height="44" rx="10" fill="#238276"/>
+<g class="anim-bob"><circle cx="66" cy="40" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="61" cy="38" r="2" fill="#17243a"/><circle cx="71" cy="38" r="2" fill="#17243a"/><path d="M61 45 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="66" y1="55" x2="72" y2="76" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="68" y1="62" x2="94" y2="70" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="72" y1="76" x2="104" y2="78" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="104" y1="78" x2="104" y2="92" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<rect x="92" y="64" width="14" height="6" rx="3" fill="#17243a" transform="rotate(18 99 67)"/>
+<g><line x1="140" y1="52" x2="140" y2="96" stroke="#17243a" stroke-width="3"/><path d="M130 52 h20 l-4-14 h-12z" fill="#f4b52d" stroke="#d99019" stroke-width="2"/></g></g>
+<g class="stick-scene" data-scene="sleep"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<path d="M188 14 a13 13 0 1 0 8 22 a16 16 0 1 1-8-22z" fill="#f4b52d"/>
+<g fill="#f4b52d"><circle cx="150" cy="18" r="2.2"/><circle cx="168" cy="34" r="1.8"/><circle cx="128" cy="28" r="1.8"/><circle cx="104" cy="14" r="2"/></g>
+<rect x="18" y="52" width="12" height="46" rx="5" fill="#8a5a30"/><rect x="18" y="78" width="178" height="10" rx="5" fill="#b07a45"/>
+<rect x="30" y="62" width="42" height="18" rx="8" fill="#e8f2ff" stroke="#b9cfe6" stroke-width="2"/>
+<circle cx="56" cy="58" r="14" fill="#fff" stroke="#17243a" stroke-width="3"/><path d="M48 57 q3 3 6 0 M59 57 q3 3 6 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><path d="M52 64 h8" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M72 66 q60-12 118 2 v14 h-118z" fill="#1476c8"/><path d="M72 66 q60-12 118 2" fill="none" stroke="#0b5fa5" stroke-width="3"/>
+<text class="anim-zzz" x="78" y="42" font-size="13" font-weight="800" fill="#526176">z</text>
+<text class="anim-zzz2" x="88" y="34" font-size="16" font-weight="800" fill="#526176">z</text>
+<text class="anim-zzz3" x="100" y="24" font-size="19" font-weight="800" fill="#526176">Z</text></g>
+<g class="stick-scene" data-scene="weekend"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/><g class="anim-spin-slow"><circle cx="192" cy="24" r="10" fill="#f4b52d" stroke="#d99019" stroke-width="2.5"/><g stroke="#f4b52d" stroke-width="3" stroke-linecap="round"><line x1="192" y1="6" x2="192" y2="11"/><line x1="192" y1="37" x2="192" y2="42"/><line x1="174" y1="24" x2="179" y2="24"/><line x1="205" y1="24" x2="210" y2="24"/><line x1="179" y1="11" x2="183" y2="15"/><line x1="201" y1="33" x2="205" y2="37"/><line x1="205" y1="11" x2="201" y2="15"/><line x1="183" y1="33" x2="179" y2="37"/></g></g>
+<g><rect x="26" y="52" width="8" height="46" fill="#8a5a30"/><circle cx="30" cy="40" r="21" fill="#7fb069"/><circle cx="15" cy="51" r="13" fill="#95c47d"/><circle cx="46" cy="51" r="13" fill="#95c47d"/></g>
+<ellipse cx="168" cy="93" rx="44" ry="8" fill="#bfe3ff"/>
+<g class="anim-bob"><circle cx="92" cy="42" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="87" cy="40" r="2" fill="#17243a"/><circle cx="97" cy="40" r="2" fill="#17243a"/><path d="M87 47 q5 5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="92" y1="57" x2="94" y2="79" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="93" y1="64" x2="118" y2="58" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="93" y1="68" x2="114" y2="66" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="94" y1="79" x2="112" y2="84" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="112" y1="84" x2="112" y2="96" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<line x1="112" y1="62" x2="158" y2="34" stroke="#8a5a30" stroke-width="3" stroke-linecap="round"/>
+<line x1="158" y1="34" x2="168" y2="86" stroke="#9db4cc" stroke-width="1.8"/>
+<g class="anim-bobber"><circle cx="168" cy="89" r="4" fill="#e4572e" stroke="#fff" stroke-width="1.5"/></g>
+<path d="M132 96 q6-5 12 0 M186 97 q6-5 12 0" fill="none" stroke="#7fb8dd" stroke-width="2.5" stroke-linecap="round"/></g>
+</svg>
+<div class="sg-stickman-caption" id="sg-stickman-caption"></div>
+</div>
     <span class="sg-session-indicator" id="sg-session-indicator" aria-hidden="true">☕</span>
     <span class="clock-status" id="sg-market-status"><span id="sg-market-label">Market Closed</span><small id="sg-countdown">--:--:--</small></span>
   </div>
@@ -772,6 +877,41 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   });
   audio.addEventListener('ended',resetButton);
   audio.addEventListener('pause',function(){if(audio.currentTime===0||audio.ended)resetButton();});
+})();
+</script>
+
+<script>
+(function(){
+  var captions={wake:'Kopi first. ☕',preopen:'Market opening soon!',trading:'Market open — watching the charts.',lunch:'Lunch break. Chicken rice time.',afternoon:'Afternoon session — kopi helps.',evening:'Market closed. Evening jog!',tv:'Sofa time — watching the news.',sleep:'Time to sleep…',weekend:'Weekend mode. No charts today.'};
+  var holidays={'2026-01-01':1,'2026-02-17':1,'2026-02-18':1,'2026-03-21':1,'2026-05-01':1,'2026-05-27':1,'2026-06-01':1,'2026-08-10':1,'2026-11-09':1,'2026-12-25':1};
+  function pick(){
+    var override=new URLSearchParams(location.search).get('stickman');
+    if(override&&captions[override])return override;
+    var now=new Date();
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'}).formatToParts(now);
+    var get=function(t){var p=parts.find(function(x){return x.type===t});return p?p.value:''};
+    var mins=(parseInt(get('hour'),10)%24)*60+parseInt(get('minute'),10);
+    var date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+    var offDay=['Sat','Sun'].indexOf(get('weekday'))>=0||holidays[date];
+    if(mins>=1320||mins<360)return 'sleep';
+    if(offDay)return mins<510?'wake':(mins<1140?'weekend':'tv');
+    if(mins<510)return 'wake';
+    if(mins<540)return 'preopen';
+    if(mins<720)return 'trading';
+    if(mins<780)return 'lunch';
+    if(mins<1020)return 'afternoon';
+    if(mins<1140)return 'evening';
+    return 'tv';
+  }
+  function render(){
+    var scene=pick();
+    document.querySelectorAll('#sg-stickman .stick-scene').forEach(function(g){
+      g.classList.toggle('active',g.getAttribute('data-scene')===scene);
+    });
+    var cap=document.getElementById('sg-stickman-caption');
+    if(cap)cap.textContent=captions[scene]||'';
+  }
+  render();setInterval(render,60000);
 })();
 </script>
 </body></html>
