@@ -57,11 +57,13 @@ details[open] summary:after{content:"−"}
 
 .episode[hidden]{display:none}
 .pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 6px}
+.pagination button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:720px){.pagination{gap:6px}.pagination button{font-size:12px;padding:8px 11px}}
 .pagination button{font:inherit;font-size:13px;font-weight:700;color:#075ca6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
 .pagination button:hover:not(:disabled){background:#e8f2ff}
 .pagination button:disabled{opacity:.45;cursor:default}
 .pagination button[aria-current="page"]{background:#0b2850;color:#fff;border-color:#0b2850}
-.pagination .page-status{width:100%;text-align:center;color:var(--muted);font-size:12px;margin-top:2px}
+.pagination .page-status{flex:0 0 100%;width:100%;text-align:center;color:var(--muted);font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -907,7 +909,7 @@ Your browser does not support the audio player. <a href="assets/Podcasts/Jensen%
 
 <script>
 (function(){
-  var PER_PAGE=10;
+  var PER_PAGE=5;
   var episodes=Array.prototype.slice.call(document.querySelectorAll('article.episode'));
   if(episodes.length<=PER_PAGE) return;
   var pages=Math.ceil(episodes.length/PER_PAGE);
