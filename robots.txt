@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tlim77.github.io/Weekly-Markets-Update/sitemap.xml

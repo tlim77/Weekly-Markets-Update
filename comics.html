@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a35">
-<meta name="description" content="Finance comic strips about markets, investing and money — Weekly Markets Update.">
-<title>Comics | Weekly Markets Update</title>
+<title>Comics | The Market Frame</title>
+<meta name="description" content="Finance comic strips about markets, investing and money — The Market Frame.">
+<link rel="canonical" href="https://tlim77.github.io/Weekly-Markets-Update/comics.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:site_name" content="The Market Frame">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comics | The Market Frame">
+<meta property="og:description" content="Finance comic strips about markets, investing and money — The Market Frame.">
+<meta property="og:url" content="https://tlim77.github.io/Weekly-Markets-Update/comics.html">
+<meta property="og:image" content="https://tlim77.github.io/Weekly-Markets-Update/assets/market-frame-banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
 :root{--navy:#06152d;--blue:#1476c8;--gold:#f4b52d;--ink:#17243a;--muted:#66758b;--paper:#f3f6fb;--line:#e3e9f2}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -45,10 +55,10 @@ body.modal-open{overflow:hidden}
 </head>
 <body>
 <div class="topline"><span>Global markets • Weekly briefing</span><span>US · Singapore</span></div>
-<header class="hero"><img src="assets/weekly-markets-banner.webp?v=20261126" alt="Weekly Markets Update — US and Singapore markets" onerror="this.onerror=null;this.src='assets/weekly-markets-banner.png?v=20261126'"></header>
+<header class="hero"><img src="assets/market-frame-banner.webp" alt="The Market Frame — US and Singapore markets" ></header>
 <div class="shell">
 <nav aria-label="Main navigation">
-<a class="brand" href="index.html">WEEKLY MARKETS UPDATE<small>Independent market briefing</small></a>
+<a class="brand" href="index.html">THE MARKET FRAME<small>Independent market briefing</small></a>
 <div class="navlinks"><a href="index.html">Home</a><a href="dashboard.html">Market Dashboard</a><a href="podcasts.html">🎧 Podcasts</a><a href="kopi-chat.html">☕ Kopi Chat</a><a class="active" href="comics.html" aria-current="page">🗯️ Comics</a></div>
 </nav>
 <header>
@@ -98,7 +108,7 @@ body.modal-open{overflow:hidden}
 <div class="viewer" id="comicViewer" role="dialog" aria-modal="true" aria-label="Comic image viewer">
 <div class="viewer-panel">
 <button class="viewer-close" type="button" aria-label="Close comic viewer">×</button>
-<img class="viewer-image" id="viewerImage" src="" alt="">
+<img class="viewer-image" id="viewerImage" src="" alt="" loading="lazy" decoding="async">
 <div class="viewer-caption" id="viewerCaption"></div>
 </div>
 </div>
@@ -118,7 +128,7 @@ body.modal-open{overflow:hidden}
 })();
 </script>
 </main>
-<div class="footer">Weekly Markets Update · US & Singapore · For information only, not investment advice.</div>
+<div class="footer">The Market Frame · US & Singapore · For information only, not investment advice.</div>
 </div>
 </body>
 </html>

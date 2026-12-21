@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a35">
-<title>Market Dashboard | Weekly Markets Update</title>
+<title>Market Dashboard | The Market Frame</title>
+<meta name="description" content="Live US and Singapore market dashboard — major indices, sector heatmap and performance, macro indicators and upcoming economic events.">
+<link rel="canonical" href="https://tlim77.github.io/Weekly-Markets-Update/dashboard.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:site_name" content="The Market Frame">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Market Dashboard | The Market Frame">
+<meta property="og:description" content="Live US and Singapore market dashboard — major indices, sector heatmap and performance, macro indicators and upcoming economic events.">
+<meta property="og:url" content="https://tlim77.github.io/Weekly-Markets-Update/dashboard.html">
+<meta property="og:image" content="https://tlim77.github.io/Weekly-Markets-Update/assets/market-frame-banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
 :root{--navy:#06152d;--navy2:#0b2850;--blue:#1476c8;--gold:#f4b52d;--ink:#17243a;--muted:#66758b;--paper:#f3f6fb;--line:#e3e9f2}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -28,14 +39,15 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
 .tv-copyright{font-size:10px;color:#8a96a8;margin-top:6px}.tv-copyright a{color:#60748d}
 @media(max-width:850px){.market-layout{grid-template-columns:1fr}.heatmap-card{height:560px}.stack-chart{height:250px}.stack-chart iframe{height:250px}.sector-bars{grid-template-columns:1fr}.wrap{padding:20px 14px 40px}.grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{max-height:220px}}
 @media(max-width:520px){.head{align-items:flex-start;flex-direction:column}.stamp{text-align:left}.mini-grid{grid-template-columns:1fr 1fr}.card{padding:14px}.widget tv-advanced-chart{height:250px}.advanced-chart{height:250px}.stack-chart{height:250px}.stack-chart iframe{height:250px}.market-overview{height:430px}.heatmap{height:520px}.calendar{height:520px}}
+.navlinks{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.navlinks a{color:#526176;text-decoration:none;padding:8px 11px;border-radius:9px;font-size:13px;background:#fff;border:1px solid var(--line)}.navlinks a:hover,.navlinks a.active{background:#e8f2ff;color:#075ca6;font-weight:750}
 </style>
 
 </head>
 <body>
 <div class="topline"><span>Global markets • Interactive dashboard</span><span>US · Singapore</span></div>
-<header class="hero"><a href="index.html"><img src="assets/weekly-markets-banner.png" alt="Weekly Markets Update — US and Singapore markets"></a></header>
+<header class="hero"><a href="index.html"><img src="assets/market-frame-banner.webp" alt="The Market Frame — US and Singapore markets"></a></header>
 <div class="wrap">
-<a class="back" href="index.html">← Back to weekly market briefing</a> <a class="back" style="margin-left:18px" href="kopi-chat.html">☕ Kopi Chat</a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="dashboard.html" aria-current="page">Market Dashboard</a><a href="podcasts.html">🎧 Podcasts</a><a href="kopi-chat.html">☕ Kopi Chat</a><a href="comics.html">🗯️ Comics</a></nav>
 <div class="head"><div><div class="eyebrow">Market dashboard</div><h1>Markets in motion</h1><p class="intro">Explore major indices, sector leadership, volatility, rates, commodities and upcoming economic releases. Charts are interactive — select symbols and timeframes inside the widgets.</p></div><div class="stamp">DATA & CHARTS<br><b>Powered by TradingView</b></div></div>
 <div class="note"><b>Data note:</b> Market data is supplied by TradingView's embedded widgets. Availability and delay depend on the underlying exchange and data provider. Quotes may not match the weekly report's Friday closing snapshot exactly. This dashboard is for information only and is not investment advice.</div>
 <div class="market-layout">
@@ -83,7 +95,7 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
 <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" style="display:inline-block;background:#0b2850;color:#fff;text-decoration:none;font-weight:700;font-size:12px;padding:10px 15px;border-radius:8px">Open Forex Factory Calendar ↗</a>
 </div>
 </section>
-<div class="footer">Weekly Markets Update · US & Singapore · Market data widgets powered by TradingView · For information only.</div>
+<div class="footer">The Market Frame · US & Singapore · Market data widgets powered by TradingView · For information only.</div>
 </div>
 <script>
 (async function loadSectorPerformance(){
