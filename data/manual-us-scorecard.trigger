@@ -1,1 +1,1 @@
-Manual US weekly bars reset requested on 2026-12-21 SGT. Rebuild the US scorecard block and weekly status using the existing safeguards. The US weekly bars must use the current Singapore calendar week starting 2026-12-21, showing pending for US sessions not yet completed; do not fabricate a Monday US close. Preserve the existing Singapore block and all established methodology.
+2026-12-21T22:58:33Z
