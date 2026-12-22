@@ -117,6 +117,14 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .daily-news-updated{flex:0 0 auto;padding:0 12px;color:#9eafc4;font-size:9px;white-space:nowrap;border-left:1px solid #294565}
 @keyframes news-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .daily-news:hover .daily-news-track,.daily-news:focus-within .daily-news-track{animation-play-state:paused}
+
+@keyframes stick-jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes stick-rain{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+@keyframes stick-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.anim-jump{animation:stick-jump .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.anim-rain{animation:stick-rain 1s linear infinite}
+.anim-rain2{animation:stick-rain 1s linear infinite;animation-delay:.5s}
+.anim-sway{animation:stick-sway 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
 @media(prefers-reduced-motion:reduce){.daily-news-track{animation:none;transform:none}.daily-news-viewport{overflow-x:auto}.daily-news-group[aria-hidden=true]{display:none}}
 @media(max-width:560px){.daily-news{min-height:38px}.daily-news-label{padding:0 9px;font-size:9px}.daily-news-item{padding:0 14px;font-size:10px}.daily-news-updated{display:none}.daily-news-track{animation-duration:105s}}
 
@@ -308,6 +316,26 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <text class="anim-zzz" x="78" y="42" font-size="13" font-weight="800" fill="#526176">z</text>
 <text class="anim-zzz2" x="88" y="34" font-size="16" font-weight="800" fill="#526176">z</text>
 <text class="anim-zzz3" x="100" y="24" font-size="19" font-weight="800" fill="#526176">Z</text></g>
+<g class="stick-scene" data-scene="happy"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<rect x="140" y="26" width="66" height="46" rx="6" fill="#0b2850"/>
+<polyline class="anim-chart" points="147,62 159,50 169,56 182,38 199,32" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 30 l8 1 -3 8" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#f4b52d"><circle cx="34" cy="18" r="2.5"/><circle cx="58" cy="10" r="2"/><circle cx="92" cy="16" r="2.5"/><circle cx="116" cy="26" r="2"/></g>
+<g fill="#2fbf71"><rect x="44" y="26" width="5" height="5" rx="1" transform="rotate(20 46 28)"/><rect x="102" y="8" width="5" height="5" rx="1" transform="rotate(-15 104 10)"/></g>
+<g class="anim-jump"><circle cx="74" cy="40" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><path d="M65 38 q3-4 6 0 M77 38 q3-4 6 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><path d="M68 44 q6 7 12 0" fill="none" stroke="#17243a" stroke-width="2.4" stroke-linecap="round"/><line x1="74" y1="55" x2="74" y2="76" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="61" x2="52" y2="42" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class="anim-wave"/><line x1="74" y1="61" x2="96" y2="42" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="76" x2="58" y2="92" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="76" x2="90" y2="92" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g></g>
+<g class="stick-scene" data-scene="sad"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<rect x="140" y="26" width="66" height="46" rx="6" fill="#0b2850"/>
+<polyline class="anim-chart" points="147,36 159,46 169,42 182,58 199,64" fill="none" stroke="#e4572e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 66 l8-1 -3-8" fill="none" stroke="#e4572e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g><ellipse cx="74" cy="16" rx="24" ry="11" fill="#b9cfe6"/><ellipse cx="58" cy="20" rx="16" ry="9" fill="#c9d8ea"/><ellipse cx="90" cy="20" rx="16" ry="9" fill="#c9d8ea"/></g>
+<g stroke="#7fb8dd" stroke-width="2.5" stroke-linecap="round"><line class="anim-rain" x1="56" y1="30" x2="52" y2="38"/><line class="anim-rain2" x1="74" y1="30" x2="70" y2="38"/><line class="anim-rain" x1="92" y1="30" x2="88" y2="38"/></g>
+<g class="anim-sway"><circle cx="74" cy="52" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="69" cy="51" r="2" fill="#17243a"/><circle cx="79" cy="51" r="2" fill="#17243a"/><path d="M63 46 q3-3 6-1 M79 45 q3-2 6 1" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><path d="M62 56 q-3 5 0 7 q3-2 0-7z" fill="#7fb8dd"/><path d="M69 60 q5-5 10 0" fill="none" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="74" y1="67" x2="76" y2="86" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="75" y1="72" x2="58" y2="86" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="75" y1="72" x2="92" y2="86" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="76" y1="86" x2="64" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="76" y1="86" x2="88" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<ellipse cx="74" cy="98" rx="26" ry="3" fill="#bfe3ff"/></g>
+<g class="stick-scene" data-scene="flat"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/>
+<rect x="140" y="26" width="66" height="46" rx="6" fill="#0b2850"/>
+<polyline points="147,50 162,47 176,51 190,48 200,50" fill="none" stroke="#f4b52d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="anim-bob"><circle cx="74" cy="42" r="15" fill="#fff" stroke="#17243a" stroke-width="3"/><circle cx="69" cy="40" r="2" fill="#17243a"/><circle cx="79" cy="40" r="2" fill="#17243a"/><path d="M70 48 h8" stroke="#17243a" stroke-width="2.2" stroke-linecap="round"/><line x1="74" y1="57" x2="74" y2="79" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="63" x2="50" y2="54" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="63" x2="98" y2="54" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="79" x2="62" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/><line x1="74" y1="79" x2="86" y2="97" stroke="#17243a" stroke-width="3.5" stroke-linecap="round" class=""/></g>
+<text x="102" y="34" font-size="16" font-weight="800" fill="#526176">?</text></g>
 <g class="stick-scene" data-scene="weekend"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/><g class="anim-spin-slow"><circle cx="192" cy="24" r="10" fill="#f4b52d" stroke="#d99019" stroke-width="2.5"/><g stroke="#f4b52d" stroke-width="3" stroke-linecap="round"><line x1="192" y1="6" x2="192" y2="11"/><line x1="192" y1="37" x2="192" y2="42"/><line x1="174" y1="24" x2="179" y2="24"/><line x1="205" y1="24" x2="210" y2="24"/><line x1="179" y1="11" x2="183" y2="15"/><line x1="201" y1="33" x2="205" y2="37"/><line x1="205" y1="11" x2="201" y2="15"/><line x1="183" y1="33" x2="179" y2="37"/></g></g>
 <g><rect x="26" y="52" width="8" height="46" fill="#8a5a30"/><circle cx="30" cy="40" r="21" fill="#7fb069"/><circle cx="15" cy="51" r="13" fill="#95c47d"/><circle cx="46" cy="51" r="13" fill="#95c47d"/></g>
 <ellipse cx="168" cy="93" rx="44" ry="8" fill="#bfe3ff"/>
@@ -894,7 +922,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 
 <script>
 (function(){
-  var captions={wake:'Kopi first. ☕',preopen:'Market opening soon!',trading:'Market open — watching the charts.',lunch:'Lunch break. Chicken rice time.',afternoon:'Afternoon session — kopi helps.',evening:'Market closed. Evening jog!',tv:'Sofa time — watching the news.',sleep:'Time to sleep…',weekend:'Weekend mode. No charts today.'};
+  var captions={wake:'Kopi first. ☕',preopen:'Market opening soon!',trading:'Market open — watching the charts.',lunch:'Lunch break. Chicken rice time.',afternoon:'Afternoon session — kopi helps.',evening:'Market closed. Evening jog!',tv:'Sofa time — watching the news.',sleep:'Time to sleep…',weekend:'Weekend mode. No charts today.',happy:'STI closed green today! 🎉',sad:'STI closed red today. 🌧️',flat:'STI closed flat today.'};
   var holidays={'2026-01-01':1,'2026-02-17':1,'2026-02-18':1,'2026-03-21':1,'2026-05-01':1,'2026-05-27':1,'2026-06-01':1,'2026-08-10':1,'2026-11-09':1,'2026-12-25':1};
   function pick(){
     var override=new URLSearchParams(location.search).get('stickman');
@@ -912,16 +940,30 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(mins<720)return 'trading';
     if(mins<780)return 'lunch';
     if(mins<1020)return 'afternoon';
-    if(mins<1140)return 'evening';
+    if(mins<1080)return 'evening';
+    if(mins<1140)return 'reaction';
     return 'tv';
   }
-  function render(){
-    var scene=pick();
+  function show(scene,caption){
     document.querySelectorAll('#sg-stickman .stick-scene').forEach(function(g){
       g.classList.toggle('active',g.getAttribute('data-scene')===scene);
     });
     var cap=document.getElementById('sg-stickman-caption');
-    if(cap)cap.textContent=captions[scene]||'';
+    if(cap)cap.textContent=caption||captions[scene]||'';
+  }
+  function render(){
+    var scene=pick();
+    if(scene!=='reaction'){show(scene);return;}
+    var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    fetch('data/market-scorecard.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(data){
+      var days=(data.weekly_status&&data.weekly_status.singapore&&data.weekly_status.singapore.days)||[];
+      var entry=days.find(function(d){return d.date===today;});
+      if(!entry||typeof entry.change_pct!=='number'){show('evening');return;}
+      var pct=entry.change_pct,sign=pct>0?'+':'−',text=sign+Math.abs(pct).toFixed(2)+'%';
+      if(pct>0.05)show('happy','STI closed green today! '+text+' 🎉');
+      else if(pct<-0.05)show('sad','STI closed red today. '+text+' 🌧️');
+      else show('flat','STI closed flat today. '+text);
+    }).catch(function(){show('evening');});
   }
   render();setInterval(render,60000);
 })();
