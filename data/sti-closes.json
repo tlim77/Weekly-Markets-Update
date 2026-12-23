@@ -1,0 +1,11 @@
+{
+  "note": "Verified STI closes recorded by the scorecard job each run. Used only to fill a session Yahoo omits from its daily history; never estimated.",
+  "closes": {
+    "2026-11-25": 4930.83,
+    "2026-12-09": 4906.18,
+    "2026-12-15": 4759.52,
+    "2026-12-21": 4774.39,
+    "2026-12-22": 4784.02,
+    "2026-12-23": 4806.12
+  }
+}

@@ -27,6 +27,7 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "market-scorecard.json"
 STI_FILE = ROOT / "data" / "sti-constituents.json"
+STI_CLOSES_FILE = ROOT / "data" / "sti-closes.json"
 SP500_URL = (
     "https://raw.githubusercontent.com/datasets/"
     "s-and-p-500-companies-financials/main/data/constituents.csv"
@@ -99,6 +100,45 @@ def latest_on_or_before(series: pd.Series, as_of: pd.Timestamp) -> pd.Series:
 
 
 
+def load_sti_close_cache() -> dict[str, float]:
+    """Verified STI closes recorded by previous scorecard runs.
+
+    Yahoo occasionally omits an interior STI session from its daily history
+    (e.g. Tue 22 Dec 2026), which left that day's and the next day's weekly
+    bars "pending" even though the closes had already been published here.
+    The cache only ever holds closes this job itself published and verified,
+    so filling from it never invents data.
+    """
+    try:
+        payload = json.loads(STI_CLOSES_FILE.read_text(encoding="utf-8"))
+        return {str(day): float(close) for day, close in payload.get("closes", {}).items()}
+    except Exception:
+        return {}
+
+
+def record_sti_close(day: pd.Timestamp, close: float) -> None:
+    """Persist today's verified STI close for future weekly-bar fallback."""
+    closes = load_sti_close_cache()
+    closes[day.strftime("%Y-%m-%d")] = round(float(close), 2)
+    payload = {
+        "note": "Verified STI closes recorded by the scorecard job each run. "
+                "Used only to fill a session Yahoo omits from its daily history; never estimated.",
+        "closes": dict(sorted(closes.items())),
+    }
+    STI_CLOSES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def fill_sti_cache_gaps(prices: pd.Series, through: pd.Timestamp) -> pd.Series:
+    """Fill sessions Yahoo omitted using previously published verified closes."""
+    filled = prices.copy()
+    for day_text, close in load_sti_close_cache().items():
+        stamp = pd.Timestamp(day_text)
+        if stamp <= through and stamp not in filled.index:
+            filled.loc[stamp] = close
+            print(f"Filled missing STI close for {day_text} from verified-close cache")
+    return filled.sort_index()
+
+
 def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     """Return Singapore-calendar week's weekday closes, distinguishing holidays from missing data."""
     # Both markets use the Singapore calendar week so their bars reset together
@@ -113,6 +153,8 @@ def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     session_dates = {session.date() for session in sessions}
     days = []
     prices = index_series.dropna().sort_index().copy()
+    if calendar_name == "XSES":
+        prices = fill_sti_cache_gaps(prices, pd.Timestamp(friday))
     # Calculate each day's move against the immediately preceding exchange
     # session, never merely the previous row returned by the data provider.
     # Yahoo occasionally omits an interior STI row; using the prior available
@@ -531,7 +573,8 @@ def build_singapore() -> tuple[dict, str]:
         )
     as_of = expected_session
     index = latest_on_or_before(index, as_of)
-    index = latest_on_or_before(index, as_of)
+    index = fill_sti_cache_gaps(index, as_of)
+    record_sti_close(as_of, float(index.loc[as_of]))
     trend, trend_detail = trend_score(index)
     pct_above, above, covered = breadth(prices, symbols, as_of, 0.75)
     momentum_pct, momentum_component = momentum_score(index)
