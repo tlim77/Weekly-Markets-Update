@@ -212,6 +212,19 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 .anim-bobber{animation:stick-bobber 1.6s ease-in-out infinite}
 .anim-spin-slow{animation:stick-spin 24s linear infinite;transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){.sg-stickman *{animation:none!important}}
+/* Animated snowman in the US market card */
+.us-snowman{flex:1 1 100%;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;margin-top:2px}
+@media(max-width:560px){.us-snowman{flex:none;width:100%}}
+.us-snowman svg{display:block;width:100%;max-width:100%;height:auto;max-height:118px}
+.us-snowman-caption{text-align:center;color:var(--muted);font-size:10px;font-style:italic;font-weight:600;margin-top:1px;min-height:13px}
+@keyframes snow-fall{0%{transform:translate(0,-6px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(-7px,104px);opacity:0}}
+@keyframes snow-wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(18deg)}}
+@keyframes snow-scarf{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
+.anim-snow{animation:snow-fall 5s linear infinite}
+.anim-snow-wave{animation:snow-wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+.anim-scarf{animation:snow-scarf 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:top right}
+@media(prefers-reduced-motion:reduce){.us-snowman *{animation:none!important}}
+
 </style>
 <!-- homepage-content-refresh-2026-11-22 -->
 
@@ -248,6 +261,30 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <div class="market-clocks" aria-label="Live market clocks">
   <div class="market-clock">
     <div class="clock-main"><div class="clock-market">🇺🇸 US Market</div><div><span class="clock-time" id="us-clock">--:--:--</span><span class="clock-zone" id="us-zone">ET</span></div><div class="clock-schedule" id="us-clock-schedule">23/5 sessions · Night 10am–5pm SGT · Day 5pm–9am · Pause 9–10am</div></div>
+<div class="us-snowman" id="us-snowman" role="img" aria-label="Animated snowman waving in falling snow">
+<svg viewBox="0 0 220 110" aria-hidden="true" focusable="false">
+<rect x="0" y="0" width="220" height="110" fill="#eaf4fd"/>
+<circle class="anim-snow" cx="18" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:4.2s;animation-delay:0.00s"/><circle class="anim-snow" cx="38" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:5.1s;animation-delay:4.37s"/><circle class="anim-snow" cx="58" cy="2" r="3.0" fill="#bcd9f5" style="animation-duration:6.0s;animation-delay:3.74s"/><circle class="anim-snow" cx="78" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:6.9s;animation-delay:3.11s"/><circle class="anim-snow" cx="98" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:7.8s;animation-delay:2.48s"/><circle class="anim-snow" cx="118" cy="2" r="3.0" fill="#bcd9f5" style="animation-duration:4.2s;animation-delay:1.85s"/><circle class="anim-snow" cx="138" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:5.1s;animation-delay:1.22s"/><circle class="anim-snow" cx="158" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:6.0s;animation-delay:0.59s"/><circle class="anim-snow" cx="178" cy="2" r="3.0" fill="#bcd9f5" style="animation-duration:6.9s;animation-delay:4.96s"/><circle class="anim-snow" cx="198" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:7.8s;animation-delay:4.33s"/><circle class="anim-snow" cx="28" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:4.2s;animation-delay:3.70s"/><circle class="anim-snow" cx="68" cy="2" r="3.0" fill="#bcd9f5" style="animation-duration:5.1s;animation-delay:3.07s"/><circle class="anim-snow" cx="108" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:6.0s;animation-delay:2.44s"/><circle class="anim-snow" cx="148" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:6.9s;animation-delay:1.81s"/><circle class="anim-snow" cx="188" cy="2" r="3.0" fill="#bcd9f5" style="animation-duration:7.8s;animation-delay:1.18s"/><circle class="anim-snow" cx="48" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:4.2s;animation-delay:0.55s"/><circle class="anim-snow" cx="88" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:5.1s;animation-delay:4.92s"/><circle class="anim-snow" cx="128" cy="2" r="3.0" fill="#bcd9f5" style="animation-duration:6.0s;animation-delay:4.29s"/><circle class="anim-snow" cx="168" cy="2" r="1.6" fill="#bcd9f5" style="animation-duration:6.9s;animation-delay:3.66s"/><circle class="anim-snow" cx="208" cy="2" r="2.3" fill="#bcd9f5" style="animation-duration:7.8s;animation-delay:3.03s"/>
+<g><path d="M26 96 L40 58 L54 96z" fill="#2e7d5b"/><path d="M30 74 L40 46 L50 74z" fill="#359168"/><rect x="37" y="94" width="6" height="8" fill="#8a5a30"/><path d="M30 66 q10 6 20 0 M34 54 q6 4 12 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g>
+<g><path d="M172 98 L184 66 L196 98z" fill="#2e7d5b"/><path d="M176 80 L184 56 L192 80z" fill="#359168"/><rect x="181" y="96" width="6" height="7" fill="#8a5a30"/><path d="M177 74 q7 4 14 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></g>
+<ellipse cx="60" cy="104" rx="66" ry="9" fill="#ffffff"/><ellipse cx="168" cy="105" rx="62" ry="8" fill="#ffffff"/>
+<g stroke="#7a4a21" stroke-width="3.5" stroke-linecap="round"><line x1="88" y1="66" x2="64" y2="54"/><path d="M64 54 l-7-6 M64 54 l-9 1" fill="none"/></g>
+<g class="anim-snow-wave" stroke="#7a4a21" stroke-width="3.5" stroke-linecap="round"><line x1="132" y1="64" x2="154" y2="44"/><path d="M154 44 l2-10 M154 44 l9-5" fill="none"/></g>
+<circle cx="110" cy="82" r="24" fill="#ffffff" stroke="#b9cfe6" stroke-width="2.5"/>
+<circle cx="110" cy="52" r="17" fill="#ffffff" stroke="#b9cfe6" stroke-width="2.5"/>
+<circle cx="110" cy="30" r="12.5" fill="#ffffff" stroke="#b9cfe6" stroke-width="2.5"/>
+<g fill="#17243a"><circle cx="110" cy="72" r="2.4"/><circle cx="110" cy="82" r="2.4"/><circle cx="110" cy="92" r="2.4"/></g>
+<path d="M92 42 q18 8 36 0 l-2 9 q-16 6-32 0z" fill="#d92532"/>
+<g class="anim-scarf"><path d="M122 48 l14 4 -4 20 -11-3z" fill="#d92532"/><path d="M125 63 l10 3 M124 56 l11 3" stroke="#ffffff" stroke-width="2.5"/></g>
+<g><rect x="96" y="4" width="28" height="17" rx="2" fill="#17243a"/><rect x="90" y="19" width="40" height="5" rx="2.5" fill="#17243a"/><rect x="96" y="15" width="28" height="5" fill="#d92532"/></g>
+<circle cx="105" cy="29" r="1.9" fill="#17243a"/><circle cx="115" cy="29" r="1.9" fill="#17243a"/>
+<path d="M110 32 L126 35 L110 37z" fill="#e4572e"/>
+<path d="M104 39 q6 4 12 0" fill="none" stroke="#17243a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="99" cy="36" r="3" fill="#ffb3c1" opacity=".8"/><circle cx="121" cy="36" r="3" fill="#ffb3c1" opacity=".8"/>
+<g><rect x="140" y="82" width="34" height="15" rx="3" fill="#b07a45"/><text x="157" y="93" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">NYSE</text><line x1="157" y1="97" x2="157" y2="104" stroke="#8a5a30" stroke-width="4"/></g>
+</svg>
+<div class="us-snowman-caption">Winter on Wall Street ❄️</div>
+</div>
     <span class="clock-status" id="us-market-status"><span id="us-market-label">Market Closed</span><small id="us-countdown">--:--:--</small></span>
   </div>
   <div class="market-clock">
