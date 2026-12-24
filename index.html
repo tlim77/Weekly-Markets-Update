@@ -777,7 +777,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
       const regularClose=earlyClose?780:960;
       const afterHoursClose=earlyClose?1020:1200;
       schedule.textContent=earlyClose
-        ? 'Christmas Eve early close · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(regularClose,offsetDifference)+' SGT · After-hours '+formatSgMinute(regularClose,offsetDifference)+'–'+formatSgMinute(afterHoursClose,offsetDifference)+' · Overnight resumes '+formatSgMinute(1260,offsetDifference)
+        ? 'Christmas Eve early close · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(regularClose,offsetDifference)+' SGT · After-hours '+formatSgMinute(regularClose,offsetDifference)+'–'+formatSgMinute(afterHoursClose,offsetDifference)+' · Next regular session follows US holiday calendar'
         : '23/5 · Overnight '+formatSgMinute(1260,offsetDifference)+'–'+formatSgMinute(240,offsetDifference)+' SGT · Pre-market '+formatSgMinute(240,offsetDifference)+'–'+formatSgMinute(570,offsetDifference)+' · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(regularClose,offsetDifference)+' · After-hours '+formatSgMinute(regularClose,offsetDifference)+'–'+formatSgMinute(afterHoursClose,offsetDifference)+' · Pause '+formatSgMinute(afterHoursClose,offsetDifference)+'–'+formatSgMinute(1260,offsetDifference);
     }
   }
