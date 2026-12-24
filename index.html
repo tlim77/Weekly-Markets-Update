@@ -1010,12 +1010,15 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <script>
 (function(){
   var captions={wake:'Kopi first. ☕',preopen:'Market opening soon!',trading:'Market open — watching the charts.',lunch:'Lunch break. Chicken rice time.',afternoon:'Afternoon session — kopi helps.',evening:'Market closed. Evening jog!',tv:'Sofa time — watching the news.',sleep:'Time to sleep…',weekend:'Weekend mode. No charts today.',happy:'STI closed green today! 🎉',sad:'STI closed red today. 🌧️',flat:'STI closed flat today.',gym:'Market closed. Gym time! 💪',movie:'Market closed. Movie night! 🍿'};
+  var halfDays={'2026-02-16':1,'2026-12-24':1,'2026-12-31':1,'2027-02-05':1,'2027-12-24':1,'2027-12-31':1};
+  var captionOverride='';
   var holidays={'2026-01-01':1,'2026-02-17':1,'2026-02-18':1,'2026-03-21':1,'2026-05-01':1,'2026-05-27':1,'2026-06-01':1,'2026-08-10':1,'2026-11-09':1,'2026-12-25':1};
   function eveningScene(){
     var wd=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',weekday:'short'}).format(new Date());
     return {Mon:'evening',Tue:'gym',Wed:'movie',Thu:'evening',Fri:'gym'}[wd]||'evening';
   }
   function pick(){
+    captionOverride='';
     var override=new URLSearchParams(location.search).get('stickman');
     if(override&&captions[override])return override;
     var now=new Date();
@@ -1029,6 +1032,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(mins<510)return 'wake';
     if(mins<540)return 'preopen';
     if(mins<720)return 'trading';
+    if(halfDays[date]&&mins<1080){captionOverride='Half-day — market closed early!';return eveningScene();}
     if(mins<780)return 'lunch';
     if(mins<1020)return 'afternoon';
     if(mins<1080)return eveningScene();
@@ -1044,7 +1048,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   }
   function render(){
     var scene=pick();
-    if(scene!=='reaction'){show(scene);return;}
+    if(scene!=='reaction'){show(scene,captionOverride);return;}
     var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     fetch('data/market-scorecard.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(data){
       var days=(data.weekly_status&&data.weekly_status.singapore&&data.weekly_status.singapore.days)||[];
