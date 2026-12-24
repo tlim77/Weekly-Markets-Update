@@ -674,7 +674,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   const usHolidays=new Set(['2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
   const sgHolidays=new Set(['2026-01-01','2026-02-17','2026-02-18','2026-03-21','2026-04-03','2026-05-01','2026-05-27','2026-06-01','2026-08-10','2026-11-09','2026-12-25','2027-01-01','2027-02-08','2027-03-10','2027-03-26','2027-05-17','2027-05-20','2027-08-09','2027-10-28']);
   const sgEarlyCloses=new Set(['2026-02-16','2026-12-24','2026-12-31','2027-02-05','2027-12-24','2027-12-31']);
-  const usEarlyCloses=new Set(['2026-11-27','2026-12-24','2027-11-26','2027-12-24']);
+  const usEarlyCloses=new Set(['2026-11-27','2026-12-24','2027-11-26']);
   function addDays(dateString,days){
     const d=new Date(dateString+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);
     return d.toISOString().slice(0,10);
@@ -711,7 +711,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(businessToday&&minute>=240&&minute<1200){
       const regularClose=usEarlyCloses.has(u.date)?780:960;
       if(minute<570)return {open:true,label:'Pre-market'};
-      if(minute<regularClose)return {open:true,label:'Regular session'};
+      if(minute<regularClose)return {open:true,label:usEarlyCloses.has(u.date)?'Early close session':'Regular session'};
       return {open:true,label:'Post-market'};
     }
     if(minute>=1200&&minute<1260&&new Date(u.date+'T12:00:00Z').getUTCDay()>=1&&new Date(u.date+'T12:00:00Z').getUTCDay()<=4&&businessToday){
@@ -773,7 +773,12 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     const schedule=document.getElementById('us-clock-schedule');
     if(schedule){
       const offsetDifference=480-zoneOffsetMinutes(now,'America/New_York');
-      schedule.textContent='23/5 · Overnight '+formatSgMinute(1260,offsetDifference)+'–'+formatSgMinute(240,offsetDifference)+' SGT · Pre-market '+formatSgMinute(240,offsetDifference)+'–'+formatSgMinute(570,offsetDifference)+' · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(960,offsetDifference)+' · After-hours '+formatSgMinute(960,offsetDifference)+'–'+formatSgMinute(1200,offsetDifference)+' · Pause '+formatSgMinute(1200,offsetDifference)+'–'+formatSgMinute(1260,offsetDifference);
+      const earlyClose=usEarlyCloses.has(u.date);
+      const regularClose=earlyClose?780:960;
+      const afterHoursClose=earlyClose?1020:1200;
+      schedule.textContent=earlyClose
+        ? 'Christmas Eve early close · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(regularClose,offsetDifference)+' SGT · After-hours '+formatSgMinute(regularClose,offsetDifference)+'–'+formatSgMinute(afterHoursClose,offsetDifference)+' · Overnight resumes '+formatSgMinute(1260,offsetDifference)
+        : '23/5 · Overnight '+formatSgMinute(1260,offsetDifference)+'–'+formatSgMinute(240,offsetDifference)+' SGT · Pre-market '+formatSgMinute(240,offsetDifference)+'–'+formatSgMinute(570,offsetDifference)+' · Regular '+formatSgMinute(570,offsetDifference)+'–'+formatSgMinute(regularClose,offsetDifference)+' · After-hours '+formatSgMinute(regularClose,offsetDifference)+'–'+formatSgMinute(afterHoursClose,offsetDifference)+' · Pause '+formatSgMinute(afterHoursClose,offsetDifference)+'–'+formatSgMinute(1260,offsetDifference);
     }
   }
   // The opening bell is enabled by default. Browsers may block autoplay until
