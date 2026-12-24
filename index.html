@@ -708,7 +708,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     const minute=u.minute,businessToday=isUsBusinessDate(u.date);
     if(minute<240&&businessToday)return {open:true,label:'Overnight session'};
     if(minute>=1260&&isUsBusinessDate(addDays(u.date,1)))return {open:true,label:'Overnight session'};
-    if(businessToday&&minute>=240&&minute<1200){
+    if(businessToday&&minute>=240&&minute<(usEarlyCloses.has(u.date)?1020:1200)){
       const regularClose=usEarlyCloses.has(u.date)?780:960;
       if(minute<570)return {open:true,label:'Pre-market'};
       if(minute<regularClose)return {open:true,label:usEarlyCloses.has(u.date)?'Early close session':'Regular session'};
@@ -748,6 +748,25 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     const m=Math.floor(seconds/60),sec=seconds%60;
     el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+' '+(customCountdown|| (isOpen?'to close':'to open'));
   }
+  function showUsCountdown(now,u,session){
+    const earlyClose=usEarlyCloses.has(u.date);
+    const regularClose=earlyClose?780:960;
+    if(isUsBusinessDate(u.date)&&u.minute<regularClose){
+      const start=Math.floor(now.getTime()/60000)*60000+60000;
+      let target=start;
+      for(let i=0;i<24*60;i++){
+        const candidate=new Date(start+i*60000),p=localParts(candidate,'America/New_York');
+        if(p.date===u.date&&p.minute>=regularClose){target=candidate.getTime();break;}
+      }
+      let seconds=Math.max(0,Math.floor((target-now.getTime())/1000));
+      const h=Math.floor(seconds/3600);seconds%=3600;
+      const m=Math.floor(seconds/60),sec=seconds%60;
+      const el=document.getElementById('us-countdown');
+      if(el)el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+' to regular close';
+    }else{
+      showCountdown('us',now,session.open,session.label==='Post-market'?'to after-hours close':undefined);
+    }
+  }
   function tick(){
     const now=new Date();
     const u=localParts(now,'America/New_York'),g=localParts(now,'Asia/Singapore');
@@ -768,7 +787,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     }
     const sgIndicator=document.getElementById('sg-session-indicator');
     if(sgIndicator)sgIndicator.textContent=sgState.open?'📈':sgState.label==='Market Break'?'☕':'🔴';
-    showCountdown('us',now,usSession.open);
+    showUsCountdown(now,u,usSession);
     showCountdown('sg',now,sgState.open,sgState.countdown);
     const schedule=document.getElementById('us-clock-schedule');
     if(schedule){
