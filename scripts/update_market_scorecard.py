@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "market-scorecard.json"
 STI_FILE = ROOT / "data" / "sti-constituents.json"
 STI_CLOSES_FILE = ROOT / "data" / "sti-closes.json"
+SP500_CLOSES_FILE = ROOT / "data" / "sp500-closes.json"
 SP500_URL = (
     "https://raw.githubusercontent.com/datasets/"
     "s-and-p-500-companies-financials/main/data/constituents.csv"
@@ -100,7 +101,7 @@ def latest_on_or_before(series: pd.Series, as_of: pd.Timestamp) -> pd.Series:
 
 
 
-def load_sti_close_cache() -> dict[str, float]:
+def load_close_cache(path: Path = STI_CLOSES_FILE) -> dict[str, float]:
     """Verified STI closes recorded by previous scorecard runs.
 
     Yahoo occasionally omits an interior STI session from its daily history
@@ -110,32 +111,33 @@ def load_sti_close_cache() -> dict[str, float]:
     so filling from it never invents data.
     """
     try:
-        payload = json.loads(STI_CLOSES_FILE.read_text(encoding="utf-8"))
+        payload = json.loads(path.read_text(encoding="utf-8"))
         return {str(day): float(close) for day, close in payload.get("closes", {}).items()}
     except Exception:
         return {}
 
 
-def record_sti_close(day: pd.Timestamp, close: float) -> None:
-    """Persist today's verified STI close for future weekly-bar fallback."""
-    closes = load_sti_close_cache()
+def record_close(day: pd.Timestamp, close: float, path: Path, label: str) -> None:
+    """Persist today's verified index close for future weekly-bar fallback."""
+    closes = load_close_cache(path)
     closes[day.strftime("%Y-%m-%d")] = round(float(close), 2)
     payload = {
-        "note": "Verified STI closes recorded by the scorecard job each run. "
+        "note": f"Verified {label} closes recorded by the scorecard job each run. "
                 "Used only to fill a session Yahoo omits from its daily history; never estimated.",
         "closes": dict(sorted(closes.items())),
     }
-    STI_CLOSES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def fill_sti_cache_gaps(prices: pd.Series, through: pd.Timestamp) -> pd.Series:
+def fill_cache_gaps(prices: pd.Series, through: pd.Timestamp,
+                    path: Path = STI_CLOSES_FILE, label: str = "STI") -> pd.Series:
     """Fill sessions Yahoo omitted using previously published verified closes."""
     filled = prices.copy()
-    for day_text, close in load_sti_close_cache().items():
+    for day_text, close in load_close_cache(path).items():
         stamp = pd.Timestamp(day_text)
         if stamp <= through and stamp not in filled.index:
             filled.loc[stamp] = close
-            print(f"Filled missing STI close for {day_text} from verified-close cache")
+            print(f"Filled missing {label} close for {day_text} from verified-close cache")
     return filled.sort_index()
 
 
@@ -154,7 +156,9 @@ def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     days = []
     prices = index_series.dropna().sort_index().copy()
     if calendar_name == "XSES":
-        prices = fill_sti_cache_gaps(prices, pd.Timestamp(friday))
+        prices = fill_cache_gaps(prices, pd.Timestamp(friday), STI_CLOSES_FILE, "STI")
+    elif calendar_name == "XNYS":
+        prices = fill_cache_gaps(prices, pd.Timestamp(friday), SP500_CLOSES_FILE, "S&P 500")
     # Calculate each day's move against the immediately preceding exchange
     # session, never merely the previous row returned by the data provider.
     # Yahoo occasionally omits an interior STI row; using the prior available
@@ -374,6 +378,9 @@ def build_us() -> tuple[dict, str]:
     index, index_source = select_us_index_series(prices, expected_session)
     as_of = expected_session
     index = latest_on_or_before(index, as_of)
+    index = fill_cache_gaps(index, as_of, SP500_CLOSES_FILE, "S&P 500")
+    if "SPY" not in index_source:
+        record_close(as_of, float(index.loc[as_of]), SP500_CLOSES_FILE, "S&P 500")
     trend, trend_detail = trend_score(index)
     pct_above, above, covered = breadth(prices, symbols, as_of, 0.80)
     sector_above = 0
@@ -573,8 +580,8 @@ def build_singapore() -> tuple[dict, str]:
         )
     as_of = expected_session
     index = latest_on_or_before(index, as_of)
-    index = fill_sti_cache_gaps(index, as_of)
-    record_sti_close(as_of, float(index.loc[as_of]))
+    index = fill_cache_gaps(index, as_of, STI_CLOSES_FILE, "STI")
+    record_close(as_of, float(index.loc[as_of]), STI_CLOSES_FILE, "STI")
     trend, trend_detail = trend_score(index)
     pct_above, above, covered = breadth(prices, symbols, as_of, 0.75)
     momentum_pct, momentum_component = momentum_score(index)

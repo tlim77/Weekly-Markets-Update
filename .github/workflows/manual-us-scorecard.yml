@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market-scorecard.json
+          git add data/market-scorecard.json data/sp500-closes.json
           if git diff --cached --quiet; then
             echo "No US scorecard changes to publish."
           else
