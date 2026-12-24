@@ -251,7 +251,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     <span class="clock-status" id="us-market-status"><span id="us-market-label">Market Closed</span><small id="us-countdown">--:--:--</small></span>
   </div>
   <div class="market-clock">
-    <div class="clock-main"><div class="clock-market">🇸🇬 Singapore Market</div><div><span class="clock-time" id="sg-clock">--:--:--</span><span class="clock-zone">SGT</span><span class="sg-session-indicator" id="sg-session-indicator" aria-hidden="true">🔴</span></div></div>
+    <div class="clock-main"><div class="clock-market">🇸🇬 Singapore Market</div><div><span class="clock-time" id="sg-clock">--:--:--</span><span class="clock-zone">SGT</span><span class="sg-session-indicator" id="sg-session-indicator" aria-hidden="true">🔴</span></div>
+<div class="clock-schedule" id="sg-clock-schedule">Trading 9am–12pm · Lunch 12pm–1pm · Trading 1pm–5pm</div></div>
 <div class="sg-stickman" id="sg-stickman" role="img" aria-label="Animated stickman showing what he is doing at this time of day">
 <svg viewBox="0 0 220 110" aria-hidden="true" focusable="false">
 <g class="stick-scene" data-scene="wake"><line x1="8" y1="99" x2="212" y2="99" stroke="#dbe4f0" stroke-width="3" stroke-linecap="round"/><g class="anim-spin-slow"><circle cx="192" cy="24" r="10" fill="#f4b52d" stroke="#d99019" stroke-width="2.5"/><g stroke="#f4b52d" stroke-width="3" stroke-linecap="round"><line x1="192" y1="6" x2="192" y2="11"/><line x1="192" y1="37" x2="192" y2="42"/><line x1="174" y1="24" x2="179" y2="24"/><line x1="205" y1="24" x2="210" y2="24"/><line x1="179" y1="11" x2="183" y2="15"/><line x1="201" y1="33" x2="205" y2="37"/><line x1="205" y1="11" x2="201" y2="15"/><line x1="183" y1="33" x2="179" y2="37"/></g></g>
@@ -634,7 +635,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   const sgTime=new Intl.DateTimeFormat('en-SG',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
   const parts=(fmt,date)=>Object.fromEntries(fmt.formatToParts(date).map(p=>[p.type,p.value]));
   const usHolidays=new Set(['2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
-  const sgHolidays=new Set(['2026-01-01','2026-02-17','2026-02-18','2026-03-21','2026-05-01','2026-05-27','2026-06-01','2026-08-10','2026-11-09','2026-12-25']);
+  const sgHolidays=new Set(['2026-01-01','2026-02-17','2026-02-18','2026-03-21','2026-04-03','2026-05-01','2026-05-27','2026-06-01','2026-08-10','2026-11-09','2026-12-25','2027-01-01','2027-02-08','2027-03-10','2027-03-26','2027-05-17','2027-05-20','2027-08-09','2027-10-28']);
+  const sgEarlyCloses=new Set(['2026-02-16','2026-12-24','2026-12-31','2027-02-05','2027-12-24','2027-12-31']);
   const usEarlyCloses=new Set(['2026-11-27','2026-12-24','2027-11-26','2027-12-24']);
   function addDays(dateString,days){
     const d=new Date(dateString+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);
@@ -682,9 +684,10 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
   }
   function getSgState(g){
     if(!weekday(g)||sgHolidays.has(g.date))return {open:false,label:'Market Closed',countdown:'to open'};
-    if(g.minute>=540&&g.minute<720)return {open:true,label:'Market Open',countdown:'to break'};
-    if(g.minute>=720&&g.minute<780)return {open:false,label:'Market Break',countdown:'to open'};
-    if(g.minute>=780&&g.minute<1020)return {open:true,label:'Market Open',countdown:'to close'};
+    const halfDay=sgEarlyCloses.has(g.date);
+    if(g.minute>=540&&g.minute<720)return {open:true,label:halfDay?'Half-day trading':'Market Open',countdown:'to close'};
+    if(!halfDay&&g.minute>=720&&g.minute<780)return {open:false,label:'Market Break',countdown:'to open'};
+    if(!halfDay&&g.minute>=780&&g.minute<1020)return {open:true,label:'Market Open',countdown:'to close'};
     return {open:false,label:'Market Closed',countdown:'to open'};
   }
   const countdownTargets={};
@@ -715,17 +718,19 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     if(ut)ut.textContent=usTime.format(now);
     if(uz)uz.textContent=parts(usZone,now).timeZoneName;
     if(st)st.textContent=sgTime.format(now);
+    const sgSchedule=document.getElementById('sg-clock-schedule');
+    if(sgSchedule)sgSchedule.textContent=sgEarlyCloses.has(g.date)?'Half-day session · Trading 9am–12pm · Final close 12:16pm':'Trading 9am–12pm · Lunch 12pm–1pm · Trading 1pm–5pm';
     const usSession=getUsSession(u),sgState=getSgState(g);
     setStatus('us-market-status',usSession.open,usSession.label);
     setStatus('sg-market-status',sgState.open,sgState.label);
     const sgCard=document.getElementById('sg-clock')?.closest('.market-clock');
     if(sgCard){
-      sgCard.classList.toggle('is-open',sgState.label==='Market Open');
+      sgCard.classList.toggle('is-open',sgState.open);
       sgCard.classList.toggle('is-break',sgState.label==='Market Break');
       sgCard.classList.toggle('is-closed',sgState.label==='Market Closed');
     }
     const sgIndicator=document.getElementById('sg-session-indicator');
-    if(sgIndicator)sgIndicator.textContent=sgState.label==='Market Open'?'📈':sgState.label==='Market Break'?'☕':'🔴';
+    if(sgIndicator)sgIndicator.textContent=sgState.open?'📈':sgState.label==='Market Break'?'☕':'🔴';
     showCountdown('us',now,usSession.open);
     showCountdown('sg',now,sgState.open,sgState.countdown);
     const schedule=document.getElementById('us-clock-schedule');
