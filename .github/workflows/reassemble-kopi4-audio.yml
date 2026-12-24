@@ -1,0 +1,25 @@
+name: Reassemble Kopi Chat Episode 4 audio
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "assets/Kopi Chat/kopi4-audio.part*"
+permissions:
+  contents: write
+jobs:
+  reassemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts into MP3
+        run: |
+          if [ "$(ls "assets/Kopi Chat"/kopi4-audio.part* | wc -l)" -lt 6 ]; then echo "parts incomplete"; exit 0; fi
+          cat "assets/Kopi Chat"/kopi4-audio.part* > "assets/Kopi Chat/Ep 4 S9-to-jb-rm9-back-kopi-chat-podcast-episode.mp3"
+          ls -l "assets/Kopi Chat/Ep 4 S9-to-jb-rm9-back-kopi-chat-podcast-episode.mp3"
+          rm "assets/Kopi Chat"/kopi4-audio.part*
+          rm .github/workflows/reassemble-kopi4-audio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Kopi Chat Episode 4 audio (reassembled from parts)"
+          git push
