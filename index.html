@@ -1060,7 +1060,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     var date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
     var offDay=['Sat','Sun'].indexOf(get('weekday'))>=0||holidays[date];
     if(mins>=1320||mins<360)return 'sleep';
-    if(offDay)return mins<510?'wake':(mins<1140?'weekend':'tv');
+    if(offDay){if(holidays[date]&&mins>=510&&mins<1140)captionOverride='Public holiday. No charts today. 🎄';return mins<510?'wake':(mins<1140?'weekend':'tv');}
     if(mins<510)return 'wake';
     if(mins<540)return 'preopen';
     if(mins<720)return 'trading';
