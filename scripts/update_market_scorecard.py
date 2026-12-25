@@ -299,27 +299,50 @@ def vix_label(value: float) -> str:
 
 def singapore_volatility(index_series: pd.Series) -> tuple[str, dict]:
     returns = index_series.pct_change().dropna()
-    rolling = returns.rolling(20).std() * math.sqrt(252) * 100
-    valid = rolling.dropna()
-    if len(valid) < 252:
-        raise RuntimeError("Insufficient STI history for volatility thresholds")
-    current = float(valid.iloc[-1])
-    history = valid.tail(1260)
-    p25, p75, p90 = [float(history.quantile(q)) for q in (0.25, 0.75, 0.90)]
-    if current < p25:
-        label = "Calm"
-    elif current < p75:
-        label = "Normal"
-    elif current < p90:
-        label = "Elevated"
-    else:
-        label = "High Stress"
-    return f"{label} · {current:.1f}% annualised", {
-        "realised_20d_annualised_pct": round(current, 2),
-        "thresholds_pct": {"calm_below": round(p25, 2),
-                           "normal_below": round(p75, 2),
-                           "elevated_below": round(p90, 2)},
-        "threshold_method": "Rolling 20-day annualised realised volatility; trailing five-year 25th, 75th and 90th percentiles."
+
+    def measure(window: int) -> tuple[float, str, dict]:
+        # Each horizon is compared with its own historical distribution. In
+        # particular, 5-day volatility must not be classified against 20-day
+        # thresholds because the two rolling measures have different scales.
+        rolling = returns.rolling(window).std() * math.sqrt(252) * 100
+        valid = rolling.dropna()
+        if len(valid) < 252:
+            raise RuntimeError(
+                f"Insufficient STI history for {window}-day volatility thresholds"
+            )
+        current = float(valid.iloc[-1])
+        history = valid.tail(1260)
+        p25, p75, p90 = [
+            float(history.quantile(q)) for q in (0.25, 0.75, 0.90)
+        ]
+        if current < p25:
+            label = "Calm"
+        elif current < p75:
+            label = "Normal"
+        elif current < p90:
+            label = "Elevated"
+        else:
+            label = "High Stress"
+        thresholds = {
+            "calm_below": round(p25, 2),
+            "normal_below": round(p75, 2),
+            "elevated_below": round(p90, 2),
+        }
+        return current, label, thresholds
+
+    current_20d, label_20d, thresholds_20d = measure(20)
+    current_5d, label_5d, thresholds_5d = measure(5)
+    return f"{label_20d} · {current_20d:.1f}% annualised", {
+        "realised_20d_annualised_pct": round(current_20d, 2),
+        "thresholds_pct": thresholds_20d,
+        "realised_5d_annualised_pct": round(current_5d, 2),
+        "volatility_5d_label": label_5d,
+        "thresholds_5d_pct": thresholds_5d,
+        "threshold_method": (
+            "Separate rolling 20-day and 5-day annualised realised volatility "
+            "measures, each classified against its own trailing five-year "
+            "25th, 75th and 90th percentile thresholds."
+        )
     }
 
 
