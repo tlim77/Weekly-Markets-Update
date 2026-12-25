@@ -631,7 +631,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     };
     setMarketState('us-market-state',data.us?.market_state);set('us-market-note',data.us?.summary);
     setMarketState('sg-market-state',data.singapore?.market_state);set('sg-market-note',data.singapore?.summary);
-    set('us-vol-state',data.us?.volatility);set('sg-vol-state',data.singapore?.volatility);
+    set('us-vol-state',data.us?.volatility);const sgVol=data.singapore?.volatility;set('sg-vol-state',sgVol?(sgVol.endsWith('(20-day)')?sgVol:sgVol+' (20-day)'):sgVol);
     const sgIndicators=data.singapore?.indicators||{};
     if(typeof sgIndicators.realised_5d_annualised_pct==='number'&&sgIndicators.volatility_5d_label){
       set('sg-vol-short',sgIndicators.volatility_5d_label+' · '+sgIndicators.realised_5d_annualised_pct.toFixed(1)+'% annualised (5-day)');
