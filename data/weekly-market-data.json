@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "week_ending": "2026-12-25",
-  "prepared_at": "2026-12-26T01:47:38Z",
+  "prepared_at": "2026-12-26T02:14:44Z",
   "price_source": "Yahoo Finance historical daily close; unadjusted Close field",
   "holiday_rule": "For each instrument independently, use its latest actual trading-session close on or before the calendar Friday. A Friday market holiday therefore uses Thursday (or the preceding available session).",
   "baseline_rule": "Previous available session; latest available close on or before the preceding Friday; and latest available close on or before 31 December of the prior year.",
