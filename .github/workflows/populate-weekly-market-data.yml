@@ -1,6 +1,12 @@
 name: Populate canonical weekly market data
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/populate_weekly_market_data.py"
+      - "scripts/validate_weekly_market_data.py"
+      - ".github/workflows/populate-weekly-market-data.yml"
   schedule:
     # Saturday 08:30 Singapore time (00:30 UTC), after Friday's US close.
     - cron: "30 0 * * 6"
