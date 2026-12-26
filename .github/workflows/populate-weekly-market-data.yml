@@ -56,7 +56,7 @@ jobs:
 
       - name: Commit verified dataset
         run: |
-          if git diff --quiet -- data/weekly-market-data.json; then
+          if git ls-files --error-unmatch data/weekly-market-data.json >/dev/null 2>&1 && git diff --quiet -- data/weekly-market-data.json; then
             echo "Canonical weekly dataset is already current."
             exit 0
           fi
