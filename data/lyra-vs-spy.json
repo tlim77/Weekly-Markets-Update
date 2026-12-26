@@ -1,0 +1,42 @@
+{
+  "season": {
+    "start": "2026-12-28",
+    "end": "2027-12-28",
+    "startingCapital": 10000,
+    "benchmark": "SPY buy-and-hold from 2026-12-28 market open (9:30am ET / 10:30pm SGT, regular trading hours)",
+    "kickoffPublishedDate": "2026-12-26",
+    "startTime": "2026-12-28 09:30 ET (22:30 SGT)"
+  },
+  "snapshots": [
+    {
+      "date": "2026-12-24",
+      "nav": 10000,
+      "cash": 10000,
+      "invested": 0,
+      "benchmarkNav": null,
+      "note": "Pre-start reference snapshot"
+    }
+  ],
+  "scoreboard": {
+    "nav": 10000,
+    "returnPct": 0,
+    "benchmarkReturnPct": null,
+    "excessPp": null,
+    "cashPct": 100,
+    "asOf": "2026-12-26"
+  },
+  "trades": [],
+  "holdings": [],
+  "pendingLimits": {
+    "count": 9,
+    "amount": 3700,
+    "namesWithheldUntilFilled": true
+  },
+  "weeklyUpdates": [
+    {
+      "title": "Week 0 \u2014 the challenge is set",
+      "body": "Kickoff entry as published on the page.",
+      "publishedDate": "2026-12-26"
+    }
+  ]
+}
