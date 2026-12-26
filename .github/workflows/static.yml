@@ -18,6 +18,7 @@ on:
       - "Update US market conditions scorecard"
       - "Refresh Singapore news highlights"
       - "Refresh US news highlights"
+      - "Populate canonical weekly market data"
     types: [completed]
     branches: ["main"]
 
