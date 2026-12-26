@@ -1,0 +1,36 @@
+name: Preset report banner image
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "reports/**.html"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: report-og-image
+  cancel-in-progress: false
+
+jobs:
+  ensure-og-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Inject preset og:image into report pages missing it
+        run: python3 scripts/ensure_report_og.py
+      - name: Publish patched report pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          if git diff --cached --quiet; then
+            echo "All report pages already carry the preset banner image."
+          else
+            git commit -m "Preset banner og:image on new report page"
+            git pull --rebase origin main
+            git push
+          fi
