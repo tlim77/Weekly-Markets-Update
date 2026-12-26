@@ -98,6 +98,42 @@ def main():
             fail("each macro observation needs name, value, unit, as_of and source_urls")
         if not all(isinstance(u, str) and u.startswith("https://") for u in observation["source_urls"]):
             fail(f"{observation.get('name')}: macro source URLs must use HTTPS")
+    # Keep the live dashboard sector panel numerically identical to this
+    # canonical weekly dataset. This catches stale or independently-calculated
+    # dashboard JSON before either a weekly commit or Pages deployment.
+    dashboard_path = Path("data/sector-performance.json")
+    if dashboard_path.exists():
+        try:
+            dashboard = json.loads(dashboard_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            fail(f"cannot parse {dashboard_path}: {exc}")
+        sector_items = [item for item in instruments if item.get("kind") == "sector"]
+        expected_dashboard = {item["symbol"]: item for item in sector_items}
+        dashboard_items = dashboard.get("sectors")
+        if not isinstance(dashboard_items, list):
+            fail("dashboard sector data must contain a sectors array")
+        dashboard_by_ticker = {item.get("ticker"): item for item in dashboard_items}
+        if set(dashboard_by_ticker) != EXPECTED_SECTORS:
+            fail("dashboard sector ETF list must contain exactly the 11 canonical sector ETFs")
+        expected_baselines = {item["prior_week_session_date"] for item in sector_items}
+        expected_latest = {item["observation_date"] for item in sector_items}
+        if len(expected_baselines) != 1 or len(expected_latest) != 1:
+            fail("canonical sector ETFs do not share common baseline/latest dates")
+        if dashboard.get("baseline_date") != next(iter(expected_baselines)):
+            fail("dashboard baseline_date does not match the canonical prior-week session")
+        if dashboard.get("latest_close_date") != next(iter(expected_latest)):
+            fail("dashboard latest_close_date does not match the canonical observation session")
+        if dashboard.get("status") != "verified":
+            fail("dashboard sector data status must be verified")
+        for ticker, canonical in expected_dashboard.items():
+            item = dashboard_by_ticker[ticker]
+            actual = item.get("change_pct")
+            expected = canonical["weekly_change_pct"]
+            if not isinstance(actual, (int, float)) or not math.isfinite(actual):
+                fail(f"dashboard {ticker}: missing/non-numeric weekly return")
+            if abs(actual - expected) > 0.01:
+                fail(f"dashboard {ticker}: {actual:.4f}% conflicts with canonical weekly return {expected:.4f}%")
+
     if len(instruments) != 16:
         fail(f"exactly 16 instruments are required; found {len(instruments)}")
     print(f"Weekly data validation passed for week ending {week_ending}: {len(seen_indexes)} indices, {len(seen_sectors)} sector ETFs, {len(macro)} macro observations.")
