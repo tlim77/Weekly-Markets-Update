@@ -62,8 +62,12 @@ def main():
             year_end_session = date.fromisoformat(item["year_end_session_date"])
         except Exception as exc:
             fail(f"{ident}: observation/baseline session dates missing or invalid: {exc}")
-        if observed > week_ending or previous_session >= observed or prior_week_session >= observed or year_end_session >= observed:
-            fail(f"{ident}: session dates are out of order or later than the report week; holiday sessions must be explicitly dated")
+        prior_week_cutoff = week_ending - __import__("datetime").timedelta(days=7)
+        year_end_cutoff = date(week_ending.year - 1, 12, 31)
+        if observed > week_ending or previous_session >= observed or prior_week_session > prior_week_cutoff or year_end_session > year_end_cutoff:
+            fail(f"{ident}: observation or baseline dates violate the reporting-week / holiday fallback rules")
+        if not item.get("ticker") or item.get("provider") != "Yahoo Finance":
+            fail(f"{ident}: ticker and Yahoo Finance provider provenance are required")
         urls = item.get("source_urls")
         if not isinstance(urls, list) or not urls or not all(isinstance(u, str) and u.startswith("https://") for u in urls):
             fail(f"{ident}: at least one HTTPS source URL is required")
@@ -83,8 +87,8 @@ def main():
 
     missing_indexes = EXPECTED_INDEXES - seen_indexes
     missing_sectors = EXPECTED_SECTORS - seen_sectors
-    if missing_indexes:
-        fail("missing benchmark indices: " + ", ".join(sorted(missing_indexes)))
+    if missing_indexes or seen_indexes != EXPECTED_INDEXES:
+        fail("benchmark index list must contain exactly the five required indices; missing=" + ", ".join(sorted(missing_indexes)) + ", unexpected=" + ", ".join(sorted(seen_indexes - EXPECTED_INDEXES)))
     if missing_sectors or seen_sectors != EXPECTED_SECTORS:
         fail("sector ETF list must contain exactly the 11 S&P sectors; missing=" + ", ".join(sorted(missing_sectors)) + ", unexpected=" + ", ".join(sorted(seen_sectors - EXPECTED_SECTORS)))
 
@@ -94,6 +98,8 @@ def main():
             fail("each macro observation needs name, value, unit, as_of and source_urls")
         if not all(isinstance(u, str) and u.startswith("https://") for u in observation["source_urls"]):
             fail(f"{observation.get('name')}: macro source URLs must use HTTPS")
+    if len(instruments) != 16:
+        fail(f"exactly 16 instruments are required; found {len(instruments)}")
     print(f"Weekly data validation passed for week ending {week_ending}: {len(seen_indexes)} indices, {len(seen_sectors)} sector ETFs, {len(macro)} macro observations.")
 
 if __name__ == "__main__":
