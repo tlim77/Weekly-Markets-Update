@@ -77,7 +77,7 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
 </div>
 <section class="card">
 <h2>S&P 500 sector performance · Week to date</h2>
-<div class="sub" id="sector-baseline">Compared with the previous week's final trading-day close · daily update after US market close</div>
+<div class="sub" id="sector-baseline">Compared with the previous week's final trading-day close · regular trading hours closing prices only</div>
 <div id="sector-performance" class="sector-bars" aria-live="polite"><p class="sector-empty">Sector figures are awaiting the first verified daily data update. All 11 sectors will appear here.</p></div>
 <div class="tv-copyright" id="sector-updated">Data will be updated from a verified closing-price source. Figures are not live intraday.</div>
 </section>
@@ -107,10 +107,10 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
     if(!response.ok) throw new Error('Sector data unavailable');
     const data=await response.json();
     if(data.baseline_date){
-      baseline.textContent='Compared with '+data.baseline_date+' closing price';
+      baseline.textContent='Compared with '+data.baseline_date+' regular-session closing price';
     }
     if(data.updated_at){
-      updated.textContent='Last updated: '+data.updated_at+' · Closing prices only; not live intraday data.';
+      updated.textContent='Last updated: '+data.updated_at+' · Regular trading hours closing prices only; no pre-market or after-hours prices.';
     }
     const sectors=data.sectors||[];
     if(!sectors.length){

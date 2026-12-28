@@ -45,6 +45,7 @@ def close_rows(ticker: str, start: date, end_exclusive: date):
         end=end_exclusive.isoformat(),
         interval="1d",
         auto_adjust=False,
+        prepost=False,  # regular trading hours only; no pre/post-market
         actions=False,
     )
     rows = []
