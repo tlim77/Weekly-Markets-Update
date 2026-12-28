@@ -1,55 +1,55 @@
 {
   "region": "US",
-  "updated_at": "2026-12-25T22:58:46.383303+00:00",
-  "updated_at_sgt": "26 Dec 2026, 06:58 AM SGT",
+  "updated_at": "2026-12-28T22:59:48.701143+00:00",
+  "updated_at_sgt": "29 Dec 2026, 06:59 AM SGT",
   "items": [
     {
       "region": "US",
       "category": "US",
-      "title": "Faith leaders warn AI personhood would harm society",
-      "url": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
+      "title": "Trump invokes the Monroe Doctrine to justify attacking Cuba. Here's its history",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine",
       "source": "NPR",
-      "published_at": "2026-12-25T22:23:20+00:00"
+      "published_at": "2026-12-28T19:34:09+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
-      "url": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
+      "title": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
       "source": "NPR",
-      "published_at": "2026-12-25T18:50:32+00:00"
+      "published_at": "2026-12-28T19:30:58+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Gravity isn't enough. The spotted lanternfly's waste disposal system needs a catapult",
-      "url": "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult",
+      "title": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
+      "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
       "source": "NPR",
-      "published_at": "2026-12-25T17:33:44+00:00"
+      "published_at": "2026-12-28T16:42:44+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
-      "url": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+      "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
       "source": "NPR",
-      "published_at": "2026-12-25T12:21:37+00:00"
+      "published_at": "2026-12-28T15:00:24+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "How AI companies can avoid paying their fair share",
-      "url": "https://www.npr.org/sections/planet-money/2026/12/25/nx-s1-6090043/how-ai-companies-can-avoid-paying-their-fair-share",
+      "title": "U.S. launched strike on Cuba. And, Megaspeed charged for alleged illegal chip transfers",
+      "url": "https://www.npr.org/2026/12/28/g-s1-161274/up-first-newsletter-trump-cuba-strikes-megaspeed-nvidia-eisenkot-israel",
       "source": "NPR",
-      "published_at": "2026-12-25T12:00:00+00:00"
+      "published_at": "2026-12-28T12:24:34+00:00"
     },
     {
       "region": "US",
       "category": "US",
-      "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
-      "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
+      "title": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips",
       "source": "NPR",
-      "published_at": "2026-12-25T10:56:42+00:00"
+      "published_at": "2026-12-28T11:48:20+00:00"
     }
   ],
   "sources": [
