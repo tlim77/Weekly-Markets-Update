@@ -677,6 +677,29 @@ def build_singapore() -> tuple[dict, str]:
     }, as_of.strftime("%Y-%m-%d")
 
 
+def blank_weekly_status(calendar_name: str) -> dict:
+    """New Singapore-calendar week with all bars reset (pending/holiday).
+
+    Lets the Monday Singapore run reset the US 'week at a glance' bars too,
+    instead of showing last week's US bars until Tuesday's US run.
+    """
+    today = pd.Timestamp.now(tz="Asia/Singapore").date()
+    monday = today - timedelta(days=today.weekday())
+    friday = monday + timedelta(days=4)
+    calendar = xcals.get_calendar(calendar_name)
+    range_end = min(friday, calendar.last_session.date())
+    session_dates = {
+        session.date()
+        for session in calendar.sessions_in_range(monday.isoformat(), range_end.isoformat())
+    }
+    days = []
+    for offset, label in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri"]):
+        day = monday + timedelta(days=offset)
+        status = "pending" if day in session_dates else "holiday"
+        days.append({"day": label, "date": day.isoformat(), "status": status})
+    return {"week_start": monday.isoformat(), "days": days}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update US and/or Singapore market scorecards.")
     parser.add_argument("--market", choices=("both", "us", "singapore"), default="both")
@@ -722,6 +745,14 @@ def main() -> None:
             print(f"{key} scorecard not updated; retaining previous valid block: {exc}", file=sys.stderr)
     if not successful:
         raise RuntimeError("Neither market block passed validation; no scorecard update written.")
+    # Reset the other market's weekly bars when a new Singapore-calendar
+    # week has started (e.g. Monday's SG run clears last week's US bars).
+    today_sgt = pd.Timestamp.now(tz="Asia/Singapore").date()
+    current_monday = (today_sgt - timedelta(days=today_sgt.weekday())).isoformat()
+    for key, calendar_name in (("us", "XNYS"), ("singapore", "XSES")):
+        if key not in successful and data.get("weekly_status", {}).get(key, {}).get("week_start") != current_monday:
+            data["weekly_status"][key] = blank_weekly_status(calendar_name)
+            print(f"{key} weekly bars reset for week of {current_monday}")
     data["status"] = "verified" if len(successful) == 2 else "partial"
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Updated scorecard JSON: {', '.join(successful)}")
