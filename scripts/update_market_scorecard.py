@@ -534,6 +534,34 @@ def fetch_yahoo_sti_direct(target_date: pd.Timestamp) -> tuple[pd.Timestamp, flo
     return matching[-1]
 
 
+def fetch_sgx_sti_close(target_date: pd.Timestamp) -> tuple[pd.Timestamp, float]:
+    """Fetch the official STI close from SGX when Yahoo is late.
+
+    Only accepts the SGX indices feed entry whose trading date is exactly
+    the expected completed session; never an intraday or stale value.
+    """
+    req = Request(
+        "https://api.sgx.com/indices/v1.0",
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
+    )
+    with urlopen(req, timeout=25) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    for item in payload.get("data", []):
+        if item.get("pid") != ".STI":
+            continue
+        trading_date = str(item.get("trading_time", ""))[:8]
+        if trading_date != target_date.strftime("%Y%m%d"):
+            raise RuntimeError(
+                f"SGX STI trading date {trading_date or 'missing'} "
+                f"is not {target_date.date()}"
+            )
+        close = float(item.get("lp") or 0)
+        if not math.isfinite(close) or close <= 0:
+            raise RuntimeError("SGX STI close missing or invalid")
+        return target_date.normalize(), close
+    raise RuntimeError("SGX indices feed has no STI entry")
+
+
 def latest_completed_session(
     calendar_name: str,
     timezone_name: str = "Asia/Singapore",
@@ -580,21 +608,30 @@ def build_singapore() -> tuple[dict, str]:
                 raise RuntimeError(f"Yahoo returned {direct_date.date()} instead of {expected_session.date()}")
             source = "direct Yahoo endpoint"
         except Exception as yahoo_error:
-            # One-off verified fallbacks for delayed Yahoo STI publication.
-            # 25 Nov: FT historical prices and SGX both reported 4,930.83.
-            # 9 Dec: official SGX closing value was 4,906.18.
-            verified_sti_closes = {
-                "2026-11-25": (4930.83, "FT/SGX verified historical close"),
-                "2026-12-09": (4906.18, "SGX official closing value")
-            }
-            fallback = verified_sti_closes.get(expected_session.strftime("%Y-%m-%d"))
-            if fallback is None:
-                raise RuntimeError(
-                    f"STI data stale: yfinance through {yfinance_date}; "
-                    f"direct Yahoo failed: {yahoo_error}"
-                ) from yahoo_error
-            direct_close, source = fallback
-            direct_date = expected_session
+            try:
+                direct_date, direct_close = fetch_sgx_sti_close(expected_session)
+                source = "SGX official closing value (Yahoo late)"
+            except Exception as sgx_error:
+                print(f"SGX fallback unavailable: {sgx_error}", file=sys.stderr)
+                direct_date = None
+            if direct_date is not None:
+                pass
+            else:
+                # One-off verified fallbacks for delayed Yahoo STI publication.
+              # 25 Nov: FT historical prices and SGX both reported 4,930.83.
+              # 9 Dec: official SGX closing value was 4,906.18.
+              verified_sti_closes = {
+                  "2026-11-25": (4930.83, "FT/SGX verified historical close"),
+                  "2026-12-09": (4906.18, "SGX official closing value")
+              }
+              fallback = verified_sti_closes.get(expected_session.strftime("%Y-%m-%d"))
+              if fallback is None:
+                  raise RuntimeError(
+                      f"STI data stale: yfinance through {yfinance_date}; "
+                      f"direct Yahoo failed: {yahoo_error}"
+                  ) from yahoo_error
+              direct_close, source = fallback
+              direct_date = expected_session
         index.loc[direct_date] = direct_close
         index = index.sort_index()
         print(
