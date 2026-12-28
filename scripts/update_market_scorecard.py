@@ -151,7 +151,11 @@ def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     calendar = xcals.get_calendar(calendar_name)
     # Pass ISO date strings; exchange_calendars normalises session labels
     # internally and avoids pandas datetime.timezone compatibility issues.
-    sessions = calendar.sessions_in_range(monday.isoformat(), friday.isoformat())
+    # exchange_calendars data can end at year-end (XSES stops 2026-12-31);
+    # clamp the range end so a Friday in the next year reads as holiday
+    # instead of raising and failing the whole scorecard.
+    range_end = min(friday, calendar.last_session.date())
+    sessions = calendar.sessions_in_range(monday.isoformat(), range_end.isoformat())
     session_dates = {session.date() for session in sessions}
     days = []
     prices = index_series.dropna().sort_index().copy()
