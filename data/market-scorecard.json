@@ -1,8 +1,8 @@
 {
   "status": "partial",
-  "updated_at": "2026-12-28T10:28:26+00:00",
+  "updated_at": "2026-12-28T23:00:04+00:00",
   "market_data_as_of": {
-    "us": "2026-12-24",
+    "us": "2026-12-28",
     "singapore": "2026-12-28"
   },
   "weekly_status": {
@@ -12,7 +12,8 @@
         {
           "day": "Mon",
           "date": "2026-12-28",
-          "status": "pending"
+          "status": "down",
+          "change_pct": -0.16
         },
         {
           "day": "Tue",
@@ -70,7 +71,7 @@
   },
   "us": {
     "market_state": "Strongly bullish",
-    "summary": "275/503 S&P 500 stocks above their 50-day average; 7/11 sectors above their 50-day average; S&P 500 20-day momentum +3.5%.",
+    "summary": "271/503 S&P 500 stocks above their 50-day average; 6/11 sectors above their 50-day average; S&P 500 20-day momentum +1.7%.",
     "score_components": {
       "index_trend": {
         "raw_score": 100,
@@ -78,34 +79,34 @@
         "weighted_contribution": 35.0
       },
       "market_breadth": {
-        "raw_score": 9.34,
+        "raw_score": 7.75,
         "weight_pct": 30.0,
-        "weighted_contribution": 2.8
+        "weighted_contribution": 2.33
       },
       "sector_participation": {
-        "raw_score": 27.27,
+        "raw_score": 9.09,
         "weight_pct": 20.0,
-        "weighted_contribution": 5.45
+        "weighted_contribution": 1.82
       },
       "momentum": {
-        "raw_score": 69,
+        "raw_score": 33,
         "weight_pct": 15.0,
-        "weighted_contribution": 10.35
+        "weighted_contribution": 4.95
       }
     },
-    "volatility": "Calm · VIX 14.8",
-    "as_of": "2026-12-24",
-    "directional_score": 53.6,
+    "volatility": "Normal · VIX 15.4",
+    "as_of": "2026-12-28",
+    "directional_score": 44.1,
     "indicators": {
-      "index_close": 7430.93,
-      "sma_50": 7405.69,
-      "sma_200": 7391.33,
-      "constituents_above_50d_pct": 54.7,
+      "index_close": 7418.97,
+      "sma_50": 7399.19,
+      "sma_200": 7395.06,
+      "constituents_above_50d_pct": 53.9,
       "constituents_covered": 503,
-      "sector_etfs_above_50d": 7,
+      "sector_etfs_above_50d": 6,
       "sector_etfs_covered": 11,
-      "momentum_20d_pct": 3.45,
-      "vix": 14.82
+      "momentum_20d_pct": 1.66,
+      "vix": 15.43
     },
     "index_data_source": "Yahoo Finance ^SPX"
   },
