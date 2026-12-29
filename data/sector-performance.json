@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-29T07:11:23+08:00",
-  "baseline_date": "2026-12-25",
+  "baseline_date": "2026-12-24",
   "latest_close_date": "2026-12-28",
   "latest_close_date_sg": "2026-12-29",
   "calculation": "(latest close / baseline close - 1) * 100",
