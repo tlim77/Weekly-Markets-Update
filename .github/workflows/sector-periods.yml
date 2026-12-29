@@ -1,0 +1,26 @@
+name: Sector panel periods
+on:
+  push:
+    branches: ["main"]
+    paths: ["data/sector-performance.json"]
+permissions:
+  contents: write
+concurrency:
+  group: sector-periods
+  cancel-in-progress: false
+jobs:
+  periods:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add 1-day and last-week periods
+        run: |
+          python3 scripts/update_sector_periods.py
+          if git diff --quiet data/sector-performance.json; then echo "Already current"; exit 0; fi
+          git config user.name "Muse (Lyra)"
+          git config user.email "terry-muse-6887@muse.ai"
+          git add data/sector-performance.json
+          git commit -m "Sector panel: 1-day and last-week periods"
+          git push
