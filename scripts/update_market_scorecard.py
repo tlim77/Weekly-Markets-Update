@@ -141,6 +141,34 @@ def fill_cache_gaps(prices: pd.Series, through: pd.Timestamp,
     return filled.sort_index()
 
 
+# SGX closed days 2027 (exchange_calendars XSES data ends 2026-12-31 even in
+# latest release). Half-days 5 Feb, 24 & 31 Dec 2027 are sessions, not listed.
+SGX_CLOSED_2027 = {
+    "2027-01-01", "2027-02-08", "2027-03-10", "2027-03-26",
+    "2027-05-17", "2027-05-20", "2027-08-09", "2027-10-28",
+}
+
+
+def session_dates_between(calendar_name: str, start, end) -> set:
+    """Session dates in [start, end], falling back past calendar data end.
+
+    Beyond the bundled calendar's last session, weekdays count as sessions
+    except known SGX 2027 closed days for XSES.
+    """
+    calendar = xcals.get_calendar(calendar_name)
+    last = calendar.last_session.date()
+    dates = set()
+    if start <= last:
+        range_end = min(end, last)
+        dates = {s.date() for s in calendar.sessions_in_range(start.isoformat(), range_end.isoformat())}
+    day = max(start, last + timedelta(days=1))
+    while day <= end:
+        if day.weekday() < 5 and not (calendar_name == "XSES" and day.isoformat() in SGX_CLOSED_2027):
+            dates.add(day)
+        day += timedelta(days=1)
+    return dates
+
+
 def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     """Return Singapore-calendar week's weekday closes, distinguishing holidays from missing data."""
     # Both markets use the Singapore calendar week so their bars reset together
@@ -148,15 +176,7 @@ def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
     today = pd.Timestamp.now(tz="Asia/Singapore").date()
     monday = today - timedelta(days=today.weekday())
     friday = monday + timedelta(days=4)
-    calendar = xcals.get_calendar(calendar_name)
-    # Pass ISO date strings; exchange_calendars normalises session labels
-    # internally and avoids pandas datetime.timezone compatibility issues.
-    # exchange_calendars data can end at year-end (XSES stops 2026-12-31);
-    # clamp the range end so a Friday in the next year reads as holiday
-    # instead of raising and failing the whole scorecard.
-    range_end = min(friday, calendar.last_session.date())
-    sessions = calendar.sessions_in_range(monday.isoformat(), range_end.isoformat())
-    session_dates = {session.date() for session in sessions}
+    session_dates = session_dates_between(calendar_name, monday, friday)
     days = []
     prices = index_series.dropna().sort_index().copy()
     if calendar_name == "XSES":
@@ -198,15 +218,13 @@ def weekly_market_status(index_series: pd.Series, calendar_name: str) -> dict:
                 else:
                     print(f"Could not fill missing STI close for {day_text}: {exc}", file=sys.stderr)
 
-        prior_sessions = calendar.sessions_in_range(
-            (day - timedelta(days=10)).isoformat(),
-            (day - timedelta(days=1)).isoformat()
-        )
-        if stamp not in prices.index or len(prior_sessions) == 0:
+        prior_sessions = sorted(session_dates_between(
+            calendar_name, day - timedelta(days=10), day - timedelta(days=1)))
+        if stamp not in prices.index or not prior_sessions:
             days.append({"day": label, "date": day_text, "status": "pending"})
             continue
 
-        previous_day = pd.Timestamp(prior_sessions[-1]).tz_localize(None).normalize()
+        previous_day = pd.Timestamp(prior_sessions[-1]).normalize()
         if previous_day not in prices.index and calendar_name == "XSES":
             try:
                 _, close = fetch_yahoo_sti_direct(previous_day)
@@ -577,12 +595,10 @@ def latest_completed_session(
     today = local_now.date()
     if (local_now.hour, local_now.minute) < (close_hour, close_minute):
         today -= timedelta(days=1)
-    calendar = xcals.get_calendar(calendar_name)
-    start = (today - timedelta(days=10)).isoformat()
-    sessions = calendar.sessions_in_range(start, today.isoformat())
-    if len(sessions) == 0:
+    sessions = session_dates_between(calendar_name, today - timedelta(days=10), today)
+    if not sessions:
         raise RuntimeError(f"No recent sessions returned for {calendar_name}")
-    return pd.Timestamp(sessions[-1]).tz_localize(None).normalize()
+    return pd.Timestamp(max(sessions)).normalize()
 
 
 def build_singapore() -> tuple[dict, str]:
@@ -686,12 +702,7 @@ def blank_weekly_status(calendar_name: str) -> dict:
     today = pd.Timestamp.now(tz="Asia/Singapore").date()
     monday = today - timedelta(days=today.weekday())
     friday = monday + timedelta(days=4)
-    calendar = xcals.get_calendar(calendar_name)
-    range_end = min(friday, calendar.last_session.date())
-    session_dates = {
-        session.date()
-        for session in calendar.sessions_in_range(monday.isoformat(), range_end.isoformat())
-    }
+    session_dates = session_dates_between(calendar_name, monday, friday)
     days = []
     for offset, label in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri"]):
         day = monday + timedelta(days=offset)
