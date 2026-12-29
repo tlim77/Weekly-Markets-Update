@@ -1,67 +1,66 @@
 {
-  "updated_at": "2026-12-29T00:59:27Z",
-  "week_ending": "2026-12-25",
-  "baseline_date": "2026-12-18",
-  "latest_close_date": "2026-12-24",
-  "calculation": "(latest unadjusted close / prior-week unadjusted close - 1) * 100",
-  "baseline_rule": "Previous available session; latest available close on or before the preceding Friday; and latest available close on or before 31 December of the prior year.",
-  "source": "Yahoo Finance historical daily close; unadjusted Close field",
+  "updated_at": "2026-12-29T07:11:23+08:00",
+  "baseline_date": "2026-12-24",
+  "latest_close_date": "2026-12-28",
+  "latest_close_date_sg": "2026-12-29",
+  "calculation": "(latest close / baseline close - 1) * 100",
+  "baseline_rule": "Previous Friday close, or preceding available trading session if Friday is a US market holiday.",
   "status": "verified",
   "sectors": [
     {
-      "name": "Materials",
-      "ticker": "XLB",
-      "change_pct": 1.5727
+      "name": "Information Technology",
+      "ticker": "XLK",
+      "change_pct": -0.13
     },
     {
       "name": "Communication Services",
       "ticker": "XLC",
-      "change_pct": 3.5442
-    },
-    {
-      "name": "Energy",
-      "ticker": "XLE",
-      "change_pct": 3.3805
+      "change_pct": -0.87
     },
     {
       "name": "Financials",
       "ticker": "XLF",
-      "change_pct": 2.1672
-    },
-    {
-      "name": "Industrials",
-      "ticker": "XLI",
-      "change_pct": 2.2171
-    },
-    {
-      "name": "Information Technology",
-      "ticker": "XLK",
-      "change_pct": -0.4219
-    },
-    {
-      "name": "Consumer Staples",
-      "ticker": "XLP",
-      "change_pct": -0.1458
-    },
-    {
-      "name": "Real Estate",
-      "ticker": "XLRE",
-      "change_pct": 1.9639
-    },
-    {
-      "name": "Utilities",
-      "ticker": "XLU",
-      "change_pct": 1.6756
-    },
-    {
-      "name": "Health Care",
-      "ticker": "XLV",
-      "change_pct": 1.9322
+      "change_pct": -0.18
     },
     {
       "name": "Consumer Discretionary",
       "ticker": "XLY",
-      "change_pct": 1.1388
+      "change_pct": -0.42
+    },
+    {
+      "name": "Consumer Staples",
+      "ticker": "XLP",
+      "change_pct": 0.31
+    },
+    {
+      "name": "Health Care",
+      "ticker": "XLV",
+      "change_pct": -0.07
+    },
+    {
+      "name": "Industrials",
+      "ticker": "XLI",
+      "change_pct": 0
+    },
+    {
+      "name": "Energy",
+      "ticker": "XLE",
+      "change_pct": 0.35
+    },
+    {
+      "name": "Materials",
+      "ticker": "XLB",
+      "change_pct": 0.28
+    },
+    {
+      "name": "Real Estate",
+      "ticker": "XLRE",
+      "change_pct": 0.02
+    },
+    {
+      "name": "Utilities",
+      "ticker": "XLU",
+      "change_pct": -0.14
     }
   ]
 }

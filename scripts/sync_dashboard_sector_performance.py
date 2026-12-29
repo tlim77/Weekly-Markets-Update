@@ -31,6 +31,18 @@ def main():
     if len(baseline_dates) != 1 or len(latest_dates) != 1:
         raise SystemExit("Sector ETFs do not share a common baseline/latest session; refusing mixed-period dashboard data.")
 
+    # Daily sector updates (week-to-date vs previous Fri/Thu regular close)
+    # are newer than the canonical weekly dataset during the week; never
+    # overwrite a panel whose latest close is after the canonical one.
+    if OUTPUT.exists():
+        try:
+            existing = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            if existing.get("latest_close_date", "") > next(iter(latest_dates)):
+                print(f"Keeping newer daily sector panel through {existing['latest_close_date']}; canonical ends {next(iter(latest_dates))}.")
+                return
+        except Exception:
+            pass
+
     output = {
         "updated_at": data["prepared_at"],
         "week_ending": data["week_ending"],
