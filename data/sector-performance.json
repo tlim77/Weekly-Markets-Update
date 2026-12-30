@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-30T07:11:24+08:00",
-  "baseline_date": "2026-12-24",
-  "latest_close_date": "2026-12-29",
-  "latest_close_date_sg": "2026-12-30",
+  "updated_at": "2026-12-31T07:11:24+08:00",
+  "baseline_date": "2026-12-25",
+  "latest_close_date": "2026-12-30",
+  "latest_close_date_sg": "2026-12-31",
   "calculation": "(latest close / baseline close - 1) * 100",
   "baseline_rule": "Previous Friday close, or preceding available trading session if Friday is a US market holiday.",
   "status": "verified",
@@ -10,303 +10,57 @@
     {
       "name": "Information Technology",
       "ticker": "XLK",
-      "change_pct": -0.75
+      "change_pct": -1.38
     },
     {
       "name": "Communication Services",
       "ticker": "XLC",
-      "change_pct": -1.7
+      "change_pct": -2.99
     },
     {
       "name": "Financials",
       "ticker": "XLF",
-      "change_pct": -0.2
+      "change_pct": -1.16
     },
     {
       "name": "Consumer Discretionary",
       "ticker": "XLY",
-      "change_pct": -0.5
+      "change_pct": -1.12
     },
     {
       "name": "Consumer Staples",
       "ticker": "XLP",
-      "change_pct": 0.26
+      "change_pct": -1.02
     },
     {
       "name": "Health Care",
       "ticker": "XLV",
-      "change_pct": 0.13
+      "change_pct": -0.44
     },
     {
       "name": "Industrials",
       "ticker": "XLI",
-      "change_pct": -0.31
+      "change_pct": -1.04
     },
     {
       "name": "Energy",
       "ticker": "XLE",
-      "change_pct": 1.66
+      "change_pct": 0.95
     },
     {
       "name": "Materials",
       "ticker": "XLB",
-      "change_pct": 0.5
+      "change_pct": -1.21
     },
     {
       "name": "Real Estate",
       "ticker": "XLRE",
-      "change_pct": -0.66
+      "change_pct": -1.95
     },
     {
       "name": "Utilities",
       "ticker": "XLU",
-      "change_pct": -0.23
+      "change_pct": -1.58
     }
-  ],
-  "periods": {
-    "wtd": {
-      "baseline_date": "2026-12-24",
-      "latest_close_date": "2026-12-29",
-      "sectors": [
-        {
-          "name": "Information Technology",
-          "ticker": "XLK",
-          "change_pct": -0.75
-        },
-        {
-          "name": "Communication Services",
-          "ticker": "XLC",
-          "change_pct": -1.7
-        },
-        {
-          "name": "Financials",
-          "ticker": "XLF",
-          "change_pct": -0.2
-        },
-        {
-          "name": "Consumer Discretionary",
-          "ticker": "XLY",
-          "change_pct": -0.5
-        },
-        {
-          "name": "Consumer Staples",
-          "ticker": "XLP",
-          "change_pct": 0.26
-        },
-        {
-          "name": "Health Care",
-          "ticker": "XLV",
-          "change_pct": 0.13
-        },
-        {
-          "name": "Industrials",
-          "ticker": "XLI",
-          "change_pct": -0.31
-        },
-        {
-          "name": "Energy",
-          "ticker": "XLE",
-          "change_pct": 1.66
-        },
-        {
-          "name": "Materials",
-          "ticker": "XLB",
-          "change_pct": 0.5
-        },
-        {
-          "name": "Real Estate",
-          "ticker": "XLRE",
-          "change_pct": -0.66
-        },
-        {
-          "name": "Utilities",
-          "ticker": "XLU",
-          "change_pct": -0.23
-        }
-      ]
-    },
-    "1d": {
-      "baseline_date": "2026-12-28",
-      "latest_close_date": "2026-12-29",
-      "sectors": [
-        {
-          "name": "Information Technology",
-          "ticker": "XLK",
-          "change_pct": -0.6215
-        },
-        {
-          "name": "Communication Services",
-          "ticker": "XLC",
-          "change_pct": -0.8376
-        },
-        {
-          "name": "Financials",
-          "ticker": "XLF",
-          "change_pct": -0.0179
-        },
-        {
-          "name": "Consumer Discretionary",
-          "ticker": "XLY",
-          "change_pct": -0.0759
-        },
-        {
-          "name": "Consumer Staples",
-          "ticker": "XLP",
-          "change_pct": -0.056
-        },
-        {
-          "name": "Health Care",
-          "ticker": "XLV",
-          "change_pct": 0.1985
-        },
-        {
-          "name": "Industrials",
-          "ticker": "XLI",
-          "change_pct": -0.3124
-        },
-        {
-          "name": "Energy",
-          "ticker": "XLE",
-          "change_pct": 1.3002
-        },
-        {
-          "name": "Materials",
-          "ticker": "XLB",
-          "change_pct": 0.2206
-        },
-        {
-          "name": "Real Estate",
-          "ticker": "XLRE",
-          "change_pct": -0.6861
-        },
-        {
-          "name": "Utilities",
-          "ticker": "XLU",
-          "change_pct": -0.0917
-        }
-      ]
-    },
-    "last_week": {
-      "baseline_date": "2026-12-18",
-      "latest_close_date": "2026-12-24",
-      "sectors": [
-        {
-          "name": "Information Technology",
-          "ticker": "XLK",
-          "change_pct": -0.4219
-        },
-        {
-          "name": "Communication Services",
-          "ticker": "XLC",
-          "change_pct": 3.5442
-        },
-        {
-          "name": "Financials",
-          "ticker": "XLF",
-          "change_pct": 2.1672
-        },
-        {
-          "name": "Consumer Discretionary",
-          "ticker": "XLY",
-          "change_pct": 1.1388
-        },
-        {
-          "name": "Consumer Staples",
-          "ticker": "XLP",
-          "change_pct": -0.1458
-        },
-        {
-          "name": "Health Care",
-          "ticker": "XLV",
-          "change_pct": 1.9322
-        },
-        {
-          "name": "Industrials",
-          "ticker": "XLI",
-          "change_pct": 2.2171
-        },
-        {
-          "name": "Energy",
-          "ticker": "XLE",
-          "change_pct": 3.3805
-        },
-        {
-          "name": "Materials",
-          "ticker": "XLB",
-          "change_pct": 1.5727
-        },
-        {
-          "name": "Real Estate",
-          "ticker": "XLRE",
-          "change_pct": 1.9639
-        },
-        {
-          "name": "Utilities",
-          "ticker": "XLU",
-          "change_pct": 1.6756
-        }
-      ]
-    },
-    "ytd": {
-      "baseline_date": "2025-12-31",
-      "latest_close_date": "2026-12-29",
-      "sectors": [
-        {
-          "name": "Information Technology",
-          "ticker": "XLK",
-          "change_pct": 15.5102
-        },
-        {
-          "name": "Communication Services",
-          "ticker": "XLC",
-          "change_pct": -1.4441
-        },
-        {
-          "name": "Financials",
-          "ticker": "XLF",
-          "change_pct": 2.191
-        },
-        {
-          "name": "Consumer Discretionary",
-          "ticker": "XLY",
-          "change_pct": -0.8291
-        },
-        {
-          "name": "Consumer Staples",
-          "ticker": "XLP",
-          "change_pct": 14.8816
-        },
-        {
-          "name": "Health Care",
-          "ticker": "XLV",
-          "change_pct": 17.3837
-        },
-        {
-          "name": "Industrials",
-          "ticker": "XLI",
-          "change_pct": 9.0317
-        },
-        {
-          "name": "Energy",
-          "ticker": "XLE",
-          "change_pct": 41.1541
-        },
-        {
-          "name": "Materials",
-          "ticker": "XLB",
-          "change_pct": 10.2095
-        },
-        {
-          "name": "Real Estate",
-          "ticker": "XLRE",
-          "change_pct": 11.202
-        },
-        {
-          "name": "Utilities",
-          "ticker": "XLU",
-          "change_pct": 2.1082
-        }
-      ]
-    }
-  }
+  ]
 }
