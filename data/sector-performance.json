@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-31T07:11:24+08:00",
-  "baseline_date": "2026-12-25",
+  "baseline_date": "2026-12-24",
   "latest_close_date": "2026-12-30",
   "latest_close_date_sg": "2026-12-31",
   "calculation": "(latest close / baseline close - 1) * 100",
@@ -62,5 +62,251 @@
       "ticker": "XLU",
       "change_pct": -1.58
     }
-  ]
+  ],
+  "periods": {
+    "wtd": {
+      "baseline_date": "2026-12-24",
+      "latest_close_date": "2026-12-30",
+      "sectors": [
+        {
+          "name": "Information Technology",
+          "ticker": "XLK",
+          "change_pct": -1.38
+        },
+        {
+          "name": "Communication Services",
+          "ticker": "XLC",
+          "change_pct": -2.99
+        },
+        {
+          "name": "Financials",
+          "ticker": "XLF",
+          "change_pct": -1.16
+        },
+        {
+          "name": "Consumer Discretionary",
+          "ticker": "XLY",
+          "change_pct": -1.12
+        },
+        {
+          "name": "Consumer Staples",
+          "ticker": "XLP",
+          "change_pct": -1.02
+        },
+        {
+          "name": "Health Care",
+          "ticker": "XLV",
+          "change_pct": -0.44
+        },
+        {
+          "name": "Industrials",
+          "ticker": "XLI",
+          "change_pct": -1.04
+        },
+        {
+          "name": "Energy",
+          "ticker": "XLE",
+          "change_pct": 0.95
+        },
+        {
+          "name": "Materials",
+          "ticker": "XLB",
+          "change_pct": -1.21
+        },
+        {
+          "name": "Real Estate",
+          "ticker": "XLRE",
+          "change_pct": -1.95
+        },
+        {
+          "name": "Utilities",
+          "ticker": "XLU",
+          "change_pct": -1.58
+        }
+      ]
+    },
+    "1d": {
+      "baseline_date": "2026-12-29",
+      "latest_close_date": "2026-12-30",
+      "sectors": [
+        {
+          "name": "Information Technology",
+          "ticker": "XLK",
+          "change_pct": -0.6314
+        },
+        {
+          "name": "Communication Services",
+          "ticker": "XLC",
+          "change_pct": -1.3101
+        },
+        {
+          "name": "Financials",
+          "ticker": "XLF",
+          "change_pct": -0.9648
+        },
+        {
+          "name": "Consumer Discretionary",
+          "ticker": "XLY",
+          "change_pct": -0.6249
+        },
+        {
+          "name": "Consumer Staples",
+          "ticker": "XLP",
+          "change_pct": -1.2775
+        },
+        {
+          "name": "Health Care",
+          "ticker": "XLV",
+          "change_pct": -0.5558
+        },
+        {
+          "name": "Industrials",
+          "ticker": "XLI",
+          "change_pct": -0.7332
+        },
+        {
+          "name": "Energy",
+          "ticker": "XLE",
+          "change_pct": -0.6972
+        },
+        {
+          "name": "Materials",
+          "ticker": "XLB",
+          "change_pct": -1.7007
+        },
+        {
+          "name": "Real Estate",
+          "ticker": "XLRE",
+          "change_pct": -1.2926
+        },
+        {
+          "name": "Utilities",
+          "ticker": "XLU",
+          "change_pct": -1.3535
+        }
+      ]
+    },
+    "last_week": {
+      "baseline_date": "2026-12-18",
+      "latest_close_date": "2026-12-24",
+      "sectors": [
+        {
+          "name": "Information Technology",
+          "ticker": "XLK",
+          "change_pct": -0.4219
+        },
+        {
+          "name": "Communication Services",
+          "ticker": "XLC",
+          "change_pct": 3.5442
+        },
+        {
+          "name": "Financials",
+          "ticker": "XLF",
+          "change_pct": 2.1672
+        },
+        {
+          "name": "Consumer Discretionary",
+          "ticker": "XLY",
+          "change_pct": 1.1388
+        },
+        {
+          "name": "Consumer Staples",
+          "ticker": "XLP",
+          "change_pct": -0.1458
+        },
+        {
+          "name": "Health Care",
+          "ticker": "XLV",
+          "change_pct": 1.9322
+        },
+        {
+          "name": "Industrials",
+          "ticker": "XLI",
+          "change_pct": 2.2171
+        },
+        {
+          "name": "Energy",
+          "ticker": "XLE",
+          "change_pct": 3.3805
+        },
+        {
+          "name": "Materials",
+          "ticker": "XLB",
+          "change_pct": 1.5727
+        },
+        {
+          "name": "Real Estate",
+          "ticker": "XLRE",
+          "change_pct": 1.9639
+        },
+        {
+          "name": "Utilities",
+          "ticker": "XLU",
+          "change_pct": 1.6756
+        }
+      ]
+    },
+    "ytd": {
+      "baseline_date": "2025-12-31",
+      "latest_close_date": "2026-12-30",
+      "sectors": [
+        {
+          "name": "Information Technology",
+          "ticker": "XLK",
+          "change_pct": 14.7809
+        },
+        {
+          "name": "Communication Services",
+          "ticker": "XLC",
+          "change_pct": -2.7353
+        },
+        {
+          "name": "Financials",
+          "ticker": "XLF",
+          "change_pct": 1.205
+        },
+        {
+          "name": "Consumer Discretionary",
+          "ticker": "XLY",
+          "change_pct": -1.4488
+        },
+        {
+          "name": "Consumer Staples",
+          "ticker": "XLP",
+          "change_pct": 13.414
+        },
+        {
+          "name": "Health Care",
+          "ticker": "XLV",
+          "change_pct": 16.7313
+        },
+        {
+          "name": "Industrials",
+          "ticker": "XLI",
+          "change_pct": 8.2323
+        },
+        {
+          "name": "Energy",
+          "ticker": "XLE",
+          "change_pct": 40.17
+        },
+        {
+          "name": "Materials",
+          "ticker": "XLB",
+          "change_pct": 8.3352
+        },
+        {
+          "name": "Real Estate",
+          "ticker": "XLRE",
+          "change_pct": 9.7646
+        },
+        {
+          "name": "Utilities",
+          "ticker": "XLU",
+          "change_pct": 0.7262
+        }
+      ]
+    }
+  }
 }
