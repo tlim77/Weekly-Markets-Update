@@ -17,7 +17,7 @@ NAMES = {"XLK":"Information Technology","XLC":"Communication Services","XLF":"Fi
 "XLE":"Energy","XLB":"Materials","XLRE":"Real Estate","XLU":"Utilities"}
 
 def closes(ticker):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1mo&interval=1d&includePrePost=false"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d&includePrePost=false"
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         result = json.load(r)["chart"]["result"][0]
@@ -65,8 +65,17 @@ def main():
         "1d": one_day,
         "last_week": period(all_closes, last_week_base, wtd_base),
     }
+    # YTD: latest close vs final session of previous year.
+    year_start = f"{date.fromisoformat(latest).year - 1}-12-31"
+    ytd_base = max(x for x in sessions if x <= year_start)
+    if latest in sessions:
+        data["periods"]["ytd"] = period(all_closes, ytd_base, latest)
+    else:
+        # Derive latest closes from WTD change vs baseline close.
+        derived = {t: {**all_closes[t], latest: all_closes[t][wtd_base] * (1 + next(s["change_pct"] for s in data["sectors"] if s["ticker"] == t) / 100)} for t in NAMES}
+        data["periods"]["ytd"] = period(derived, ytd_base, latest)
     PATH.write_text(json.dumps(data, indent=2) + "\n")
-    print(f"periods: wtd {wtd_base}->{latest}, 1d {prior}->{latest}, last_week {last_week_base}->{wtd_base}")
+    print(f"periods: wtd {wtd_base}->{latest}, 1d {prior}->{latest}, last_week {last_week_base}->{wtd_base}, ytd {ytd_base}->{latest}")
 
 if __name__ == "__main__":
     main()

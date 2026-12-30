@@ -81,6 +81,7 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
 <button type="button" data-period="wtd" class="sector-period-btn">Week to date</button>
 <button type="button" data-period="1d" class="sector-period-btn">1 day</button>
 <button type="button" data-period="last_week" class="sector-period-btn">Last week</button>
+<button type="button" data-period="ytd" class="sector-period-btn">YTD</button>
 </div>
 <style>.sector-period-btn{border:1px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer}.sector-period-btn[aria-selected="true"]{background:#0b2850;color:#fff;border-color:#0b2850}</style>
 <div class="sub" id="sector-baseline">Compared with the previous week's final trading-day close · regular trading hours closing prices only</div>
@@ -119,7 +120,7 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
       updated.textContent='Last updated: '+data.updated_at+' · Regular trading hours closing prices only; no pre-market or after-hours prices.';
     }
     const periods=data.periods||{wtd:{baseline_date:data.baseline_date,latest_close_date:data.latest_close_date,sectors:data.sectors}};
-    const titles={wtd:'Week to date','1d':'1 day',last_week:'Last week'};
+    const titles={wtd:'Week to date','1d':'1 day',last_week:'Last week',ytd:'Year to date'};
     function render(periodKey){
     const period=periods[periodKey]||periods.wtd;
     document.getElementById('sector-title').textContent='S&P 500 sector performance · '+titles[periodKey];
