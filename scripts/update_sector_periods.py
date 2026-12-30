@@ -39,7 +39,13 @@ def main():
     all_closes = {t: closes(t) for t in NAMES}
     sessions = sorted(set.intersection(*[set(c) for c in all_closes.values()]))
     if wtd_base not in sessions:
-        raise SystemExit(f"Yahoo closes missing baseline {wtd_base}; sessions end {sessions[-1]}")
+        # Daily update labels baseline as previous Friday even when it was a
+        # holiday; actual baseline close is the preceding session.
+        earlier = [x for x in sessions if x < wtd_base]
+        if not earlier:
+            raise SystemExit(f"Yahoo closes missing baseline {wtd_base}; sessions end {sessions[-1]}")
+        wtd_base = earlier[-1]
+        data["baseline_date"] = wtd_base
     if latest in sessions:
         prior = sessions[sessions.index(latest)-1]
         one_day = period(all_closes, prior, latest)
