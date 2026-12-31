@@ -1,0 +1,24 @@
+name: Reassemble Podcast Ep17 audio
+on:
+  push:
+    branches: [main]
+    paths: ['assets/Podcasts/ep17-audio.part*']
+permissions:
+  contents: write
+jobs:
+  reassemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts
+        run: |
+          count=$(ls assets/Podcasts/ep17-audio.part* 2>/dev/null | wc -l)
+          echo "parts: $count"
+          if [ "$count" -ne 6 ]; then echo "incomplete"; exit 0; fi
+          cat assets/Podcasts/ep17-audio.part* > "assets/Podcasts/Ep 17 2026-the-year-the-bill-arrived-podcast-episode.mp3"
+          rm assets/Podcasts/ep17-audio.part* .github/workflows/reassemble-ep17-audio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Reassemble Podcast Episode 17 audio"
+          git push
