@@ -19,6 +19,7 @@ on:
       - "Refresh Singapore news highlights"
       - "Refresh US news highlights"
       - "Populate canonical weekly market data"
+      - "Sector panel periods"
     types: [completed]
     branches: ["main"]
 
