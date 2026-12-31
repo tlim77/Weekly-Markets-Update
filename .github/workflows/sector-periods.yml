@@ -18,9 +18,10 @@ jobs:
       - name: Add 1-day and last-week periods
         run: |
           python3 scripts/update_sector_periods.py
-          if git diff --quiet data/sector-performance.json; then echo "Already current"; exit 0; fi
+          python3 scripts/update_index_performance.py
+          if git diff --quiet data/sector-performance.json data/index-performance.json; then echo "Already current"; exit 0; fi
           git config user.name "Muse (Lyra)"
           git config user.email "terry-muse-6887@muse.ai"
-          git add data/sector-performance.json
+          git add data/sector-performance.json data/index-performance.json
           git commit -m "Sector panel: 1-day and last-week periods"
           git push

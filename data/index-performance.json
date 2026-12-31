@@ -1,0 +1,190 @@
+{
+  "updated_at": "2026-12-31T22:39:05+00:00",
+  "status": "verified",
+  "periods": {
+    "wtd": {
+      "sectors": [
+        {
+          "name": "S&P 500",
+          "ticker": "GSPC",
+          "change_pct": -2.2248,
+          "baseline_date": "2026-12-24",
+          "latest_close_date": "2026-12-31",
+          "close": 7265.61
+        },
+        {
+          "name": "Dow Jones",
+          "ticker": "DJI",
+          "change_pct": -2.015,
+          "baseline_date": "2026-12-24",
+          "latest_close_date": "2026-12-31",
+          "close": 49520.78
+        },
+        {
+          "name": "Nasdaq Composite",
+          "ticker": "IXIC",
+          "change_pct": -2.7553,
+          "baseline_date": "2026-12-24",
+          "latest_close_date": "2026-12-31",
+          "close": 24493.17
+        },
+        {
+          "name": "Russell 2000",
+          "ticker": "RUT",
+          "change_pct": -2.9599,
+          "baseline_date": "2026-12-24",
+          "latest_close_date": "2026-12-31",
+          "close": 2621.44
+        },
+        {
+          "name": "STI",
+          "ticker": "STI",
+          "change_pct": 0.4323,
+          "baseline_date": "2026-12-24",
+          "latest_close_date": "2026-12-31",
+          "close": 4846.56
+        }
+      ],
+      "baseline_date": "2026-12-24",
+      "latest_close_date": "2026-12-31"
+    },
+    "1d": {
+      "sectors": [
+        {
+          "name": "S&P 500",
+          "ticker": "GSPC",
+          "change_pct": -0.8979,
+          "baseline_date": "2026-12-30",
+          "latest_close_date": "2026-12-31",
+          "close": 7265.61
+        },
+        {
+          "name": "Dow Jones",
+          "ticker": "DJI",
+          "change_pct": -0.8841,
+          "baseline_date": "2026-12-30",
+          "latest_close_date": "2026-12-31",
+          "close": 49520.78
+        },
+        {
+          "name": "Nasdaq Composite",
+          "ticker": "IXIC",
+          "change_pct": -0.957,
+          "baseline_date": "2026-12-30",
+          "latest_close_date": "2026-12-31",
+          "close": 24493.17
+        },
+        {
+          "name": "Russell 2000",
+          "ticker": "RUT",
+          "change_pct": -0.8974,
+          "baseline_date": "2026-12-30",
+          "latest_close_date": "2026-12-31",
+          "close": 2621.44
+        },
+        {
+          "name": "STI",
+          "ticker": "STI",
+          "change_pct": -0.2359,
+          "baseline_date": "2026-12-30",
+          "latest_close_date": "2026-12-31",
+          "close": 4846.56
+        }
+      ],
+      "baseline_date": "2026-12-30",
+      "latest_close_date": "2026-12-31"
+    },
+    "last_week": {
+      "sectors": [
+        {
+          "name": "S&P 500",
+          "ticker": "GSPC",
+          "change_pct": 1.775,
+          "baseline_date": "2026-12-18",
+          "latest_close_date": "2026-12-24",
+          "close": 7430.93
+        },
+        {
+          "name": "Dow Jones",
+          "ticker": "DJI",
+          "change_pct": 1.9456,
+          "baseline_date": "2026-12-18",
+          "latest_close_date": "2026-12-24",
+          "close": 50539.15
+        },
+        {
+          "name": "Nasdaq Composite",
+          "ticker": "IXIC",
+          "change_pct": 1.2013,
+          "baseline_date": "2026-12-18",
+          "latest_close_date": "2026-12-24",
+          "close": 25187.15
+        },
+        {
+          "name": "Russell 2000",
+          "ticker": "RUT",
+          "change_pct": 0.5296,
+          "baseline_date": "2026-12-18",
+          "latest_close_date": "2026-12-24",
+          "close": 2701.4
+        },
+        {
+          "name": "STI",
+          "ticker": "STI",
+          "change_pct": 2.556,
+          "baseline_date": "2026-12-18",
+          "latest_close_date": "2026-12-24",
+          "close": 4825.7
+        }
+      ],
+      "baseline_date": "2026-12-18",
+      "latest_close_date": "2026-12-24"
+    },
+    "ytd": {
+      "sectors": [
+        {
+          "name": "S&P 500",
+          "ticker": "GSPC",
+          "change_pct": 6.137,
+          "baseline_date": "2025-12-31",
+          "latest_close_date": "2026-12-31",
+          "close": 7265.61
+        },
+        {
+          "name": "Dow Jones",
+          "ticker": "DJI",
+          "change_pct": 3.0324,
+          "baseline_date": "2025-12-31",
+          "latest_close_date": "2026-12-31",
+          "close": 49520.78
+        },
+        {
+          "name": "Nasdaq Composite",
+          "ticker": "IXIC",
+          "change_pct": 5.3833,
+          "baseline_date": "2025-12-31",
+          "latest_close_date": "2026-12-31",
+          "close": 24493.17
+        },
+        {
+          "name": "Russell 2000",
+          "ticker": "RUT",
+          "change_pct": 5.622,
+          "baseline_date": "2025-12-31",
+          "latest_close_date": "2026-12-31",
+          "close": 2621.44
+        },
+        {
+          "name": "STI",
+          "ticker": "STI",
+          "change_pct": 4.3121,
+          "baseline_date": "2025-12-31",
+          "latest_close_date": "2026-12-31",
+          "close": 4846.56
+        }
+      ],
+      "baseline_date": "2025-12-31",
+      "latest_close_date": "2026-12-31"
+    }
+  }
+}

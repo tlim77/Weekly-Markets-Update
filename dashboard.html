@@ -76,6 +76,18 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
   </section>
 </div>
 <section class="card">
+<h2 id="index-title">Major indices performance · Week to date</h2>
+<div id="index-periods" role="tablist" aria-label="Major indices performance period" style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap">
+<button type="button" data-period="wtd" class="sector-period-btn index-period-btn">Week to date</button>
+<button type="button" data-period="1d" class="sector-period-btn index-period-btn">1 day</button>
+<button type="button" data-period="last_week" class="sector-period-btn index-period-btn">Last week</button>
+<button type="button" data-period="ytd" class="sector-period-btn index-period-btn">YTD</button>
+</div>
+<div class="sub" id="index-baseline">US major indices, Russell 2000 and STI · regular trading hours closing prices only</div>
+<div id="index-performance" class="sector-bars" aria-live="polite"><p class="sector-empty">Loading major indices…</p></div>
+<div class="tv-copyright" id="index-updated"></div>
+</section>
+<section class="card">
 <h2 id="sector-title">S&P 500 sector performance · Week to date</h2>
 <div id="sector-periods" role="tablist" aria-label="Sector performance period" style="display:flex;gap:8px;margin:10px 0">
 <button type="button" data-period="wtd" class="sector-period-btn">Week to date</button>
@@ -125,7 +137,7 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
     const period=periods[periodKey]||periods.wtd;
     document.getElementById('sector-title').textContent='S&P 500 sector performance · '+titles[periodKey];
     baseline.textContent='Compared with '+period.baseline_date+' regular-session closing price · through '+period.latest_close_date;
-    document.querySelectorAll('.sector-period-btn').forEach(b=>b.setAttribute('aria-selected',b.dataset.period===periodKey?'true':'false'));
+    document.querySelectorAll('#sector-periods .sector-period-btn').forEach(b=>b.setAttribute('aria-selected',b.dataset.period===periodKey?'true':'false'));
     const sectors=period.sectors||[];
     if(!sectors.length){
       panel.innerHTML='<p class="sector-empty">Sector list is not available yet.</p>';
@@ -167,7 +179,7 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
       (index<leftCount?leftColumn:rightColumn).append(row);
     });
     }
-    document.querySelectorAll('.sector-period-btn').forEach(b=>{
+    document.querySelectorAll('#sector-periods .sector-period-btn').forEach(b=>{
       b.disabled=!periods[b.dataset.period];
       b.addEventListener('click',()=>render(b.dataset.period));
     });
@@ -175,6 +187,51 @@ h1{margin:4px 0 0;color:var(--navy);font-size:clamp(26px,3vw,38px);letter-spacin
   }catch(error){
     panel.innerHTML='<p class="sector-empty">Sector performance data could not be loaded. Please try again later.</p>';
   }
+})();
+</script>
+<script>
+(async function loadIndexPerformance(){
+  const panel=document.getElementById('index-performance');
+  const baseline=document.getElementById('index-baseline');
+  const updated=document.getElementById('index-updated');
+  try{
+    const response=await fetch('data/index-performance.json',{cache:'no-store'});
+    if(!response.ok) throw new Error('Index data unavailable');
+    const data=await response.json(); const periods=data.periods||{};
+    const titles={wtd:'Week to date','1d':'1 day',last_week:'Last week',ytd:'Year to date'};
+    function render(key){
+      const period=periods[key]; if(!period) return;
+      document.getElementById('index-title').textContent='Major indices performance · '+titles[key];
+      baseline.textContent='Compared with previous close baseline · regular trading hours closing prices only';
+      document.querySelectorAll('.index-period-btn').forEach(b=>b.setAttribute('aria-selected',b.dataset.period===key?'true':'false'));
+      const rows=[...period.sectors].sort((a,b)=>b.change_pct-a.change_pct);
+      const max=Math.max(1,...rows.map(r=>Math.abs(r.change_pct)));
+      panel.replaceChildren();
+      const left=document.createElement('div'); left.className='sector-column';
+      const right=document.createElement('div'); right.className='sector-column';
+      panel.append(left,right);
+      rows.forEach((r,i)=>{
+        const positive=r.change_pct>=0;
+        const row=document.createElement('div'); row.className='sector-row';
+        const label=document.createElement('div'); label.className='sector-label';
+        const name=document.createElement('span'); name.textContent=r.name+' · '+r.close.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+        const value=document.createElement('span'); value.textContent=(positive?'+':'')+r.change_pct.toFixed(2)+'%';
+        value.style.color=positive?'#16845b':'#c44747'; label.append(name,value);
+        const track=document.createElement('div'); track.className='sector-track';
+        const fill=document.createElement('div'); fill.className='sector-fill';
+        fill.style.width=Math.max(1,Math.abs(r.change_pct)/max*100)+'%';
+        fill.style.background=positive?'#16845b':'#c44747';
+        track.append(fill); row.append(label,track);
+        (i<Math.ceil(rows.length/2)?left:right).append(row);
+      });
+      updated.textContent='Latest closes through '+period.latest_close_date+' · Regular trading hours closing prices only; no pre-market or after-hours prices.';
+    }
+    document.querySelectorAll('.index-period-btn').forEach(b=>{
+      b.disabled=!periods[b.dataset.period];
+      b.addEventListener('click',()=>render(b.dataset.period));
+    });
+    render('wtd');
+  }catch(e){ panel.innerHTML='<p class="sector-empty">Major indices data could not be loaded. Please try again later.</p>'; }
 })();
 </script>
 </body></html>
