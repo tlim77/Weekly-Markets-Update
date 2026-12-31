@@ -2,7 +2,7 @@ name: Sector panel periods
 on:
   push:
     branches: ["main"]
-    paths: ["data/sector-performance.json"]
+    paths: ["data/sector-performance.json", "data/market-scorecard.json"]
 permissions:
   contents: write
 concurrency:
