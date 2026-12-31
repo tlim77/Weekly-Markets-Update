@@ -18,7 +18,7 @@
 <style>
 :root{--navy:#06152d;--navy2:#0b2850;--blue:#1476c8;--gold:#f4b52d;--ink:#17243a;--muted:#66758b;--paper:#f3f6fb;--line:#e3e9f2;--green:#07865b;--red:#c44747}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.hero{position:relative;background:#06152d;overflow:hidden}.hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}.hero-bell-control{position:absolute;right:clamp(10px,2vw,24px);bottom:clamp(8px,1.5vw,18px);width:clamp(44px,5vw,58px);height:clamp(44px,5vw,58px);display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 5px #0009);-webkit-tap-highlight-color:transparent}.hero-bell-control svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transform-origin:50% 8%;animation:hero-bell-swing 2s ease-in-out infinite}.hero-bell-control:focus-visible{outline:2px solid #ffd36c;outline-offset:3px}.hero-bell-control.is-playing{filter:drop-shadow(0 0 7px #ffd36c)}@keyframes hero-bell-swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}@media(max-width:560px){.hero-bell-control{width:34px;height:34px;right:9px;bottom:7px}}
+.hero{background:#06152d;overflow:hidden}.hero img{display:block;width:100%;max-height:300px;object-fit:cover;object-position:center}
 .community-placeholder{margin-top:20px;padding:13px 10px 2px;border-top:1px solid var(--line);color:#728096}
 .community-placeholder strong{display:block;margin-bottom:5px;color:#8793a5;font-size:10px;font-weight:800;letter-spacing:.13em}
 .community-placeholder a{display:block;font-size:11px;line-height:1.45;color:inherit;text-decoration:none}.community-placeholder a:hover{text-decoration:underline;color:var(--blue)}
@@ -44,7 +44,7 @@ main{min-width:0;grid-column:1;grid-row:1}.sidebar{grid-column:2;grid-row:1} .mo
 table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#78869a;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:11px 8px;border-bottom:1px solid #edf0f5}tr:last-child td{border:0}.tag{display:inline-block;background:#edf6ff;color:#1265a5;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700}
 .watchlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.watch{padding:14px;border-radius:11px;background:#f6f8fb}.watch b{display:block;color:var(--navy);font-size:13px}.watch span{font-size:11px;color:var(--muted)}
 .footer{text-align:center;color:#8793a5;font-size:11px;padding:12px}
-@media(max-width:900px){.shell{grid-template-columns:1fr;padding:18px 14px 40px}.sidebar{grid-column:auto;grid-row:auto;display:none;position:fixed;top:var(--menu-top,160px);left:12px;right:12px;z-index:1000;max-height:calc(100dvh - var(--menu-top,160px) - 12px);overflow-y:auto;box-shadow:0 18px 55px #06152d55}.sidebar.open{display:block}.mobilebar{display:flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{width:100%;height:auto;max-height:none}.topline{padding:8px 14px}}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:18px 14px 40px}.sidebar{grid-column:auto;grid-row:auto;display:none;position:fixed;top:var(--menu-top,160px);left:12px;right:12px;z-index:1000;max-height:calc(100dvh - var(--menu-top,160px) - 12px);overflow-y:auto;box-shadow:0 18px 55px #06152d55}.sidebar.open{display:block}.mobilebar{display:flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{max-height:220px}.topline{padding:8px 14px}}
 @media(max-width:560px){.metric-chart{width:96px;min-width:80px}.metric{padding:11px}.metric strong{font-size:20px}.dashboard-promo{align-items:flex-start;flex-direction:column}.twocol,.watchlist{grid-template-columns:1fr}.headrow{align-items:flex-start;flex-direction:column}.date{text-align:left}.section{padding:16px}.grid{gap:9px}.metric{padding:13px}.metric strong{font-size:22px}}
 
 .scorecard{margin:0 0 21px;padding:17px 18px}
@@ -240,7 +240,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 </head>
 <body>
 <div class="topline"><span>Global markets • Weekly briefing</span><span>US · Singapore</span></div>
-<header class="hero"><img src="assets/Christmas-banner.gif?v=20261215" alt="The Market Frame — US and Singapore markets weekly briefing"><button class="hero-bell-control" id="christmas-music-toggle" type="button" aria-label="Play Jingle Bells" aria-pressed="false" title="Play Jingle Bells"><svg viewBox="0 0 80 80" role="img" aria-label="Festive golden Christmas bell with holly and red ribbon" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="goldBell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".38" stop-color="#f8c744"/><stop offset=".72" stop-color="#d99019"/><stop offset="1" stop-color="#fff0a6"/></linearGradient></defs><path d="M28 23a12 12 0 0 1 24 0" fill="none" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round"/><path d="M18 57c5-6 6-14 6-25a16 16 0 0 1 32 0c0 11 1 19 6 25l4 5H14z" fill="url(#goldBell)" stroke="#fff0b4" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 62h52" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round"/><path d="M40 62v6" stroke="#a76512" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="70" r="4.5" fill="#ffd45d" stroke="#fff1c4" stroke-width="1.5"/><path d="M28 30c-2 8-2 16-6 22" fill="none" stroke="#fff9df" stroke-width="3" stroke-linecap="round"/><path d="M17 16c-5-7-12-5-12-5 1 8 5 12 12 12M17 16c-1-8 5-12 5-12 4 7 2 13-5 18" fill="#26834a" stroke="#b8e7a1" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="22" r="4" fill="#d92532" stroke="#ffd5a0" stroke-width="1"/><circle cx="20" cy="25" r="4" fill="#e73537" stroke="#ffd5a0" stroke-width="1"/><path d="M61 15c7-5 13-1 13-1-2 8-7 11-14 10M61 15c2-8-3-13-3-13-5 6-4 12 3 18" fill="#26834a" stroke="#b8e7a1" stroke-width="1.5" stroke-linejoin="round"/><circle cx="67" cy="22" r="4" fill="#d92532" stroke="#ffd5a0" stroke-width="1"/><circle cx="59" cy="25" r="4" fill="#e73537" stroke="#ffd5a0" stroke-width="1"/><path d="M34 12c-9-8-16 0-9 6l15 7 15-7c7-6 0-14-9-6l-6 5z" fill="#c91f32" stroke="#ffb5a8" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 17l-2 10 7-2" fill="none" stroke="#ffe4a0" stroke-width="1.5" stroke-linecap="round"/></svg></button><audio id="christmas-music" src="assets/Jingle%20Bells.mp3" preload="none"></audio></header>
+<header class="hero"><img src="assets/market-frame-banner.webp" alt="The Market Frame — US and Singapore markets weekly briefing"></header>
 <div class="daily-news" id="daily-news" aria-label="Daily news highlights">
   <div class="daily-news-label">📰 Daily Highlights</div>
   <div class="daily-news-viewport" aria-live="polite">
@@ -1009,40 +1009,6 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 })();
 </script>
 
-<script>
-(function(){
-  const button=document.getElementById('christmas-music-toggle');
-  const audio=document.getElementById('christmas-music');
-  if(!button||!audio)return;
-  audio.loop=false;
-  function resetButton(){
-    button.classList.remove('is-playing');
-    button.setAttribute('aria-pressed','false');
-    button.setAttribute('aria-label','Play Jingle Bells');
-    button.title='Play Jingle Bells';
-  }
-  button.addEventListener('click',async function(){
-    if(!audio.paused&&!audio.ended){
-      audio.pause();
-      audio.currentTime=0;
-      resetButton();
-      return;
-    }
-    audio.currentTime=0;
-    try{
-      await audio.play();
-      button.classList.add('is-playing');
-      button.setAttribute('aria-pressed','true');
-      button.setAttribute('aria-label','Stop Jingle Bells');
-      button.title='Stop Jingle Bells';
-    }catch(error){
-      resetButton();
-      console.warn('Jingle Bells could not be played:',error);
-    }
-  });
-  audio.addEventListener('ended',resetButton);
-  audio.addEventListener('pause',function(){if(audio.currentTime===0||audio.ended)resetButton();});
-})();
 </script>
 
 <script>
