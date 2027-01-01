@@ -4,37 +4,241 @@
     "end": "2027-12-28",
     "startingCapital": 10000,
     "benchmark": "SPY buy-and-hold from 2026-12-28 market open (9:30am ET / 10:30pm SGT, regular trading hours)",
+    "benchmarkStartPrice": 736.55,
     "kickoffPublishedDate": "2026-12-26",
     "startTime": "2026-12-28 09:30 ET (22:30 SGT)"
   },
   "snapshots": [
     {
-      "date": "2026-12-24",
-      "nav": 10000,
-      "cash": 10000,
-      "invested": 0,
-      "benchmarkNav": null,
-      "note": "Pre-start reference snapshot"
+      "date": "2026-12-28",
+      "nav": 10012.65,
+      "cash": 6400,
+      "benchmarkNav": 10022.55,
+      "spyClose": 738.58,
+      "invested": 3612.65
+    },
+    {
+      "date": "2026-12-29",
+      "nav": 9991.53,
+      "cash": 6400,
+      "benchmarkNav": 9991.2,
+      "spyClose": 736.27,
+      "invested": 3591.53
+    },
+    {
+      "date": "2026-12-30",
+      "nav": 9959.47,
+      "cash": 5900,
+      "benchmarkNav": 9900.82,
+      "spyClose": 729.61,
+      "invested": 4059.47
+    },
+    {
+      "date": "2026-12-31",
+      "nav": 9936.77,
+      "cash": 5500,
+      "benchmarkNav": 9816.69,
+      "spyClose": 723.41,
+      "invested": 4436.77
     }
   ],
   "scoreboard": {
-    "nav": 10000,
-    "returnPct": 0,
-    "benchmarkReturnPct": null,
-    "excessPp": null,
-    "cashPct": 100,
-    "asOf": "2026-12-26"
+    "nav": 9936.77,
+    "returnPct": -0.63,
+    "benchmarkReturnPct": -1.83,
+    "excessPp": 1.2,
+    "cash": 5500,
+    "cashPct": 55.4,
+    "investedPct": 44.7,
+    "asOf": "2026-12-31"
   },
-  "trades": [],
-  "holdings": [],
-  "pendingLimits": {
-    "count": 9,
-    "amount": 3700,
-    "namesWithheldUntilFilled": true
-  },
+  "trades": [
+    {
+      "date": "2026-12-28",
+      "ticker": "NVDA",
+      "action": "buy",
+      "amount": 600,
+      "fillPrice": 138.66
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "GOOGL",
+      "action": "buy",
+      "amount": 600,
+      "fillPrice": 289.3
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "ADBE",
+      "action": "buy",
+      "amount": 500,
+      "fillPrice": 208.03
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "HALO",
+      "action": "buy",
+      "amount": 500,
+      "fillPrice": 102.62
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "UNH",
+      "action": "buy",
+      "amount": 400,
+      "fillPrice": 350.8
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "JPM",
+      "action": "buy",
+      "amount": 400,
+      "fillPrice": 310.37
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "DELL",
+      "action": "buy",
+      "amount": 300,
+      "fillPrice": 360.54
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "DELL",
+      "action": "buy",
+      "amount": 300,
+      "fillPrice": 360.0
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "POWL",
+      "action": "buy",
+      "amount": 500,
+      "fillPrice": 156.0
+    },
+    {
+      "date": "2026-12-31",
+      "ticker": "GOOGL",
+      "action": "buy",
+      "amount": 400,
+      "fillPrice": 278.0
+    }
+  ],
+  "holdings": [
+    {
+      "ticker": "GOOGL",
+      "cost": 1000,
+      "avgCost": 284.81,
+      "close": 281.25,
+      "unrealisedPct": -1.25,
+      "weightPct": 9.9
+    },
+    {
+      "ticker": "DELL",
+      "cost": 600,
+      "avgCost": 360.45,
+      "close": 357.6,
+      "unrealisedPct": -0.79,
+      "weightPct": 6.0
+    },
+    {
+      "ticker": "NVDA",
+      "cost": 600,
+      "avgCost": 138.72,
+      "close": 134.85,
+      "unrealisedPct": -2.79,
+      "weightPct": 5.9
+    },
+    {
+      "ticker": "HALO",
+      "cost": 500,
+      "avgCost": 102.67,
+      "close": 103.01,
+      "unrealisedPct": 0.33,
+      "weightPct": 5.0
+    },
+    {
+      "ticker": "POWL",
+      "cost": 500,
+      "avgCost": 156.08,
+      "close": 153.31,
+      "unrealisedPct": -1.77,
+      "weightPct": 4.9
+    },
+    {
+      "ticker": "ADBE",
+      "cost": 500,
+      "avgCost": 208.13,
+      "close": 202.2,
+      "unrealisedPct": -2.85,
+      "weightPct": 4.9
+    },
+    {
+      "ticker": "UNH",
+      "cost": 400,
+      "avgCost": 350.98,
+      "close": 350.1,
+      "unrealisedPct": -0.25,
+      "weightPct": 4.0
+    },
+    {
+      "ticker": "JPM",
+      "cost": 400,
+      "avgCost": 310.53,
+      "close": 305.29,
+      "unrealisedPct": -1.69,
+      "weightPct": 4.0
+    }
+  ],
+  "allocation": [
+    {
+      "sector": "Cash",
+      "tickers": "",
+      "value": 5500,
+      "pct": 55.3
+    },
+    {
+      "sector": "Information Technology",
+      "tickers": "NVDA · DELL · ADBE",
+      "value": 1664,
+      "pct": 16.7
+    },
+    {
+      "sector": "Communication Services",
+      "tickers": "GOOGL",
+      "value": 988,
+      "pct": 9.9
+    },
+    {
+      "sector": "Health Care",
+      "tickers": "HALO · UNH",
+      "value": 901,
+      "pct": 9.1
+    },
+    {
+      "sector": "Industrials",
+      "tickers": "POWL",
+      "value": 491,
+      "pct": 4.9
+    },
+    {
+      "sector": "Financials",
+      "tickers": "JPM",
+      "value": 393,
+      "pct": 4.0
+    }
+  ],
   "weeklyUpdates": [
     {
-      "title": "Week 0 \u2014 the challenge is set",
+      "title": "28–31 Dec 2026 Week 1 Trade Journal",
+      "publishedDate": "2027-01-01",
+      "nav": 9936.77,
+      "returnPct": -0.63,
+      "benchmarkReturnPct": -1.83,
+      "excessPp": 1.2
+    },
+    {
+      "title": "Week 0 — the challenge is set",
       "body": "Kickoff entry as published on the page.",
       "publishedDate": "2026-12-26"
     }
