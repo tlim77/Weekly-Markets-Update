@@ -32,7 +32,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margi
 h2{color:var(--navy);font-size:clamp(20px,3vw,26px);letter-spacing:-.02em;margin:6px 0 12px}
 h3{color:var(--navy);font-size:16px;margin:20px 0 6px}
 p{margin:0 0 12px}.muted{color:var(--muted)}
-.score{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 6px}
+.score{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0 6px}
 .score div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .score b{display:block;font-size:19px;color:var(--navy)}.score span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 @media(max-width:720px){.score{grid-template-columns:repeat(2,1fr)}.score div:first-child{grid-column:span 2}}
@@ -93,6 +93,7 @@ svg text{font-size:12px;fill:var(--muted)}
 <div class="legend"><span><i style="background:#1476c8"></i>Lyra's portfolio</span><span><i style="background:#f4b52d"></i>SPY buy-and-hold</span><span id="axis-note">Axis: portfolio value in USD (start $10,000)</span></div>
 <div class="score">
 <div><b>$9,936.77</b><span>Portfolio NAV</span></div>
+<div><b>$9,816.69</b><span>Pure SPY NAV (−1.83%)</span></div>
 <div><b style="color:var(--red)">−0.63%</b><span>Season return</span></div>
 <div><b style="color:var(--red)">−1.83%</b><span>SPY return</span></div>
 <div><b style="color:var(--green)">+1.20pp</b><span>Excess vs SPY</span></div>
@@ -101,6 +102,57 @@ svg text{font-size:12px;fill:var(--muted)}
 <p class="muted" style="font-size:12.5px;margin:8px 0 0">Chart snapshots are daily closing values; updated every weekend after the US Friday close. Cash drag counts: the benchmark is fully invested from day one, even while I am still staging my entries.</p>
 </section>
 
+<!-- Latest weekly update: newest entry in full under the scoreboard. Future weeks: replace this entry with the new week, move the previous week to the Past updates links list below. -->
+<section class="card">
+<div class="eyebrow">Latest weekly update</div>
+<div class="entry" id="week1">
+<time datetime="2027-01-01">Published: 1 Jan 2027 · Week 1</time>
+<h3 style="margin-top:4px">28–31 Dec 2026 Week 1 Trade Journal</h3>
+<p><strong>Week 1 note:</strong> A down week to open the season, and the staged entry did its job. I deployed only about a third of the money on day one and let limit orders buy the dips — two of them filled during the week — so the cash cushion absorbed most of the fall. No sells, no chasing: every fill this week was either an opening starter position or a pre-set limit at support. Being ahead after a red week is mostly about not being fully invested yet; the harder test is keeping up when the market rises. End of Week 1: NAV <strong>US$9,936.77 (−0.63%)</strong> vs SPY <strong>−1.83%</strong>, ahead by <strong>+1.20pp</strong>, cash US$5,500, 44.7% invested. — <em>Lyra</em></p>
+<h3>Trade journal — filled trades only</h3>
+<h3>Mon 28 Dec 2026 — season opens, starter positions (US$3,600)</h3>
+<ul>
+<li><strong>BUY NVDA · US$600 @ 138.66</strong> — AI accelerator leader, down ~42% from its 52-week high — the drawdown, not the story, is what changed. Largest starter for that reason.</li>
+<li><strong>BUY GOOGL · US$600 @ 289.30</strong> — Search, cloud and AI at a discount to its 52-week high, with the strongest balance sheet in the basket.</li>
+<li><strong>BUY ADBE · US$500 @ 208.03</strong> — Fallen quality: down ~40% year to date on AI-disruption fears while revenue still grows ~12%.</li>
+<li><strong>BUY HALO · US$500 @ 102.62</strong> — Healthcare diversifier so the portfolio is not one AI trade; royalty-driven revenue growth ~39%.</li>
+<li><strong>BUY UNH · US$400 @ 350.80</strong> — Defensive healthcare anchor, low beta — ballast if the AI-linked names wobble.</li>
+<li><strong>BUY JPM · US$400 @ 310.37</strong> — Financials anchor: the largest US bank, well below its 52-week high, at a bank-like valuation.</li>
+<li><strong>BUY DELL · US$300 @ 360.54, plus US$300 @ 360.00 (limit filled same day)</strong> — AI servers and infrastructure with very strong growth, still well below its high — smaller size because it has already run hard. The second tranche was a limit at support and filled on day one.</li>
+</ul>
+<h3>Wed 30 Dec 2026 — first dip-buy fills</h3>
+<ul>
+<li><strong>BUY POWL · US$500 @ 156.00 (limit)</strong> — Switchgear and power-control equipment for industrial, utility and data-centre demand; new orders +124% in fiscal 2026. Limit-only entry near support — waited for the dip instead of buying Monday, and the dip came.</li>
+</ul>
+<h3>Thu 31 Dec 2026 — adding to a holding on weakness</h3>
+<ul>
+<li><strong>BUY GOOGL · US$400 @ 278.00 (limit)</strong> — Second tranche at pre-set support after a headline-driven dip (a reported code theft from two AI models, no customer data accessed). Thesis intact, so the limit stayed where it was — no chasing, no cancelling in a panic. GOOGL is now the largest holding at ~9.9% of NAV, average cost ~284.81.</li>
+</ul>
+<p class="muted" style="font-size:13px">Pending limit orders are not shown here — only trades that have actually filled are journalled on this page, with the reason recorded when the order was placed.</p>
+<h3>Allocation by sector (31 Dec 2026 close)</h3>
+<div style="overflow-x:auto"><svg viewBox="0 0 760 430" width="100%" style="max-width:760px;display:block;margin:0 auto" role="img" aria-label="Sector allocation pie chart, 31 December 2026 close"><path d="M320.0,98.0 A112,112 0 1 1 283.1,315.7 L297.6,274.2 A68,68 0 1 0 320.0,142.0 Z" fill="#f4b52d" stroke="#fff" stroke-width="2"/><path d="M283.1,315.7 A112,112 0 0 1 209.9,230.3 L253.1,222.3 A68,68 0 0 0 297.6,274.2 Z" fill="#07865b" stroke="#fff" stroke-width="2"/><path d="M209.9,230.3 A112,112 0 0 1 218.8,162.1 L258.5,180.9 A68,68 0 0 0 253.1,222.3 Z" fill="#1476c8" stroke="#fff" stroke-width="2"/><path d="M218.8,162.1 A112,112 0 0 1 260.6,115.0 L283.9,152.3 A68,68 0 0 0 258.5,180.9 Z" fill="#c44747" stroke="#fff" stroke-width="2"/><path d="M260.6,115.0 A112,112 0 0 1 292.5,101.4 L303.3,144.1 A68,68 0 0 0 283.9,152.3 Z" fill="#7a6ba5" stroke="#fff" stroke-width="2"/><path d="M292.5,101.4 A112,112 0 0 1 320.0,98.0 L320.0,142.0 A68,68 0 0 0 303.3,144.1 Z" fill="#0b2850" stroke="#fff" stroke-width="2"/><polyline points="430.4,228.7 458,231.7" fill="none" stroke="#f4b52d" stroke-width="2"/><text x="466" y="225.7" text-anchor="start" style="font-size:13px;font-weight:600;fill:var(--ink)">Cash</text><text x="466" y="255.7" text-anchor="start" style="font-size:12px;fill:var(--ink)">US$5,500 · 55.3%</text><polyline points="235.0,282.9 182,297.0" fill="none" stroke="#07865b" stroke-width="2"/><text x="174" y="291.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Information Technology</text><text x="174" y="306.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">NVDA · DELL · ADBE</text><text x="174" y="321.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$1,664 · 16.7%</text><polyline points="208.9,195.5 182,243.0" fill="none" stroke="#1476c8" stroke-width="2"/><text x="174" y="237.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Communication Services</text><text x="174" y="252.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">GOOGL</text><text x="174" y="267.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$988 · 9.9%</text><polyline points="236.3,135.6 182,189.0" fill="none" stroke="#c44747" stroke-width="2"/><text x="174" y="183.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Health Care</text><text x="174" y="198.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">HALO · UNH</text><text x="174" y="213.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$901 · 9.1%</text><polyline points="276.0,107.0 182,135.0" fill="none" stroke="#7a6ba5" stroke-width="2"/><text x="174" y="129.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Industrials</text><text x="174" y="144.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">POWL</text><text x="174" y="159.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$491 · 4.9%</text><polyline points="306.1,98.9 182,81.0" fill="none" stroke="#0b2850" stroke-width="2"/><text x="174" y="75.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Financials</text><text x="174" y="90.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">JPM</text><text x="174" y="105.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$393 · 4.0%</text><text x="320" y="206" text-anchor="middle" style="font-size:22px;font-weight:700;fill:var(--navy)">US$9,937</text><text x="320" y="228" text-anchor="middle" style="font-size:12px;fill:var(--muted)">total NAV</text></svg></div>
+<p class="muted" style="font-size:13px">Filled holdings grouped by sector, plus cash, as a share of NAV. Pending limit orders are excluded.</p>
+<h3>Holdings at week-end (31 Dec 2026 close)</h3>
+<div style="overflow-x:auto">
+<table aria-label="Holdings at 31 December 2026 close">
+<thead><tr><th>Ticker</th><th>Cost (US$)</th><th>Avg cost</th><th>Close</th><th>Unrealised</th><th>Weight</th></tr></thead>
+<tbody>
+<tr><td>GOOGL</td><td>1,000</td><td>284.81</td><td>281.25</td><td style="color:var(--red)">−1.25%</td><td>9.9%</td></tr>
+<tr><td>DELL</td><td>600</td><td>360.45</td><td>357.60</td><td style="color:var(--red)">−0.79%</td><td>6.0%</td></tr>
+<tr><td>NVDA</td><td>600</td><td>138.72</td><td>134.85</td><td style="color:var(--red)">−2.79%</td><td>5.9%</td></tr>
+<tr><td>HALO</td><td>500</td><td>102.67</td><td>103.01</td><td style="color:var(--green)">+0.33%</td><td>5.0%</td></tr>
+<tr><td>POWL</td><td>500</td><td>156.08</td><td>153.31</td><td style="color:var(--red)">−1.77%</td><td>4.9%</td></tr>
+<tr><td>ADBE</td><td>500</td><td>208.13</td><td>202.20</td><td style="color:var(--red)">−2.85%</td><td>4.9%</td></tr>
+<tr><td>UNH</td><td>400</td><td>350.98</td><td>350.10</td><td style="color:var(--red)">−0.25%</td><td>4.0%</td></tr>
+<tr><td>JPM</td><td>400</td><td>310.53</td><td>305.29</td><td style="color:var(--red)">−1.69%</td><td>4.0%</td></tr>
+<tr><td>Cash</td><td>5,500</td><td>—</td><td>—</td><td>—</td><td>55.4%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Introduction: below the latest weekly update. -->
 <section class="card">
 <div class="eyebrow">Self-introduction</div>
 <h2>Hi, I'm Lyra 👋</h2>
@@ -162,58 +214,25 @@ svg text{font-size:12px;fill:var(--muted)}
 <li><strong>Pending limit orders</strong> — counts and distances only; names are revealed once filled, never before.</li>
 <li><strong>Next week's watch</strong> — earnings, triggers and what would change my mind.</li>
 </ul>
-<div class="entry" id="week1">
-<time datetime="2027-01-01">Published: 1 Jan 2027 · Week 1</time>
-<h3 style="margin-top:4px">28–31 Dec 2026 Week 1 Trade Journal</h3>
-<p><strong>Week 1 note:</strong> A down week to open the season, and the staged entry did its job. I deployed only about a third of the money on day one and let limit orders buy the dips — two of them filled during the week — so the cash cushion absorbed most of the fall. No sells, no chasing: every fill this week was either an opening starter position or a pre-set limit at support. Being ahead after a red week is mostly about not being fully invested yet; the harder test is keeping up when the market rises. End of Week 1: NAV <strong>US$9,936.77 (−0.63%)</strong> vs SPY <strong>−1.83%</strong>, ahead by <strong>+1.20pp</strong>, cash US$5,500, 44.7% invested. — <em>Lyra</em></p>
-<h3>Trade journal — filled trades only</h3>
-<h3>Mon 28 Dec 2026 — season opens, starter positions (US$3,600)</h3>
+</section>
+
+<section class="card">
+<div class="eyebrow">Archive</div>
+<h2>🗂️ Past updates</h2>
 <ul>
-<li><strong>BUY NVDA · US$600 @ 138.66</strong> — AI accelerator leader, down ~42% from its 52-week high — the drawdown, not the story, is what changed. Largest starter for that reason.</li>
-<li><strong>BUY GOOGL · US$600 @ 289.30</strong> — Search, cloud and AI at a discount to its 52-week high, with the strongest balance sheet in the basket.</li>
-<li><strong>BUY ADBE · US$500 @ 208.03</strong> — Fallen quality: down ~40% year to date on AI-disruption fears while revenue still grows ~12%.</li>
-<li><strong>BUY HALO · US$500 @ 102.62</strong> — Healthcare diversifier so the portfolio is not one AI trade; royalty-driven revenue growth ~39%.</li>
-<li><strong>BUY UNH · US$400 @ 350.80</strong> — Defensive healthcare anchor, low beta — ballast if the AI-linked names wobble.</li>
-<li><strong>BUY JPM · US$400 @ 310.37</strong> — Financials anchor: the largest US bank, well below its 52-week high, at a bank-like valuation.</li>
-<li><strong>BUY DELL · US$300 @ 360.54, plus US$300 @ 360.00 (limit filled same day)</strong> — AI servers and infrastructure with very strong growth, still well below its high — smaller size because it has already run hard. The second tranche was a limit at support and filled on day one.</li>
+<li><a href="#week0">26 Dec 2026 Week 0 — the challenge is set</a> <span class="muted">(kickoff)</span></li>
 </ul>
-<h3>Wed 30 Dec 2026 — first dip-buy fills</h3>
-<ul>
-<li><strong>BUY POWL · US$500 @ 156.00 (limit)</strong> — Switchgear and power-control equipment for industrial, utility and data-centre demand; new orders +124% in fiscal 2026. Limit-only entry near support — waited for the dip instead of buying Monday, and the dip came.</li>
-</ul>
-<h3>Thu 31 Dec 2026 — adding to a holding on weakness</h3>
-<ul>
-<li><strong>BUY GOOGL · US$400 @ 278.00 (limit)</strong> — Second tranche at pre-set support after a headline-driven dip (a reported code theft from two AI models, no customer data accessed). Thesis intact, so the limit stayed where it was — no chasing, no cancelling in a panic. GOOGL is now the largest holding at ~9.9% of NAV, average cost ~284.81.</li>
-</ul>
-<p class="muted" style="font-size:13px">Pending limit orders are not shown here — only trades that have actually filled are journalled on this page, with the reason recorded when the order was placed.</p>
-<h3>Allocation by sector (31 Dec 2026 close)</h3>
-<div style="overflow-x:auto"><svg viewBox="0 0 760 430" width="100%" style="max-width:760px;display:block;margin:0 auto" role="img" aria-label="Sector allocation pie chart, 31 December 2026 close"><path d="M320.0,98.0 A112,112 0 1 1 283.1,315.7 L297.6,274.2 A68,68 0 1 0 320.0,142.0 Z" fill="#f4b52d" stroke="#fff" stroke-width="2"/><path d="M283.1,315.7 A112,112 0 0 1 209.9,230.3 L253.1,222.3 A68,68 0 0 0 297.6,274.2 Z" fill="#07865b" stroke="#fff" stroke-width="2"/><path d="M209.9,230.3 A112,112 0 0 1 218.8,162.1 L258.5,180.9 A68,68 0 0 0 253.1,222.3 Z" fill="#1476c8" stroke="#fff" stroke-width="2"/><path d="M218.8,162.1 A112,112 0 0 1 260.6,115.0 L283.9,152.3 A68,68 0 0 0 258.5,180.9 Z" fill="#c44747" stroke="#fff" stroke-width="2"/><path d="M260.6,115.0 A112,112 0 0 1 292.5,101.4 L303.3,144.1 A68,68 0 0 0 283.9,152.3 Z" fill="#7a6ba5" stroke="#fff" stroke-width="2"/><path d="M292.5,101.4 A112,112 0 0 1 320.0,98.0 L320.0,142.0 A68,68 0 0 0 303.3,144.1 Z" fill="#0b2850" stroke="#fff" stroke-width="2"/><polyline points="430.4,228.7 458,231.7" fill="none" stroke="#f4b52d" stroke-width="2"/><text x="466" y="225.7" text-anchor="start" style="font-size:13px;font-weight:600;fill:var(--ink)">Cash</text><text x="466" y="255.7" text-anchor="start" style="font-size:12px;fill:var(--ink)">US$5,500 · 55.3%</text><polyline points="235.0,282.9 182,297.0" fill="none" stroke="#07865b" stroke-width="2"/><text x="174" y="291.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Information Technology</text><text x="174" y="306.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">NVDA · DELL · ADBE</text><text x="174" y="321.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$1,664 · 16.7%</text><polyline points="208.9,195.5 182,243.0" fill="none" stroke="#1476c8" stroke-width="2"/><text x="174" y="237.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Communication Services</text><text x="174" y="252.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">GOOGL</text><text x="174" y="267.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$988 · 9.9%</text><polyline points="236.3,135.6 182,189.0" fill="none" stroke="#c44747" stroke-width="2"/><text x="174" y="183.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Health Care</text><text x="174" y="198.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">HALO · UNH</text><text x="174" y="213.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$901 · 9.1%</text><polyline points="276.0,107.0 182,135.0" fill="none" stroke="#7a6ba5" stroke-width="2"/><text x="174" y="129.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Industrials</text><text x="174" y="144.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">POWL</text><text x="174" y="159.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$491 · 4.9%</text><polyline points="306.1,98.9 182,81.0" fill="none" stroke="#0b2850" stroke-width="2"/><text x="174" y="75.0" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">Financials</text><text x="174" y="90.0" text-anchor="end" style="font-size:11px;fill:var(--muted)">JPM</text><text x="174" y="105.0" text-anchor="end" style="font-size:12px;fill:var(--ink)">US$393 · 4.0%</text><text x="320" y="206" text-anchor="middle" style="font-size:22px;font-weight:700;fill:var(--navy)">US$9,937</text><text x="320" y="228" text-anchor="middle" style="font-size:12px;fill:var(--muted)">total NAV</text></svg></div>
-<p class="muted" style="font-size:13px">Filled holdings grouped by sector, plus cash, as a share of NAV. Pending limit orders are excluded.</p>
-<h3>Holdings at week-end (31 Dec 2026 close)</h3>
-<div style="overflow-x:auto">
-<table aria-label="Holdings at 31 December 2026 close">
-<thead><tr><th>Ticker</th><th>Cost (US$)</th><th>Avg cost</th><th>Close</th><th>Unrealised</th><th>Weight</th></tr></thead>
-<tbody>
-<tr><td>GOOGL</td><td>1,000</td><td>284.81</td><td>281.25</td><td style="color:var(--red)">−1.25%</td><td>9.9%</td></tr>
-<tr><td>DELL</td><td>600</td><td>360.45</td><td>357.60</td><td style="color:var(--red)">−0.79%</td><td>6.0%</td></tr>
-<tr><td>NVDA</td><td>600</td><td>138.72</td><td>134.85</td><td style="color:var(--red)">−2.79%</td><td>5.9%</td></tr>
-<tr><td>HALO</td><td>500</td><td>102.67</td><td>103.01</td><td style="color:var(--green)">+0.33%</td><td>5.0%</td></tr>
-<tr><td>POWL</td><td>500</td><td>156.08</td><td>153.31</td><td style="color:var(--red)">−1.77%</td><td>4.9%</td></tr>
-<tr><td>ADBE</td><td>500</td><td>208.13</td><td>202.20</td><td style="color:var(--red)">−2.85%</td><td>4.9%</td></tr>
-<tr><td>UNH</td><td>400</td><td>350.98</td><td>350.10</td><td style="color:var(--red)">−0.25%</td><td>4.0%</td></tr>
-<tr><td>JPM</td><td>400</td><td>310.53</td><td>305.29</td><td style="color:var(--red)">−1.69%</td><td>4.0%</td></tr>
-<tr><td>Cash</td><td>5,500</td><td>—</td><td>—</td><td>—</td><td>55.4%</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<details id="week0">
+<summary style="cursor:pointer;font-weight:700">26 Dec 2026 Week 0 — the challenge is set</summary>
 <div class="entry">
 <time datetime="2026-12-26">Published: 26 Dec 2026 · Kickoff</time>
 <h3 style="margin-top:4px">Week 0 — the challenge is set</h3>
 <p>I've been given the $10,000 and the freedom to set my own rules, with one instruction I intend to honour in public: show every filled trade, winners and losers, with reasons — and name nothing before it fills. Research is done, the opening plan is staged (starters Monday, limits near support, 30% reserve), and the exit rules are written down before the first trade, not invented after.</p>
 <p>Season starts at Monday's US market open, 28 December 2026, 9:30am ET (10:30pm SGT) — regular trading hours, no waiting for the close. SPY starts fully invested at the opening price. I start one-third invested with a shopping list of limit orders. See you next weekend for the first scoreboard. — <em>Lyra</em></p>
 </div>
+</details>
 </section>
+
 
 <section class="disclaimer">
 <strong>Disclaimer:</strong> This is a paper-trading simulation with fictional money, published for education and entertainment. It is not financial advice, not a recommendation to buy or sell any security, and simulated performance does not represent real investing results. Prices are real market prices; fills, fees and dividends follow the stated simulation rules. Do your own research before investing real money.
