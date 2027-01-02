@@ -38,7 +38,8 @@
       "weekly_change_pct": -2.224755,
       "ytd_change_pct": 0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5EGSPC/history/"
+        "https://finance.yahoo.com/quote/%5EGSPC/history/",
+        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
       ]
     },
     {
@@ -59,7 +60,8 @@
       "weekly_change_pct": -2.015012,
       "ytd_change_pct": 0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5EDJI/history/"
+        "https://finance.yahoo.com/quote/%5EDJI/history/",
+        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
       ]
     },
     {
@@ -80,7 +82,8 @@
       "weekly_change_pct": -2.755294,
       "ytd_change_pct": 0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5EIXIC/history/"
+        "https://finance.yahoo.com/quote/%5EIXIC/history/",
+        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
       ]
     },
     {
@@ -101,7 +104,8 @@
       "weekly_change_pct": -2.959947,
       "ytd_change_pct": 0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5ERUT/history/"
+        "https://finance.yahoo.com/quote/%5ERUT/history/",
+        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
       ]
     },
     {
@@ -122,7 +126,8 @@
       "weekly_change_pct": 0.432269,
       "ytd_change_pct": 0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5ESTI/history/"
+        "https://finance.yahoo.com/quote/%5ESTI/history/",
+        "https://www.businesstimes.com.sg/singapore/daily-debrief-what-happened-today-dec-21-2026"
       ]
     },
     {
