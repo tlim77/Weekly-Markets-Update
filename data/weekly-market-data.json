@@ -399,6 +399,33 @@
       "source_urls": [
         "https://singstat.gov.sg/news/singapore-consumer-price-index-nov2026"
       ]
+    },
+    {
+      "name": "US PCE inflation (October 2026)",
+      "value": 3.8,
+      "unit": "percent year-on-year",
+      "as_of": "2026-10",
+      "source_urls": [
+        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
+      ]
+    },
+    {
+      "name": "US core PCE inflation (October 2026)",
+      "value": 3.3,
+      "unit": "percent year-on-year",
+      "as_of": "2026-10",
+      "source_urls": [
+        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
+      ]
+    },
+    {
+      "name": "US unemployment rate (November 2026)",
+      "value": 4,
+      "unit": "percent",
+      "as_of": "2026-11",
+      "source_urls": [
+        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
+      ]
     }
   ]
 }
