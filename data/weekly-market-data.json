@@ -376,6 +376,24 @@
         "https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106",
         "https://www.fidelity.com/news/article/us-markets/202612311526RTRSNEWSCOMBINED_L1N4860GR_1"
       ]
+    },
+    {
+      "name": "Singapore MAS Core Inflation (November 2026)",
+      "value": 1.9,
+      "unit": "percent year-on-year",
+      "as_of": "2026-11",
+      "source_urls": [
+        "https://www.meti.gov.sg/newsroom/consumer-price-developments-in-november-2026/"
+      ]
+    },
+    {
+      "name": "Singapore CPI-All Items inflation (November 2026)",
+      "value": 2.3,
+      "unit": "percent year-on-year",
+      "as_of": "2026-11",
+      "source_urls": [
+        "https://singstat.gov.sg/news/singapore-consumer-price-index-nov2026"
+      ]
     }
   ]
 }
