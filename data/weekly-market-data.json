@@ -426,6 +426,16 @@
       "source_urls": [
         "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
       ]
+    },
+    {
+      "name": "US 2-year Treasury yield",
+      "value": 4.99,
+      "unit": "percent",
+      "as_of": "2026-12-31",
+      "source_urls": [
+        "https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106",
+        "https://www.fidelity.com/news/article/us-markets/202612311526RTRSNEWSCOMBINED_L1N4860GR_1"
+      ]
     }
   ]
 }
