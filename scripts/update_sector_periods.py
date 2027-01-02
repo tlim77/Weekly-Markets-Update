@@ -17,7 +17,7 @@ NAMES = {"XLK":"Information Technology","XLC":"Communication Services","XLF":"Fi
 "XLE":"Energy","XLB":"Materials","XLRE":"Real Estate","XLU":"Utilities"}
 
 def closes(ticker):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d&includePrePost=false"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=2y&interval=1d&includePrePost=false"
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         result = json.load(r)["chart"]["result"][0]
