@@ -1,45 +1,31 @@
 {
   "schema_version": 1,
   "week_ending": "2027-01-01",
-  "prepared_at": "2027-01-02T08:39:15+08:00",
+  "prepared_at": "2027-01-02T06:55:50Z",
   "price_source": "Yahoo Finance historical daily close; unadjusted Close field",
-  "holiday_rule": "Friday 1 January 2027 was New Year's Day. Latest actual session for both markets was Thursday 31 December 2026; Singapore and US sessions were holiday-shortened.",
-  "baseline_rule": "Daily uses 30 December 2026; weekly uses 24 December 2026, the preceding available session because Friday 25 December was Christmas Day; 2027 YTD uses the final 2026 session, 31 December 2026.",
-  "market_sessions": {
-    "US": {
-      "latest_session": "2026-12-31",
-      "previous_session": "2026-12-30",
-      "prior_week_session": "2026-12-24",
-      "year_end_session": "2026-12-31"
-    },
-    "Singapore": {
-      "latest_session": "2026-12-31",
-      "previous_session": "2026-12-30",
-      "prior_week_session": "2026-12-24",
-      "year_end_session": "2026-12-31"
-    }
-  },
+  "holiday_rule": "For each instrument independently, use its latest actual trading-session close on or before the calendar Friday. A Friday market holiday therefore uses Thursday (or the preceding available session).",
+  "baseline_rule": "Previous available session; latest available close on or before the preceding Friday; and latest available close on or before 31 December of the prior year.",
   "instruments": [
     {
       "symbol": "SP500",
       "ticker": "^GSPC",
       "name": "S&P 500",
       "kind": "index",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 7265.609863,
       "previous_session_date": "2026-12-30",
+      "previous_close": 7331.439941,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 7430.930176,
       "year_end_session_date": "2026-12-31",
-      "close": 7265.61,
-      "previous_close": 7331.44,
-      "prior_week_close": 7430.93,
-      "year_end_close": 7265.61,
-      "daily_change_pct": -0.897914,
-      "weekly_change_pct": -2.224755,
-      "ytd_change_pct": 0,
+      "year_end_close": 7265.609863,
+      "daily_change_pct": -0.897915,
+      "weekly_change_pct": -2.224759,
+      "ytd_change_pct": 0.0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5EGSPC/history/",
-        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
+        "https://finance.yahoo.com/quote/%5EGSPC/history/"
       ]
     },
     {
@@ -47,21 +33,21 @@
       "ticker": "^DJI",
       "name": "Dow Jones Industrial Average",
       "kind": "index",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 49520.78125,
       "previous_session_date": "2026-12-30",
+      "previous_close": 49962.511719,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 50539.148438,
       "year_end_session_date": "2026-12-31",
-      "close": 49520.78,
-      "previous_close": 49962.51,
-      "prior_week_close": 50539.15,
-      "year_end_close": 49520.78,
-      "daily_change_pct": -0.884123,
-      "weekly_change_pct": -2.015012,
-      "ytd_change_pct": 0,
+      "year_end_close": 49520.78125,
+      "daily_change_pct": -0.884124,
+      "weekly_change_pct": -2.015007,
+      "ytd_change_pct": 0.0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5EDJI/history/",
-        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
+        "https://finance.yahoo.com/quote/%5EDJI/history/"
       ]
     },
     {
@@ -69,21 +55,21 @@
       "ticker": "^IXIC",
       "name": "Nasdaq Composite",
       "kind": "index",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 24493.169922,
       "previous_session_date": "2026-12-30",
+      "previous_close": 24729.820312,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 25187.150391,
       "year_end_session_date": "2026-12-31",
-      "close": 24493.17,
-      "previous_close": 24729.82,
-      "prior_week_close": 25187.15,
-      "year_end_close": 24493.17,
-      "daily_change_pct": -0.956942,
-      "weekly_change_pct": -2.755294,
-      "ytd_change_pct": 0,
+      "year_end_close": 24493.169922,
+      "daily_change_pct": -0.956943,
+      "weekly_change_pct": -2.755296,
+      "ytd_change_pct": 0.0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5EIXIC/history/",
-        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
+        "https://finance.yahoo.com/quote/%5EIXIC/history/"
       ]
     },
     {
@@ -91,21 +77,21 @@
       "ticker": "^RUT",
       "name": "Russell 2000",
       "kind": "index",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 2621.439941,
       "previous_session_date": "2026-12-30",
+      "previous_close": 2645.179932,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 2701.399902,
       "year_end_session_date": "2026-12-31",
-      "close": 2621.44,
-      "previous_close": 2645.18,
-      "prior_week_close": 2701.4,
-      "year_end_close": 2621.44,
+      "year_end_close": 2621.439941,
       "daily_change_pct": -0.897481,
-      "weekly_change_pct": -2.959947,
-      "ytd_change_pct": 0,
+      "weekly_change_pct": -2.959945,
+      "ytd_change_pct": 0.0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5ERUT/history/",
-        "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
+        "https://finance.yahoo.com/quote/%5ERUT/history/"
       ]
     },
     {
@@ -113,21 +99,21 @@
       "ticker": "^STI",
       "name": "Straits Times Index",
       "kind": "index",
+      "currency": "SGD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 4846.560059,
       "previous_session_date": "2026-12-30",
+      "previous_close": 4858.02002,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 4825.700195,
       "year_end_session_date": "2026-12-31",
-      "close": 4846.56,
-      "previous_close": 4858.02,
-      "prior_week_close": 4825.7,
-      "year_end_close": 4846.56,
-      "daily_change_pct": -0.235899,
-      "weekly_change_pct": 0.432269,
-      "ytd_change_pct": 0,
+      "year_end_close": 4846.560059,
+      "daily_change_pct": -0.235898,
+      "weekly_change_pct": 0.432266,
+      "ytd_change_pct": 0.0,
       "source_urls": [
-        "https://finance.yahoo.com/quote/%5ESTI/history/",
-        "https://www.businesstimes.com.sg/singapore/daily-debrief-what-happened-today-dec-21-2026"
+        "https://finance.yahoo.com/quote/%5ESTI/history/"
       ]
     },
     {
@@ -135,18 +121,19 @@
       "ticker": "XLK",
       "name": "Information Technology",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 162.990005,
       "previous_session_date": "2026-12-30",
-      "prior_week_session_date": "2026-12-24",
-      "year_end_session_date": "2026-12-31",
-      "close": 162.99,
       "previous_close": 165.25,
-      "prior_week_close": 167.56,
-      "year_end_close": 162.99,
-      "daily_change_pct": -1.367625,
-      "weekly_change_pct": -2.727381,
-      "ytd_change_pct": 0,
+      "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 167.559998,
+      "year_end_session_date": "2026-12-31",
+      "year_end_close": 162.990005,
+      "daily_change_pct": -1.367621,
+      "weekly_change_pct": -2.727377,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLK/history/"
       ]
@@ -156,18 +143,19 @@
       "ticker": "XLC",
       "name": "Communication Services",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 113.919998,
       "previous_session_date": "2026-12-30",
-      "prior_week_session_date": "2026-12-24",
-      "year_end_session_date": "2026-12-31",
-      "close": 113.92,
       "previous_close": 114.5,
-      "prior_week_close": 118.03,
-      "year_end_close": 113.92,
-      "daily_change_pct": -0.50655,
+      "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 118.029999,
+      "year_end_session_date": "2026-12-31",
+      "year_end_close": 113.919998,
+      "daily_change_pct": -0.506552,
       "weekly_change_pct": -3.482166,
-      "ytd_change_pct": 0,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLC/history/"
       ]
@@ -177,18 +165,19 @@
       "ticker": "XLF",
       "name": "Financials",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 54.900002,
       "previous_session_date": "2026-12-30",
-      "prior_week_session_date": "2026-12-24",
-      "year_end_session_date": "2026-12-31",
-      "close": 54.9,
       "previous_close": 55.43,
-      "prior_week_close": 56.1,
-      "year_end_close": 54.9,
-      "daily_change_pct": -0.956161,
-      "weekly_change_pct": -2.139037,
-      "ytd_change_pct": 0,
+      "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 56.099998,
+      "year_end_session_date": "2026-12-31",
+      "year_end_close": 54.900002,
+      "daily_change_pct": -0.956159,
+      "weekly_change_pct": -2.139032,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLF/history/"
       ]
@@ -198,18 +187,19 @@
       "ticker": "XLY",
       "name": "Consumer Discretionary",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 116.830002,
       "previous_session_date": "2026-12-30",
-      "prior_week_session_date": "2026-12-24",
-      "year_end_session_date": "2026-12-31",
-      "close": 116.83,
       "previous_close": 117.68,
-      "prior_week_close": 119.01,
-      "year_end_close": 116.83,
-      "daily_change_pct": -0.722298,
+      "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 119.010002,
+      "year_end_session_date": "2026-12-31",
+      "year_end_close": 116.830002,
+      "daily_change_pct": -0.722296,
       "weekly_change_pct": -1.831779,
-      "ytd_change_pct": 0,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLY/history/"
       ]
@@ -219,18 +209,19 @@
       "ticker": "XLP",
       "name": "Consumer Staples",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 87.879997,
       "previous_session_date": "2026-12-30",
+      "previous_close": 88.099998,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 89.010002,
       "year_end_session_date": "2026-12-31",
-      "close": 87.88,
-      "previous_close": 88.1,
-      "prior_week_close": 89.01,
-      "year_end_close": 87.88,
-      "daily_change_pct": -0.249716,
-      "weekly_change_pct": -1.26952,
-      "ytd_change_pct": 0,
+      "year_end_close": 87.879997,
+      "daily_change_pct": -0.249718,
+      "weekly_change_pct": -1.269526,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLP/history/"
       ]
@@ -240,18 +231,19 @@
       "ticker": "XLV",
       "name": "Health Care",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 179.660004,
       "previous_session_date": "2026-12-30",
+      "previous_close": 180.699997,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 181.479996,
       "year_end_session_date": "2026-12-31",
-      "close": 179.66,
-      "previous_close": 180.7,
-      "prior_week_close": 181.48,
-      "year_end_close": 179.66,
-      "daily_change_pct": -0.57554,
-      "weekly_change_pct": -1.002865,
-      "ytd_change_pct": 0,
+      "year_end_close": 179.660004,
+      "daily_change_pct": -0.575536,
+      "weekly_change_pct": -1.002861,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLV/history/"
       ]
@@ -261,18 +253,19 @@
       "ticker": "XLI",
       "name": "Industrials",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 165.389999,
       "previous_session_date": "2026-12-30",
+      "previous_close": 167.889999,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 169.660004,
       "year_end_session_date": "2026-12-31",
-      "close": 165.39,
-      "previous_close": 167.89,
-      "prior_week_close": 169.66,
-      "year_end_close": 165.39,
+      "year_end_close": 165.389999,
       "daily_change_pct": -1.48907,
-      "weekly_change_pct": -2.516798,
-      "ytd_change_pct": 0,
+      "weekly_change_pct": -2.516801,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLI/history/"
       ]
@@ -282,18 +275,19 @@
       "ticker": "XLE",
       "name": "Energy",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 62.740002,
       "previous_session_date": "2026-12-30",
+      "previous_close": 62.669998,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 62.080002,
       "year_end_session_date": "2026-12-31",
-      "close": 62.74,
-      "previous_close": 62.67,
-      "prior_week_close": 62.08,
-      "year_end_close": 62.74,
-      "daily_change_pct": 0.111696,
+      "year_end_close": 62.740002,
+      "daily_change_pct": 0.111702,
       "weekly_change_pct": 1.063144,
-      "ytd_change_pct": 0,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLE/history/"
       ]
@@ -303,18 +297,19 @@
       "ticker": "XLB",
       "name": "Materials",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 48.919998,
       "previous_session_date": "2026-12-30",
+      "previous_close": 49.130001,
       "prior_week_session_date": "2026-12-24",
-      "year_end_session_date": "2026-12-31",
-      "close": 48.92,
-      "previous_close": 49.13,
       "prior_week_close": 49.73,
-      "year_end_close": 48.92,
-      "daily_change_pct": -0.427437,
-      "weekly_change_pct": -1.628795,
-      "ytd_change_pct": 0,
+      "year_end_session_date": "2026-12-31",
+      "year_end_close": 48.919998,
+      "daily_change_pct": -0.427443,
+      "weekly_change_pct": -1.628798,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLB/history/"
       ]
@@ -324,18 +319,19 @@
       "ticker": "XLRE",
       "name": "Real Estate",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 43.700001,
       "previous_session_date": "2026-12-30",
+      "previous_close": 44.290001,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 45.169998,
       "year_end_session_date": "2026-12-31",
-      "close": 43.7,
-      "previous_close": 44.29,
-      "prior_week_close": 45.17,
-      "year_end_close": 43.7,
+      "year_end_close": 43.700001,
       "daily_change_pct": -1.332129,
-      "weekly_change_pct": -3.254372,
-      "ytd_change_pct": 0,
+      "weekly_change_pct": -3.254367,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLRE/history/"
       ]
@@ -345,97 +341,23 @@
       "ticker": "XLU",
       "name": "Utilities",
       "kind": "sector",
+      "currency": "USD",
       "provider": "Yahoo Finance",
       "observation_date": "2026-12-31",
+      "close": 42.619999,
       "previous_session_date": "2026-12-30",
+      "previous_close": 43.0,
       "prior_week_session_date": "2026-12-24",
+      "prior_week_close": 43.689999,
       "year_end_session_date": "2026-12-31",
-      "close": 42.62,
-      "previous_close": 43,
-      "prior_week_close": 43.69,
-      "year_end_close": 42.62,
-      "daily_change_pct": -0.883721,
-      "weekly_change_pct": -2.449073,
-      "ytd_change_pct": 0,
+      "year_end_close": 42.619999,
+      "daily_change_pct": -0.883723,
+      "weekly_change_pct": -2.449072,
+      "ytd_change_pct": 0.0,
       "source_urls": [
         "https://finance.yahoo.com/quote/XLU/history/"
       ]
     }
   ],
-  "macro_observations": [
-    {
-      "name": "Federal funds target range",
-      "value": "4.00–4.25",
-      "unit": "percent",
-      "as_of": "2026-12-09",
-      "source_urls": [
-        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-      ]
-    },
-    {
-      "name": "US 10-year Treasury yield",
-      "value": 5.208,
-      "unit": "percent",
-      "as_of": "2026-12-31",
-      "source_urls": [
-        "https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106",
-        "https://www.fidelity.com/news/article/us-markets/202612311526RTRSNEWSCOMBINED_L1N4860GR_1"
-      ]
-    },
-    {
-      "name": "Singapore MAS Core Inflation (November 2026)",
-      "value": 1.9,
-      "unit": "percent year-on-year",
-      "as_of": "2026-11",
-      "source_urls": [
-        "https://www.meti.gov.sg/newsroom/consumer-price-developments-in-november-2026/"
-      ]
-    },
-    {
-      "name": "Singapore CPI-All Items inflation (November 2026)",
-      "value": 2.3,
-      "unit": "percent year-on-year",
-      "as_of": "2026-11",
-      "source_urls": [
-        "https://singstat.gov.sg/news/singapore-consumer-price-index-nov2026"
-      ]
-    },
-    {
-      "name": "US PCE inflation (October 2026)",
-      "value": 3.8,
-      "unit": "percent year-on-year",
-      "as_of": "2026-10",
-      "source_urls": [
-        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
-      ]
-    },
-    {
-      "name": "US core PCE inflation (October 2026)",
-      "value": 3.3,
-      "unit": "percent year-on-year",
-      "as_of": "2026-10",
-      "source_urls": [
-        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
-      ]
-    },
-    {
-      "name": "US unemployment rate (November 2026)",
-      "value": 4,
-      "unit": "percent",
-      "as_of": "2026-11",
-      "source_urls": [
-        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
-      ]
-    },
-    {
-      "name": "US 2-year Treasury yield",
-      "value": 4.99,
-      "unit": "percent",
-      "as_of": "2026-12-31",
-      "source_urls": [
-        "https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106",
-        "https://www.fidelity.com/news/article/us-markets/202612311526RTRSNEWSCOMBINED_L1N4860GR_1"
-      ]
-    }
-  ]
+  "macro_observations": []
 }
